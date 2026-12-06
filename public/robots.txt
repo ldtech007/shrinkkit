@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://shrinkkit.ldtiger.com/sitemap-index.xml

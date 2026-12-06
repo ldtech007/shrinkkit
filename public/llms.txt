@@ -1,0 +1,44 @@
+# ShrinkKit
+
+> ShrinkKit is a 100% on-device iPhone and iPad app for compressing 4K/HDR videos, batch-shrinking photo libraries, slimming Live Photos, and cleaning up duplicate/similar photos — while preserving original creation dates, GPS locations, album memberships, and 10-bit HDR color.
+
+- Website: https://shrinkkit.ldtiger.com/
+- App Store: https://apps.apple.com/us/app/shrinkkit-video-compressor/id6839039627
+- Developer: Liudahu Technology (Shenzhen) Co., Ltd.
+- Category: Utilities. Age rating: 4+. Size: 15.3 MB. Current version: 1.0. Requirements: iOS 17.0 or later.
+
+## What it does
+
+- **Smart Video Compression**: Hardware-accelerated HEVC (H.265) and H.264 compression via Apple VideoToolbox. Reduces 4K/60fps and Dolby Vision / HLG / PQ HDR clips by up to 70–85% without washing out colors.
+- **Exact Target File Size**: One-tap presets for Discord (10 MB), Email (25 MB), WhatsApp / iMessage, or any custom MB target — plus direct iOS Share Sheet Extension support.
+- **3-Second Split Preview**: Compare original vs. compressed quality side-by-side with an interactive curtain slider before committing a full encode.
+- **Metadata & Album Preservation**: Keeps original shooting dates, GPS coordinates (with an optional privacy strip toggle for sharing), Favorites status, and Photo Album memberships.
+- **Space Saver & Photo Tools**: Batch video shrinker, Similar & Duplicate Photo cleaner, Live Photo still-frame trimmer, HEIC/JPG batch photo compressor, Video-to-GIF, and Audio extraction.
+- **Zero-Cloud Privacy**: 100% offline local processing. Works even with Limited or Denied photo permissions via Apple PhotosPicker and Files import.
+
+## Pricing
+
+- Free to download with no ads and no watermarks (3 free video + 3 free photo compressions on Day 1, then 1 free per day).
+- ShrinkKit Pro: $3.99/month, $12.99/year, or $24.99 Lifetime one-time purchase (US App Store reference prices; exact local prices shown in-app before purchase).
+
+## Languages
+
+The site is available in 9 languages: English (https://shrinkkit.ldtiger.com/), Japanese (/ja/), Korean (/ko/), Spanish (/es/), German (/de/), French (/fr/), Portuguese (/pt-br/), Traditional Chinese (/zh-tw/), Simplified Chinese (/zh-cn/).
+
+## Guides
+
+- Compress 4K iPhone Video Without Losing Quality: https://shrinkkit.ldtiger.com/guides/compress-4k-iphone-video/
+- Compress Video for Discord (Under 10 MB): https://shrinkkit.ldtiger.com/guides/discord-10mb-video-compression/
+- Compress Video for Email & Gmail (Under 25 MB): https://shrinkkit.ldtiger.com/guides/email-25mb-video-compression/
+- Compress Video for WhatsApp & iMessage Without Blur: https://shrinkkit.ldtiger.com/guides/whatsapp-imessage-video-compression/
+- Preserve HDR & Dolby Vision When Compressing iPhone Videos: https://shrinkkit.ldtiger.com/guides/preserve-hdr-dolby-vision-video/
+- HEVC (H.265) vs H.264 on iPhone: Which Codec Should You Pick?: https://shrinkkit.ldtiger.com/guides/hevc-vs-h264-iphone/
+- Keep Original Date, GPS & Albums After Compressing Videos: https://shrinkkit.ldtiger.com/guides/keep-video-metadata-gps-albums/
+- Free Up iPhone Storage Without Paying for iCloud+: https://shrinkkit.ldtiger.com/guides/free-up-iphone-storage-without-icloud/
+- Shrink Live Photos on iPhone to Save Gigabytes: https://shrinkkit.ldtiger.com/guides/shrink-live-photos-iphone/
+- Find & Clean Similar or Duplicate Photos on iPhone: https://shrinkkit.ldtiger.com/guides/clean-similar-duplicate-photos-iphone/
+- Batch Compress iPhone Photos (HEIC & JPG) Locally: https://shrinkkit.ldtiger.com/guides/batch-compress-photos-heic-jpg/
+- Convert iPhone Video to GIF or Extract Audio Offline: https://shrinkkit.ldtiger.com/guides/video-to-gif-extract-audio-iphone/
+- Compress Videos from Files & iCloud Drive (No Full Photo Access): https://shrinkkit.ldtiger.com/guides/compress-without-full-photo-access/
+- 3-Second Split Preview & Anti-Bloat Guardrails Explained: https://shrinkkit.ldtiger.com/guides/split-preview-anti-bloat-compression/
+- Why Offline On-Device Video Compression Beats Cloud Compressors: https://shrinkkit.ldtiger.com/guides/offline-vs-cloud-video-compression/
