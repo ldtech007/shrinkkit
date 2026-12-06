@@ -694,90 +694,457 @@ const OVERRIDES: Partial<Record<LocaleCode, Partial<Record<GuideSlug, LocalizedG
       shortTitle: '无损感压缩 4K 视频',
       title: '如何在 iPhone 上高效压缩 4K 视频且保持清晰画质',
       excerpt: '利用 Apple VideoToolbox HEVC 将 4K/60fps 视频体积缩小 70%–85%，完整保留拍摄时间、GPS 与相簿。',
+      steps: [
+        {
+          title: '在 ShrinkKit 中挑选最大的 4K 视频',
+          body: '打开 ShrinkKit 并按「最大优先」排序。沉重的 4K/60fps 与 HDR 视频会带着精确的文件大小出现在最上方。',
+        },
+        {
+          title: '选择智能压缩或自定义分辨率',
+          body: '智能压缩会平衡码率与分辨率（例如 4K 或 1080p HEVC），在不出现可见色块的情况下最大化节省空间。',
+        },
+        {
+          title: '检查 3 秒分屏预览',
+          body: '在 3 秒示例片段上拖动实时卷帘，在编码整段视频之前先验证锐利度与色彩。',
+        },
+        {
+          title: '保存并把原片移到「最近删除」',
+          body: 'ShrinkKit 会验证音频／视频轨完整性，迁移日期、GPS 与相簿，并让你一键安全删除原始文件。',
+        },
+      ],
+      checklist: [
+        '使用 HEVC（H.265）以获得 iPhone 上最高的压缩效率。',
+        '开启「保留元数据与相簿」，让你的时间线保持正确的时间顺序。',
+        '在快速运动或树叶等场景上，务必用 3 秒分屏预览确认。',
+      ],
+      faqs: [
+        {
+          q: '1 GB 的 iPhone 4K 视频可以省下多少空间？',
+          a: '大多数 4K/60fps 视频能从约 1.0 GB 缩小到 150–280 MB，在手机与电视屏幕上依然清晰锐利。',
+        },
+        {
+          q: 'ShrinkKit 会自动删除我的原始视频吗？',
+          a: '不会。你永远先审阅压缩结果，再点「删除原始文件」，旧副本才会移到 iOS「最近删除」（30 天内可恢复）。',
+        },
+      ],
     },
     'discord-10mb-video-compression': {
       badge: '社交限制 • Discord',
       shortTitle: 'Discord 10MB 压缩',
       title: 'iPhone 视频如何一键压缩到 10MB 以内发给 Discord',
       excerpt: '告别反复试错调码率，直接选用 Discord 10MB 预设并通过系统分享菜单直出。',
+      steps: [
+        {
+          title: '在 ShrinkKit 或通过共享表单打开视频',
+          body: '在「照片」中对任何视频点「共享」并选择 ShrinkKit，或在 App 内选取。',
+        },
+        {
+          title: '点选「Discord 10 MB」目标大小预设',
+          body: 'ShrinkKit 会计算最佳码率与分辨率预算，让最终文件稳稳落在 10 MB 以下。',
+        },
+        {
+          title: '可选：在公开服务器上移除 GPS',
+          body: '若要发布到公开 Discord 频道，请开启「共享时移除位置」。',
+        },
+        {
+          title: '导出并直接上传到 Discord',
+          body: '把压缩后的文件直接共享到 Discord，不需要 Nitro。',
+        },
+      ],
+      checklist: [
+        '在 10 MB 以下留一点余量（ShrinkKit 会自动以约 9.5 MB 为目标）。',
+        '若朋友在旧 Windows 或网页浏览器上观看，请使用 H.264 + SDR。',
+        '在公开服务器发布前，先开启「移除位置」。',
+      ],
+      faqs: [
+        {
+          q: '为什么 Discord 会拒绝我 10.1 MB 的视频？',
+          a: 'Discord 对非 Nitro 账号执行严格的二进制大小上限。ShrinkKit 的 10 MB 预设会略低于上限，让上传稳定成功。',
+        },
+        {
+          q: '可以不先打开 ShrinkKit，直接从「照片」压缩吗？',
+          a: '可以。直接从「照片」或「文件」使用 ShrinkKit 的共享表单扩展即可。',
+        },
+      ],
     },
     'email-25mb-video-compression': {
       badge: '邮件附件 • 25MB',
       shortTitle: '邮件附件 25MB 压缩',
       title: '将 iPhone 视频压缩至 25MB 以内轻松发送邮件与 Gmail',
       excerpt: '精准控制输出体积并采用通用 H.264 编码，确保电脑和网页邮箱都能流畅播放。',
+      steps: [
+        {
+          title: '在 ShrinkKit 中选取你的片段',
+          body: '从图库或「文件」App 中选择视频。',
+        },
+        {
+          title: '点选「电子邮件 25 MB」预设（或输入 18–20 MB）',
+          body: '邮件编码会带来额外的 MIME 开销，因此以 20–23 MB 为目标能确保在 Gmail、Outlook 与 Apple Mail 中顺利送达。',
+        },
+        {
+          title: '使用 H.264 + SDR 以获得通用桌面播放',
+          body: '确保 Windows、macOS 与网页邮箱上的收件人都能播放附件，不会弹出编解码警告。',
+        },
+        {
+          title: '附加并发送',
+          body: '点「共享」，直接从结果界面选择 Mail 或 Gmail。',
+        },
+      ],
+      checklist: [
+        '记得 MIME Base64 编码会为原始附件增加约 33% 开销——面对严格服务器时，把视频控制在约 18–23 MB。',
+        '寄给未知的 Windows／Android 收件人时，优先选择 H.264 而非 HEVC。',
+      ],
+      faqs: [
+        {
+          q: '为什么 24 MB 的视频在 Gmail 发送失败？',
+          a: '邮件附件会经过 Base64 编码，载荷大小随之增加。使用 18–22 MB 目标或 Mail Drop 就能避免被拒。',
+        },
+      ],
     },
     'whatsapp-imessage-video-compression': {
       badge: '即时通讯 • WhatsApp',
       shortTitle: 'WhatsApp 与 iMessage 压缩',
       title: '避免社交软件二次糊化：WhatsApp 与 iMessage 视频压缩指南',
       excerpt: '提前在本地高质量压缩并转换 SDR，大幅提升发送速度与清晰度。',
+      steps: [
+        {
+          title: '在打开 WhatsApp 之前先挑好视频',
+          body: '先压缩可以避开 WhatsApp 粗暴的自动降分辨率。',
+        },
+        {
+          title: '选择智能压缩或 15–30 MB 自定义目标',
+          body: '以干净的 VideoToolbox 码率保留 1080p 分辨率。',
+        },
+        {
+          title: '跨平台共享时把 HDR 转成 SDR',
+          body: '避免在旧 Android 手机上颜色发白。',
+        },
+      ],
+      checklist: [
+        '把 iPhone 的 Dolby Vision 片段发到 Android 聊天时，请使用 SDR 色调映射。',
+        '把片段控制在 16–30 MB 以下，4G/5G 上传更快。',
+      ],
+      faqs: [
+        {
+          q: '为什么 iPhone 视频用 WhatsApp 发送后颜色会发白？',
+          a: '有些通讯软件会在不做色调映射的情况下剥离 10 位 HDR 元数据。ShrinkKit 的 HDR 转 SDR 合成能让肤色与高光保持自然。',
+        },
+      ],
     },
     'preserve-hdr-dolby-vision-video': {
       badge: '色彩与 HDR • 10-bit',
       shortTitle: '保留 10-bit HDR 与杜比视界',
       title: '压缩 iPhone 视频时如何保留 HDR 杜比视界不发灰、不过曝',
       excerpt: '支持原生保留 10-bit HDR 或专业 Tone-Mapping 转 SDR，彻底解决压完发灰发紫痛点。',
+      steps: [
+        {
+          title: '在 ShrinkKit 中打开 HDR 视频',
+          body: 'ShrinkKit 会自动检测 10 位 HLG、PQ 与 Dolby Vision 轨道，并以 HDR 徽章标示。',
+        },
+        {
+          title: '选择「保留 HDR」或「转换为 SDR」',
+          body: '保留 HDR 会为 Apple 设备与新款电视保留完整的 10 位动态范围。转换为 SDR 则会做正确的色调映射，方便到处共享。',
+        },
+        {
+          title: '在 3 秒分屏预览中验证高光',
+          body: '在执行完整导出之前，先并排检查明亮的天空与肤色。',
+        },
+      ],
+      checklist: [
+        '绝不要在没有色调映射的情况下，用 8 位 H.264 编码器处理 HDR 素材。',
+        '为 iPhone、iPad、Mac 与 Apple TV 典藏回忆时，使用「保留 HDR」。',
+      ],
+      faqs: [
+        {
+          q: '为什么其他压缩工具会让 HDR 视频过曝？',
+          a: '它们把 10 位 HLG／PQ 当成标准 8 位 SDR 来解码，没有做色彩空间转换，于是高光爆掉。ShrinkKit 会明确处理这两条路径。',
+        },
+      ],
     },
     'hevc-vs-h264-iphone': {
       badge: '编码对比 • HEVC vs H.264',
       shortTitle: 'HEVC 与 H.264 怎么选',
       title: 'iPhone 视频压缩选 HEVC (H.265) 还是 H.264？',
       excerpt: '省空间归档选 HEVC，跨平台发邮件或老设备兼容选 H.264，一篇看懂差异。',
+      steps: [
+        {
+          title: '个人存储与 Apple 生态选 HEVC（H.265）',
+          body: '最适合释放 iPhone 与 iCloud 空间，同时保留 4K 与 10 位 HDR。',
+        },
+        {
+          title: 'Discord、邮件与旧 PC 选 H.264',
+          body: '当收件人使用旧浏览器、Windows Media Player 或嵌入式网页播放器时最合适。',
+        },
+      ],
+      checklist: [
+        '用 HEVC 做 Space Saver 的批量图库清理。',
+        '当兼容性比最后 20% 的文件大小更重要时，用 H.264。',
+      ],
+      faqs: [
+        {
+          q: 'HEVC 在 iPhone 上压缩会比较慢吗？',
+          a: '不会。现代 iPhone 具备专用的 Apple VideoToolbox 硬件编码器，HEVC 与 H.264 都支持。',
+        },
+      ],
     },
     'keep-video-metadata-gps-albums': {
       badge: '元数据 • 相簿保留',
       shortTitle: '保留拍摄时间、GPS 与相簿',
       title: '压缩视频后如何保留原拍摄时间、GPS 定位与相簿归属',
       excerpt: '自动迁移 creationDate、位置信息、收藏状态与原相簿，也支持分享时单独抹除 GPS。',
+      steps: [
+        {
+          title: '确认「保留元数据与相簿」已开启',
+          body: 'ShrinkKit 默认保留原始时间戳、GPS 坐标与收藏状态。',
+        },
+        {
+          title: '可选：开启「共享时移除位置」',
+          body: '让图库里的副本保持完整，只在共享导出时移除 GPS 坐标。',
+        },
+        {
+          title: '在「照片」中查看压缩后的片段',
+          body: '缩小后的视频会留在完全相同的年份、旅程与相簿里。',
+        },
+      ],
+      checklist: [
+        '个人图库清理时，保持「保留元数据与相簿」开启。',
+        '在网络上公开共享片段时，开启「移除位置」。',
+      ],
+      faqs: [
+        {
+          q: '压缩后的视频会跳到「最近项目」最下面并变成今天的日期吗？',
+          a: '不会。ShrinkKit 会把原始创建日期写回 PhotoKit 资产，让它停留在真正的时间顺序位置。',
+        },
+      ],
     },
     'free-up-iphone-storage-without-icloud': {
       badge: '空间诊断 • Space Saver',
       shortTitle: '不买 iCloud+ 释放几十 GB',
       title: '不用升级 iCloud+ 也能释放几十 GB iPhone 存储空间',
       excerpt: '批量瘦身 4K 大视频、精简实况照片、清理相似连拍，一次找回大量可用容量。',
+      steps: [
+        {
+          title: '打开 ShrinkKit 的 Space Saver 标签页',
+          body: '立即看到大型 4K 视频、实况照片与相似连拍各能回收多少 GB。',
+        },
+        {
+          title: '批量缩小你最大的视频',
+          body: '把多支巨大片段排入队列，并在灵动岛上实时跟踪进度。',
+        },
+        {
+          title: '清理相似照片与臃肿的实况照片',
+          body: '保留每个连拍中最锐利的最佳照片，并精简非必要的实况照片。',
+        },
+      ],
+      checklist: [
+        '确认新副本看起来很好后，记得清空 iOS 的「最近删除」。',
+        '从 500 MB 以上的视频开始，回收 GB 最快。',
+      ],
+      faqs: [
+        {
+          q: 'ShrinkKit 能压缩目前存在 iCloud 的视频吗（「优化 iPhone 储存空间」）？',
+          a: '可以。ShrinkKit 会按需下载所需资产，在本地压缩，再把较小的版本存回你的图库。',
+        },
+      ],
     },
     'shrink-live-photos-iphone': {
       badge: '实况瘦身 • Live Photo',
       shortTitle: '批量瘦身 Live Photo',
       title: '批量瘦身 iPhone 实况照片（Live Photo）释放数 GB 空间',
       excerpt: '移除非必要实况照片中的动态视频流，保留高画质静态图与全部拍摄元数据。',
+      steps: [
+        {
+          title: '在 Space Saver 或「工具」中打开实况照片瘦身',
+          body: 'ShrinkKit 会扫描你的实况照片，并估算总共可回收的空间。',
+        },
+        {
+          title: '挑选不需要动态的实况照片',
+          body: '收据、文件、风景与静态画面很少需要 3 秒的视频片段。',
+        },
+        {
+          title: '转成静态照片，并把原片移到「最近删除」',
+          body: '你的高分辨率静态帧、日期、GPS 与相簿链接都原封不动。',
+        },
+      ],
+      checklist: [
+        '宠物、孩子与动作瞬间，请保留实况动态。',
+        '瘦身静态画面与相机拍的截图，立即省空间。',
+      ],
+      faqs: [
+        {
+          q: '瘦身实况照片会降低静态照片的分辨率吗？',
+          a: '不会。它只移除配对的动态视频流，保留全分辨率的静态图像。',
+        },
+      ],
     },
     'clean-similar-duplicate-photos-iphone': {
       badge: '照片清理 • 本地 Vision',
       shortTitle: '清理相似与重复照片',
       title: '离线查找并清理 iPhone 相似连拍与重复照片',
       excerpt: '基于 Apple Vision 本地聚类并智能推荐 Best Shot，安全移入系统最近删除。',
+      steps: [
+        {
+          title: '在 ShrinkKit 中启动「相似与重复照片」',
+          body: '两阶段本地聚类能精准找出完全重复与近乎相同的连拍。',
+        },
+        {
+          title: '查看自动挑选的最佳照片',
+          body: 'ShrinkKit 会优先考虑收藏、睁开的眼睛、锐利度、分辨率与实况照片。',
+        },
+        {
+          title: '安全地清理选定的多余照片',
+          body: '多余照片会移到 iOS「最近删除」，需要时 30 天内可以恢复。',
+        },
+      ],
+      checklist: [
+        '点「清理」之前，先逐组快速检查。',
+        '收藏会自动优先成为最佳照片。',
+      ],
+      faqs: [
+        {
+          q: 'ShrinkKit 如何挑选最佳照片？',
+          a: '它先给收藏评分，再依面部／眼睛质量、锐利度、像素分辨率与是否为实况照片来评分。',
+        },
+      ],
     },
     'batch-compress-photos-heic-jpg': {
       badge: '图片压缩 • HEIC/JPG',
       shortTitle: '批量压缩 HEIC / JPG 照片',
       title: '本地批量压缩 iPhone 照片（HEIC、JPG 与 48MP）',
       excerpt: '支持批量缩小高像素照片与 HDR Gain Map 照片，保留 EXIF 与相簿。',
+      steps: [
+        {
+          title: '在「工具」中打开批量照片压缩',
+          body: '一次选取数十张沉重的照片或 48 MP 拍摄。',
+        },
+        {
+          title: '挑选目标质量或最大尺寸',
+          body: '选择 HEIC 以获得最高效率，或 JPG 以便到处共享。',
+        },
+        {
+          title: '安全地导出或替换原始文件',
+          body: '把照片存回图库，日期与相簿保持完好。',
+        },
+      ],
+      checklist: [
+        '在 iPhone／Mac 上典藏时使用 HEIC。',
+        '上传到旧式网页表单时使用 JPG。',
+      ],
+      faqs: [
+        {
+          q: 'ShrinkKit 能正确处理 iPhone 的 HDR 增益图照片吗？',
+          a: '可以。ShrinkKit 会做正确的 SDR 色调映射，让高光不被裁剪也不变暗。',
+        },
+      ],
     },
     'video-to-gif-extract-audio-iphone': {
       badge: '轻量工具 • GIF 与音频',
       shortTitle: '视频转 GIF 与提取音频',
       title: 'iPhone 离线将视频转为 GIF 动图或提取音频',
       excerpt: '无需网页转换器，断网也能快速导出高清 GIF 或 M4A 音频。',
+      steps: [
+        {
+          title: '打开「工具」→「视频转 GIF」或「提取音频」',
+          body: '从「照片」或「文件」App 挑选任何视频。',
+        },
+        {
+          title: '调整裁剪或输出设置',
+          body: '设置帧率与宽度，做出清晰轻量的 GIF，或直接提取音频。',
+        },
+        {
+          title: '立即保存或共享',
+          body: '直接导出到「文件」、信息或 Discord。',
+        },
+      ],
+      checklist: [
+        '把 GIF 控制在 10 秒以内、15–20 fps，文件流畅又精巧。',
+      ],
+      faqs: [
+        {
+          q: '把视频转成 GIF 或音频需要网络连接吗？',
+          a: '不需要。全部在你的 iPhone 上离线运行。',
+        },
+      ],
     },
     'compress-without-full-photo-access': {
       badge: '隐私模式 • 零相册权限',
       shortTitle: '无需完整相册权限即可压缩',
       title: '不给完整相册权限，也能用 PhotosPicker 与文件 App 压缩视频',
       excerpt: '完全尊重隐私，支持零权限单选视频或直接导入“文件”App 中的视频。',
+      steps: [
+        {
+          title: '选择「挑选视频（无需权限）」或「从文件导入」',
+          body: '只选取你想压缩的那支视频——ShrinkKit 永远看不到你图库的其余部分。',
+        },
+        {
+          title: '压缩并共享或保存',
+          body: '直接通过共享表单导出，或只把压缩结果存回「照片」。',
+        },
+      ],
+      checklist: [
+        '单支片段想获得最大隐私时，使用 PhotosPicker。',
+        '只有当你想让 Space Saver 扫描整个图库寻找大文件时，才授予完整权限。',
+      ],
+      faqs: [
+        {
+          q: '如果我在照片权限上点了「不允许」，还能用 ShrinkKit 吗？',
+          a: '可以。PhotosPicker、从「文件」导入与共享表单扩展，都能在没有完整图库权限的情况下运作。',
+        },
+      ],
     },
     'split-preview-anti-bloat-compression': {
       badge: '画质保障 • 对比与护栏',
       shortTitle: '3 秒卷帘对比与防反向护栏',
       title: '3 秒样片卷帘对比与防反向压缩护栏原理解析',
       excerpt: '压缩前先看 3 秒实时对比，已最优文件自动跳过不浪费电量。',
+      steps: [
+        {
+          title: '在任何视频上点「3 秒分屏预览」',
+          body: 'ShrinkKit 只用几秒编码一段 3 秒示例，让你检查真实的压缩瑕疵。',
+        },
+        {
+          title: '在「原始」与「压缩后」之间滑动卷帘',
+          body: '在下定决心之前，检查文字、面孔与细致纹理。',
+        },
+        {
+          title: '让防反向护栏保护你的队列',
+          body: '若输出会比源文件更大、或几乎没有更小，ShrinkKit 会自动跳过。',
+        },
+      ],
+      checklist: [
+        '压缩水面、五彩纸屑或夜景等复杂场景时，使用分屏预览。',
+      ],
+      faqs: [
+        {
+          q: '为什么 ShrinkKit 把一支视频标记为「已跳过（已达最佳）」？',
+          a: '那支视频已经被高度压缩。再编码会浪费电力或让文件变大，因此 ShrinkKit 的护栏会保护你。',
+        },
+      ],
     },
     'offline-vs-cloud-video-compression': {
       badge: '对比评测 • 本地 vs 云端',
       shortTitle: '本地压缩 vs 在线云端压缩',
       title: '为什么 iPhone 本地离线视频压缩全面胜过在线网页压缩',
       excerpt: '零上传等待、不耗流量、不泄露隐私，且不丢失相簿与时间线。',
+      steps: [
+        {
+          title: '比较速度：本地 VideoToolbox vs 上传＋排队＋下载',
+          body: '设备端硬件编码在云端网站连你的 2 GB 文件都还没上传完之前就结束了。',
+        },
+        {
+          title: '比较隐私与元数据',
+          body: '云端网站会剥离你的「照片」相簿，并要求你信任未知的保留政策。ShrinkKit 从不接触服务器。',
+        },
+      ],
+      checklist: [
+        '避免把私人的家庭视频或敏感的工作片段，上传到有广告的网页压缩工具。',
+      ],
+      faqs: [
+        {
+          q: '离线压缩在飞机上或没有信号时能用吗？',
+          a: '可以，适用于所有储存在你 iPhone 本地的视频与照片。',
+        },
+      ],
     },
   },
   'zh-tw': {
@@ -786,26 +1153,457 @@ const OVERRIDES: Partial<Record<LocaleCode, Partial<Record<GuideSlug, LocalizedG
       shortTitle: '高畫質壓縮 4K 影片',
       title: '如何在 iPhone 上壓縮 4K 影片同時維持清晰畫質',
       excerpt: '透過 Apple VideoToolbox HEVC 將 4K/60fps 影片縮小 70%–85%，完整保留拍攝時間、GPS 與相簿。',
+      steps: [
+        {
+          title: '在 ShrinkKit 中挑選最大的 4K 影片',
+          body: '打開 ShrinkKit 並按「最大優先」排序。沉重的 4K/60fps 與 HDR 影片會帶著精確檔案大小出現在最上方。',
+        },
+        {
+          title: '選擇智慧壓縮或自訂解析度',
+          body: '智慧壓縮會平衡位元率與解析度（例如 4K 或 1080p HEVC），在不出現可見色塊的情況下最大化節省空間。',
+        },
+        {
+          title: '檢查 3 秒分屏預覽',
+          body: '在 3 秒範例片段上拖動即時簾幕，在編碼整部影片之前先驗證銳利度與色彩。',
+        },
+        {
+          title: '儲存並把原片移到「最近刪除」',
+          body: 'ShrinkKit 會驗證音訊／視訊軌完整性，遷移日期、GPS 與相簿，並讓你一鍵安全刪除原始檔案。',
+        },
+      ],
+      checklist: [
+        '使用 HEVC（H.265）以獲得 iPhone 上最高的壓縮效率。',
+        '開啟「保留中繼資料與相簿」，讓你的時間軸保持正確的先後順序。',
+        '在快速運動或樹葉等場景上，務必用 3 秒分屏預覽確認。',
+      ],
+      faqs: [
+        {
+          q: '1 GB 的 iPhone 4K 影片可以省下多少空間？',
+          a: '大多數 4K/60fps 影片能從約 1.0 GB 縮小到 150–280 MB，在手機與電視螢幕上依然清晰銳利。',
+        },
+        {
+          q: 'ShrinkKit 會自動刪除我的原始影片嗎？',
+          a: '不會。你永遠先檢視壓縮結果，再點「刪除原始檔案」，舊副本才會移到 iOS「最近刪除」（30 天內可復原）。',
+        },
+      ],
     },
     'discord-10mb-video-compression': {
       badge: '社群限制 • Discord',
       shortTitle: 'Discord 10MB 壓縮',
       title: 'iPhone 影片如何一鍵壓縮到 10MB 以內傳送至 Discord',
+      excerpt: '精準命中 Discord 的 10 MB 免費上傳上限，不必反覆試誤拉滑桿——選好 Discord 10 MB 預設，從分享表單直接送出。',
+      steps: [
+        {
+          title: '在 ShrinkKit 或透過分享表單開啟影片',
+          body: '在「照片」中對任何影片點「分享」並選擇 ShrinkKit，或在 App 內選取。',
+        },
+        {
+          title: '點選「Discord 10 MB」目標大小預設',
+          body: 'ShrinkKit 會計算最佳位元率與解析度預算，讓最終檔案穩穩落在 10 MB 以下。',
+        },
+        {
+          title: '可選：在公開伺服器上移除 GPS',
+          body: '若要發佈到公開 Discord 頻道，請開啟「分享時移除位置」。',
+        },
+        {
+          title: '匯出並直接上傳到 Discord',
+          body: '把壓縮後的檔案直接分享到 Discord，不需要 Nitro。',
+        },
+      ],
+      checklist: [
+        '在 10 MB 以下留一點餘裕（ShrinkKit 會自動以約 9.5 MB 為目標）。',
+        '若朋友在舊 Windows 或網頁瀏覽器上觀看，請使用 H.264 + SDR。',
+        '在公開伺服器發佈前，先開啟「移除位置」。',
+      ],
+      faqs: [
+        {
+          q: '為什麼 Discord 會拒絕我 10.1 MB 的影片？',
+          a: 'Discord 對非 Nitro 帳號執行嚴格的二進位大小上限。ShrinkKit 的 10 MB 預設會略低於上限，讓上傳穩定成功。',
+        },
+        {
+          q: '可以不先打開 ShrinkKit，直接從「照片」壓縮嗎？',
+          a: '可以。直接從「照片」或「檔案」使用 ShrinkKit 的分享表單擴充功能即可。',
+        },
+      ],
     },
     'email-25mb-video-compression': {
       badge: '郵件附件 • 25MB',
       shortTitle: 'Email / Gmail 25MB 壓縮',
       title: '將 iPhone 影片壓縮至 25MB 以內輕鬆寄送 Email 與 Gmail',
+      excerpt: '多數郵件服務商把附件上限設在 25 MB（部分企業伺服器為 20 MB）。把 iPhone 影片縮小到精確的 MB 目標，並使用通用性最高的 H.264 播放格式。',
+      steps: [
+        {
+          title: '在 ShrinkKit 中選取你的片段',
+          body: '從圖庫或「檔案」App 中選擇影片。',
+        },
+        {
+          title: '點選「電子郵件 25 MB」預設（或輸入 18–20 MB）',
+          body: '郵件編碼會帶來額外的 MIME 開銷，因此以 20–23 MB 為目標能確保在 Gmail、Outlook 與 Apple Mail 中順利送達。',
+        },
+        {
+          title: '使用 H.264 + SDR 以獲得通用桌面播放',
+          body: '確保 Windows、macOS 與網頁郵件上的收件者都能播放附件，不會跳出編解碼警告。',
+        },
+        {
+          title: '附加並寄出',
+          body: '點「分享」，直接從結果畫面選擇 Mail 或 Gmail。',
+        },
+      ],
+      checklist: [
+        '記得 MIME Base64 編碼會為原始附件增加約 33% 開銷——面對嚴格伺服器時，把影片控制在約 18–23 MB。',
+        '寄給未知的 Windows／Android 收件者時，優先選擇 H.264 而非 HEVC。',
+      ],
+      faqs: [
+        {
+          q: '為什麼 24 MB 的影片在 Gmail 寄送失敗？',
+          a: '郵件附件會經過 Base64 編碼，酬載大小隨之增加。使用 18–22 MB 目標或 Mail Drop 就能避免被拒。',
+        },
+      ],
+    },
+    'whatsapp-imessage-video-compression': {
+      badge: '即時通訊 • WhatsApp',
+      shortTitle: 'WhatsApp 與 iMessage 壓縮',
+      title: '壓縮 WhatsApp 與 iMessage 影片，避免被二次糊化',
+      excerpt: '通訊軟體會粗暴地二次壓縮過大的影片。先在 ShrinkKit 裡乾淨地壓好，能保留更銳利的動態，行動網路下傳送也更快。',
+      steps: [
+        {
+          title: '在打開 WhatsApp 之前先挑好影片',
+          body: '先壓縮可以避開 WhatsApp 粗暴的自動降解析。',
+        },
+        {
+          title: '選擇智慧壓縮或 15–30 MB 自訂目標',
+          body: '以乾淨的 VideoToolbox 位元率保留 1080p 解析度。',
+        },
+        {
+          title: '跨平台分享時把 HDR 轉成 SDR',
+          body: '避免在舊 Android 手機上顏色發白。',
+        },
+      ],
+      checklist: [
+        '把 iPhone 的 Dolby Vision 片段傳到 Android 聊天時，請使用 SDR 色調對映。',
+        '把片段控制在 16–30 MB 以下，4G/5G 上傳更快。',
+      ],
+      faqs: [
+        {
+          q: '為什麼 iPhone 影片用 WhatsApp 傳送後顏色會發白？',
+          a: '有些通訊軟體會在不做色調對映的情況下剝除 10 位元 HDR 中繼資料。ShrinkKit 的 HDR 轉 SDR 合成能讓膚色與高光保持自然。',
+        },
+      ],
     },
     'preserve-hdr-dolby-vision-video': {
       badge: '色彩與 HDR • 10-bit',
       shortTitle: '保留 10-bit HDR 與杜比視界',
       title: '壓縮 iPhone 影片時如何保留 HDR 杜比視界不發灰、不過曝',
+      excerpt: '別再讓壓縮後的 iPhone 影片發灰、過曝或發紫。可選擇原生保留 10 位元 HDR，或精準地做 HDR 轉 SDR 色調對映。',
+      steps: [
+        {
+          title: '在 ShrinkKit 中打開 HDR 影片',
+          body: 'ShrinkKit 會自動偵測 10 位元 HLG、PQ 與 Dolby Vision 軌道，並以 HDR 徽章標示。',
+        },
+        {
+          title: '選擇「保留 HDR」或「轉換為 SDR」',
+          body: '保留 HDR 會為 Apple 裝置與新款電視保留完整的 10 位元動態範圍。轉換為 SDR 則會做正確的色調對映，方便到處分享。',
+        },
+        {
+          title: '在 3 秒分屏預覽中驗證高光',
+          body: '在執行完整匯出之前，先並排檢查明亮的天空與膚色。',
+        },
+      ],
+      checklist: [
+        '絕不要在沒有色調對映的情況下，用 8 位元 H.264 編碼器處理 HDR 素材。',
+        '為 iPhone、iPad、Mac 與 Apple TV 典藏回憶時，使用「保留 HDR」。',
+      ],
+      faqs: [
+        {
+          q: '為什麼其他壓縮工具會讓 HDR 影片過曝？',
+          a: '它們把 10 位元 HLG／PQ 當成標準 8 位元 SDR 來解碼，沒有做色彩空間轉換，於是高光爆掉。ShrinkKit 會明確處理這兩條路徑。',
+        },
+      ],
+    },
+    'hevc-vs-h264-iphone': {
+      badge: '編碼對比 • HEVC vs H.264',
+      shortTitle: 'HEVC 與 H.264 怎麼選',
+      title: 'iPhone 影片壓縮選 HEVC（H.265）還是 H.264？',
+      excerpt: 'HEVC 能在相同畫質下把檔案縮小多達 40–50%；H.264 則保證在幾乎所有舊螢幕與瀏覽器上都能播放。',
+      steps: [
+        {
+          title: '個人儲存與 Apple 生態選 HEVC（H.265）',
+          body: '最適合釋放 iPhone 與 iCloud 空間，同時保留 4K 與 10 位元 HDR。',
+        },
+        {
+          title: 'Discord、郵件與舊 PC 選 H.264',
+          body: '當收件者使用舊瀏覽器、Windows Media Player 或嵌入式網頁播放器時最合適。',
+        },
+      ],
+      checklist: [
+        '用 HEVC 做 Space Saver 的批次圖庫清理。',
+        '當相容性比最後 20% 的檔案大小更重要時，用 H.264。',
+      ],
+      faqs: [
+        {
+          q: 'HEVC 在 iPhone 上壓縮會比較慢嗎？',
+          a: '不會。現代 iPhone 具備專用的 Apple VideoToolbox 硬體編碼器，HEVC 與 H.264 都支援。',
+        },
+      ],
+    },
+    'keep-video-metadata-gps-albums': {
+      badge: '中繼資料 • 相簿保留',
+      shortTitle: '保留拍攝時間、GPS 與相簿',
+      title: '壓縮影片後如何保留原拍攝時間、GPS 與相簿歸屬',
+      excerpt: '多數壓縮工具會重設你的拍攝日期，並丟掉 GPS 與相簿連結。ShrinkKit 會自動保留建立日期、位置、我的最愛與相簿。',
+      steps: [
+        {
+          title: '確認「保留中繼資料與相簿」已開啟',
+          body: 'ShrinkKit 預設保留原始時間戳、GPS 座標與最愛狀態。',
+        },
+        {
+          title: '可選：開啟「分享時移除位置」',
+          body: '讓圖庫裡的副本保持完整，只在分享匯出時移除 GPS 座標。',
+        },
+        {
+          title: '在「照片」中檢視壓縮後的片段',
+          body: '縮小後的影片會留在完全相同的年份、旅程與相簿裡。',
+        },
+      ],
+      checklist: [
+        '個人圖庫清理時，保持「保留中繼資料與相簿」開啟。',
+        '在網路上公開分享片段時，開啟「移除位置」。',
+      ],
+      faqs: [
+        {
+          q: '壓縮後的影片會跳到「最近項目」最下面並變成今天的日期嗎？',
+          a: '不會。ShrinkKit 會把原始建立日期寫回 PhotoKit 資產，讓它停留在真正的時間順序位置。',
+        },
+      ],
     },
     'free-up-iphone-storage-without-icloud': {
       badge: '空間診斷 • Space Saver',
       shortTitle: '不買 iCloud+ 釋放數十 GB',
       title: '不用升級 iCloud+ 也能釋放數十 GB iPhone 儲存空間',
+      excerpt: '別再升級每月的 iCloud+ 方案了。批次縮小 4K 影片、精簡原況照片、清理重複連拍，全部在本機完成，找回數十 GB。',
+      steps: [
+        {
+          title: '打開 ShrinkKit 的 Space Saver 分頁',
+          body: '立即看到大型 4K 影片、原況照片與相似連拍各能回收多少 GB。',
+        },
+        {
+          title: '批次縮小你最大的影片',
+          body: '把多支巨大片段排入佇列，並在動態島上即時追蹤進度。',
+        },
+        {
+          title: '清理相似照片與臃腫的原況照片',
+          body: '保留每個連拍中最銳利的最佳照片，並精簡非必要的原況照片。',
+        },
+      ],
+      checklist: [
+        '確認新副本看起來很好後，記得清空 iOS 的「最近刪除」。',
+        '從 500 MB 以上的影片開始，回收 GB 最快。',
+      ],
+      faqs: [
+        {
+          q: 'ShrinkKit 能壓縮目前存在 iCloud 的影片嗎（「最佳化 iPhone 儲存空間」）？',
+          a: '可以。ShrinkKit 會按需下載所需資產，在本機壓縮，再把較小的版本存回你的圖庫。',
+        },
+      ],
+    },
+    'shrink-live-photos-iphone': {
+      badge: '原況瘦身 • Live Photo',
+      shortTitle: '批次瘦身原況照片',
+      title: '批次瘦身 iPhone 原況照片，釋放數 GB 空間',
+      excerpt: '每張原況照片都在靜態影像旁藏著一段 3 秒 MOV 影片。把非必要的原況照片轉成清晰的靜態照片，同時保留你的最愛完好無損。',
+      steps: [
+        {
+          title: '在 Space Saver 或「工具」中打開原況照片瘦身',
+          body: 'ShrinkKit 會掃描你的原況照片，並估算總共可回收的空間。',
+        },
+        {
+          title: '挑選不需要動態的原況照片',
+          body: '收據、文件、風景與靜態畫面很少需要 3 秒的影片片段。',
+        },
+        {
+          title: '轉成靜態照片，並把原片移到「最近刪除」',
+          body: '你的高解析度靜態畫面、日期、GPS 與相簿連結都原封不動。',
+        },
+      ],
+      checklist: [
+        '寵物、孩子與動作瞬間，請保留原況動態。',
+        '瘦身靜態畫面與相機拍的螢幕截圖，立即省空間。',
+      ],
+      faqs: [
+        {
+          q: '瘦身原況照片會降低靜態照片的解析度嗎？',
+          a: '不會。它只移除配對的動態影片串流，保留全解析度的靜態影像。',
+        },
+      ],
+    },
+    'clean-similar-duplicate-photos-iphone': {
+      badge: '照片清理 • 本機 Vision',
+      shortTitle: '清理相似與重複照片',
+      title: '在本機查找並清理 iPhone 相似連拍與重複照片',
+      excerpt: '連拍與近乎重複的照片會悄悄吃掉數 GB。ShrinkKit 以 Apple Vision 在裝置端聚類相似照片，並推薦最佳照片。',
+      steps: [
+        {
+          title: '在 ShrinkKit 中啟動「相似與重複照片」',
+          body: '兩階段本機聚類能精準找出完全重複與近乎相同的連拍。',
+        },
+        {
+          title: '檢視自動挑選的最佳照片',
+          body: 'ShrinkKit 會優先考慮我的最愛、睜開的眼睛、銳利度、解析度與原況照片。',
+        },
+        {
+          title: '安全地清理選定的多餘照片',
+          body: '多餘照片會移到 iOS「最近刪除」，需要時 30 天內可以復原。',
+        },
+      ],
+      checklist: [
+        '點「清理」之前，先逐組快速檢查。',
+        '我的最愛會自動優先成為最佳照片。',
+      ],
+      faqs: [
+        {
+          q: 'ShrinkKit 如何挑選最佳照片？',
+          a: '它先給我的最愛評分，再依臉部／眼睛品質、銳利度、像素解析度與是否為原況照片來評分。',
+        },
+      ],
+    },
+    'batch-compress-photos-heic-jpg': {
+      badge: '圖片壓縮 • HEIC/JPG',
+      shortTitle: '批次壓縮 HEIC／JPG 照片',
+      title: '在本機批次壓縮 iPhone 照片（HEIC、JPG 與 48MP）',
+      excerpt: '把 48 MP ProRAW、單眼 RAW 或沉重的 JPEG 匯出檔，批次縮小成清晰的 HEIC 或 JPG，並做正確的 SDR 色調對映與完整 EXIF 保留。',
+      steps: [
+        {
+          title: '在「工具」中打開批次照片壓縮',
+          body: '一次選取數十張沉重的照片或 48 MP 拍攝。',
+        },
+        {
+          title: '挑選目標品質或最大尺寸',
+          body: '選擇 HEIC 以獲得最高效率，或 JPG 以便到處分享。',
+        },
+        {
+          title: '安全地匯出或取代原始檔案',
+          body: '把照片存回圖庫，日期與相簿保持完好。',
+        },
+      ],
+      checklist: [
+        '在 iPhone／Mac 上典藏時使用 HEIC。',
+        '上傳到舊式網頁表單時使用 JPG。',
+      ],
+      faqs: [
+        {
+          q: 'ShrinkKit 能正確處理 iPhone 的 HDR 增益圖照片嗎？',
+          a: '可以。ShrinkKit 會做正確的 SDR 色調對映，讓高光不被裁切也不變暗。',
+        },
+      ],
+    },
+    'video-to-gif-extract-audio-iphone': {
+      badge: '輕量工具 • GIF 與音訊',
+      shortTitle: '影片轉 GIF 與擷取音訊',
+      title: '在 iPhone 離線把影片轉成 GIF 或擷取音訊',
+      excerpt: '不需要網頁轉換器，離線也能把短片轉成可分享的 GIF，或從講座與音樂片段擷取乾淨的 M4A／AAC 音訊。',
+      steps: [
+        {
+          title: '打開「工具」→「影片轉 GIF」或「擷取音訊」',
+          body: '從「照片」或「檔案」App 挑選任何影片。',
+        },
+        {
+          title: '調整裁切或輸出設定',
+          body: '設定幀率與寬度，做出清晰輕量的 GIF，或直接擷取音訊。',
+        },
+        {
+          title: '立即儲存或分享',
+          body: '直接匯出到「檔案」、訊息或 Discord。',
+        },
+      ],
+      checklist: [
+        '把 GIF 控制在 10 秒以內、15–20 fps，檔案流暢又精巧。',
+      ],
+      faqs: [
+        {
+          q: '把影片轉成 GIF 或音訊需要網路連線嗎？',
+          a: '不需要。全部在你的 iPhone 上離線運行。',
+        },
+      ],
+    },
+    'compress-without-full-photo-access': {
+      badge: '隱私模式 • 零相簿權限',
+      shortTitle: '無需完整相簿權限即可壓縮',
+      title: '不給完整相簿權限，也能用 PhotosPicker 與「檔案」壓縮影片',
+      excerpt: '不想授予完整的照片圖庫權限？ShrinkKit 完全支援 Apple 私密的 PhotosPicker 與「檔案」／iCloud Drive 選取器。',
+      steps: [
+        {
+          title: '選擇「挑選影片（無需權限）」或「從檔案匯入」',
+          body: '只選取你想壓縮的那支影片——ShrinkKit 永遠看不到你圖庫的其餘部分。',
+        },
+        {
+          title: '壓縮並分享或儲存',
+          body: '直接透過分享表單匯出，或只把壓縮結果存回「照片」。',
+        },
+      ],
+      checklist: [
+        '單支片段想獲得最大隱私時，使用 PhotosPicker。',
+        '只有當你想讓 Space Saver 掃描整個圖庫尋找大檔案時，才授予完整權限。',
+      ],
+      faqs: [
+        {
+          q: '如果我在照片權限上點了「不允許」，還能用 ShrinkKit 嗎？',
+          a: '可以。PhotosPicker、從「檔案」匯入與分享表單擴充功能，都能在沒有完整圖庫權限的情況下運作。',
+        },
+      ],
+    },
+    'split-preview-anti-bloat-compression': {
+      badge: '畫質保障 • 對比與護欄',
+      shortTitle: '3 秒簾幕對比與防反向護欄',
+      title: '3 秒範例簾幕對比與防反向壓縮護欄原理解析',
+      excerpt: '壓縮前先看 3 秒即時對比；已達最佳的檔案會自動跳過，不浪費電力。',
+      steps: [
+        {
+          title: '在任何影片上點「3 秒分屏預覽」',
+          body: 'ShrinkKit 只用幾秒編碼一段 3 秒範例，讓你檢查真實的壓縮瑕疵。',
+        },
+        {
+          title: '在「原始」與「壓縮後」之間滑動簾幕',
+          body: '在下定決心之前，檢查文字、臉孔與細緻紋理。',
+        },
+        {
+          title: '讓防反向護欄保護你的佇列',
+          body: '若輸出會比來源更大、或幾乎沒有更小，ShrinkKit 會自動跳過。',
+        },
+      ],
+      checklist: [
+        '壓縮水面、五彩紙屑或夜景等複雜場景時，使用分屏預覽。',
+      ],
+      faqs: [
+        {
+          q: '為什麼 ShrinkKit 把一支影片標記為「已跳過（已達最佳）」？',
+          a: '那支影片已經被高度壓縮。再編碼會浪費電力或讓檔案變大，因此 ShrinkKit 的護欄會保護你。',
+        },
+      ],
+    },
+    'offline-vs-cloud-video-compression': {
+      badge: '對比評測 • 本機 vs 雲端',
+      shortTitle: '本機壓縮 vs 線上雲端壓縮',
+      title: '為什麼 iPhone 本機離線影片壓縮全面勝過線上網頁壓縮',
+      excerpt: '零上傳等待、不耗流量、不洩露隱私，且不丟失相簿與時間軸。',
+      steps: [
+        {
+          title: '比較速度：本機 VideoToolbox vs 上傳＋排隊＋下載',
+          body: '裝置端硬體編碼在雲端網站連你的 2 GB 檔案都還沒上傳完之前就結束了。',
+        },
+        {
+          title: '比較隱私與中繼資料',
+          body: '雲端網站會剝除你的「照片」相簿，並要求你信任未知的保留政策。ShrinkKit 從不接觸伺服器。',
+        },
+      ],
+      checklist: [
+        '避免把私人的家庭影片或敏感的工作片段，上傳到有廣告的網頁壓縮工具。',
+      ],
+      faqs: [
+        {
+          q: '離線壓縮在飛機上或沒有訊號時能用嗎？',
+          a: '可以，適用於所有儲存在你 iPhone 本機的影片與照片。',
+        },
+      ],
     },
   },
   ja: {
@@ -813,26 +1611,458 @@ const OVERRIDES: Partial<Record<LocaleCode, Partial<Record<GuideSlug, LocalizedG
       badge: '動画圧縮 • 4K',
       shortTitle: '4K動画を綺麗に圧縮',
       title: 'iPhoneの4K動画を画質を保ったまま圧縮する方法',
+      excerpt: 'iPhoneの4K/60fps動画を、Apple VideoToolboxのHEVCで70〜85%小さく。画質はそのままに、撮影日時・GPS・アルバムも保持します。',
+      steps: [
+        {
+          title: 'ShrinkKitで一番大きい4K動画を選ぶ',
+          body: 'ShrinkKitを開いて「大きい順」に並べ替えましょう。4K/60fpsやHDRの重いクリップが、正確なファイルサイズ付きで上位に表示されます。',
+        },
+        {
+          title: 'スマート圧縮かカスタム解像度を選ぶ',
+          body: 'スマート圧縮はビットレートと解像度（例：4Kまたは1080p HEVC）のバランスを取り、ブロックノイズなく最大限小さくします。',
+        },
+        {
+          title: '3秒スプリットプレビューで確認する',
+          body: '3秒のサンプルクリップ上でライブカーテンをドラッグし、全体をエンコードする前にシャープさと色味をチェックできます。',
+        },
+        {
+          title: '保存して元の動画を「最近削除した項目」へ',
+          body: 'ShrinkKitが音声・映像トラックの完全性を検証し、日時・GPS・アルバムを引き継いだうえで、元の動画をワンタップで安全に削除できます。',
+        },
+      ],
+      checklist: [
+        '圧縮効率を最大化するならHEVC（H.265）を選びましょう。',
+        '「メタデータとアルバムを保持」をオンにして、タイムラインの時系列を崩さないようにしましょう。',
+        '動きの速いシーンや木の葉などのシーンでは、3秒スプリットプレビューで必ず確認を。',
+      ],
+      faqs: [
+        {
+          q: '1GBのiPhone 4K動画でどれくらい節約できますか？',
+          a: '多くの4K/60fps動画は約1.0GBから150〜280MBまで小さくなり、スマホでもテレビでもくっきりした画質を保てます。',
+        },
+        {
+          q: 'ShrinkKitが元の動画を自動で削除することはありますか？',
+          a: 'いいえ。圧縮結果を必ず先に確認し、「元の動画を削除」をタップして初めて、古いコピーがiOSの「最近削除した項目」（30日間復元可能）へ移動します。',
+        },
+      ],
     },
     'discord-10mb-video-compression': {
       badge: 'SNS制限 • Discord',
       shortTitle: 'Discord 10MB 圧縮',
       title: 'iPhone動画をDiscordの10MB制限以下に圧縮する方法',
+      excerpt: 'Discordの無料アップロード上限10MBに一発で収めます。スライダーの試行錯誤は不要。10MBプリセットを選んで、共有シートからそのまま送信できます。',
+      steps: [
+        {
+          title: 'ShrinkKitまたは共有シートから動画を開く',
+          body: '写真アプリで動画の「共有」をタップしてShrinkKitを選ぶか、アプリ内で選択します。',
+        },
+        {
+          title: '「Discord 10MB」プリセットをタップ',
+          body: 'ShrinkKitが最適なビットレートと解像度を計算し、最終ファイルが確実に10MB未満に収まるようにします。',
+        },
+        {
+          title: '任意：公開サーバー用にGPSを削除',
+          body: '公開Discordチャンネルに投稿する場合は「共有時に位置情報を削除」をオンにしましょう。',
+        },
+        {
+          title: '書き出してDiscordへ直接アップロード',
+          body: '圧縮したファイルをNitroなしでそのままDiscordへ共有できます。',
+        },
+      ],
+      checklist: [
+        '10MBに少し余裕を持たせましょう（ShrinkKitは自動で約9.5MBを狙います）。',
+        '友達が古いWindowsやブラウザで見る場合はH.264 + SDRがおすすめです。',
+        '公開サーバーに投稿する前に「位置情報を削除」をオンにしましょう。',
+      ],
+      faqs: [
+        {
+          q: '10.1MBの動画がDiscordに拒否されるのはなぜ？',
+          a: 'DiscordはNitroなしのアカウントに厳密なバイナリ上限を適用します。ShrinkKitの10MBプリセットは上限より少し小さめを狙うため、アップロードが安定して成功します。',
+        },
+        {
+          q: 'ShrinkKitを先に開かずに写真アプリから圧縮できますか？',
+          a: 'はい。写真アプリやファイルアプリから直接、ShrinkKitの共有シート拡張機能を使えます。',
+        },
+      ],
     },
     'email-25mb-video-compression': {
       badge: 'メール添付 • 25MB',
       shortTitle: 'メール 25MB 圧縮',
       title: 'Gmailやメール添付向けにiPhone動画を25MB以下へ圧縮',
+      excerpt: '多くのメールサービスは添付上限が25MB（一部の法人サーバーでは20MB）。iPhone動画を正確なMB指定で小さくし、汎用性の高いH.264で届けます。',
+      steps: [
+        {
+          title: 'ShrinkKitでクリップを選ぶ',
+          body: 'ライブラリまたはファイルアプリから動画を選びます。',
+        },
+        {
+          title: '「メール 25MB」プリセットをタップ（または18〜20MBを指定）',
+          body: 'メールはMIMEエンコードで容量が増えるため、20〜23MBを狙うとGmail・Outlook・Apple Mailで確実に届きます。',
+        },
+        {
+          title: 'パソコンでの再生に強いH.264 + SDRを使う',
+          body: 'Windows、macOS、Webメールの受信者がコーデック警告なく添付ファイルを開けます。',
+        },
+        {
+          title: '添付して送信',
+          body: '結果画面から「共有」をタップし、メールまたはGmailをそのまま選べます。',
+        },
+      ],
+      checklist: [
+        'MIMEのBase64エンコードで添付は約33%増える点に注意。厳しいサーバー向けには約18〜23MBに収めましょう。',
+        '相手のWindows/Android環境が不明な場合は、HEVCよりH.264を優先しましょう。',
+      ],
+      faqs: [
+        {
+          q: '24MBの動画がGmailで送れなかったのはなぜ？',
+          a: '添付ファイルはBase64エンコードで膨らみます。18〜22MBを目標にするか、Mail Dropを使えば拒否を避けられます。',
+        },
+      ],
+    },
+    'whatsapp-imessage-video-compression': {
+      badge: 'メッセージ • WhatsApp',
+      shortTitle: 'WhatsApp・iMessage向け圧縮',
+      title: 'WhatsApp・iMessage向けに動画を圧縮する方法',
+      excerpt: 'メッセージアプリは大きな動画を強引に圧縮してしまいます。先にShrinkKitできれいに圧縮しておけば、動きはシャープなまま、モバイル回線でも速く送れます。',
+      steps: [
+        {
+          title: 'WhatsAppを開く前に動画を選ぶ',
+          body: '先に圧縮しておくことで、WhatsAppの強引な自動ダウンスケールを回避できます。',
+        },
+        {
+          title: 'スマート圧縮か15〜30MBのカスタム指定を選ぶ',
+          body: 'VideoToolboxのクリーンなビットレートで1080p解像度を維持します。',
+        },
+        {
+          title: '他プラットフォームへ送る場合はHDRをSDRに変換',
+          body: '古いAndroidスマホで色が白っぽくなるのを防ぎます。',
+        },
+      ],
+      checklist: [
+        'iPhoneのDolby VisionクリップをAndroidのチャットへ送るときは、HDR→SDR変換を使いましょう。',
+        '4G/5Gで速く送るなら、クリップは16〜30MB以下に収めるのが目安です。',
+      ],
+      faqs: [
+        {
+          q: 'WhatsAppで送るとiPhone動画の色が白っぽくなるのはなぜ？',
+          a: '一部のメッセージアプリは10ビットHDRメタデータをトーンマッピングなしで破棄します。ShrinkKitのHDR→SDR合成なら、肌色もハイライトも自然なままです。',
+        },
+      ],
     },
     'preserve-hdr-dolby-vision-video': {
       badge: 'HDR・色再現 • 10-bit',
       shortTitle: '10-bit HDRを保持',
       title: 'iPhoneのHDR・Dolby Vision動画を白飛びさせず圧縮する方法',
+      excerpt: '圧縮したiPhone動画がグレーになったり、白飛びしたり、紫がかったりする問題を解決。10ビットHDRのネイティブ保持か、正確なHDR→SDRトーンマッピングを選べます。',
+      steps: [
+        {
+          title: 'ShrinkKitでHDR動画を開く',
+          body: 'ShrinkKitは10ビットのHLG・PQ・Dolby Visionトラックを自動検出し、HDRバッジを付けます。',
+        },
+        {
+          title: '「HDRを保持」か「SDRに変換」を選ぶ',
+          body: '「HDRを保持」はAppleデバイスや最新テレビ向けに10ビットのダイナミックレンジをそのまま保持。「SDRに変換」はどこへでも送れるよう適切にトーンマッピングします。',
+        },
+        {
+          title: '3秒スプリットプレビューでハイライトを確認',
+          body: '全体を書き出す前に、明るい空と肌色を左右で見比べられます。',
+        },
+      ],
+      checklist: [
+        'トーンマッピングなしでHDR映像を8ビットH.264でエンコードするのは厳禁です。',
+        'iPhone・iPad・Mac・Apple TV用のアーカイブには「HDRを保持」がおすすめです。',
+      ],
+      faqs: [
+        {
+          q: '他の圧縮アプリだとHDR動画が露出オーバーになるのはなぜ？',
+          a: '10ビットのHLG/PQを色空間変換なしに標準の8ビットSDRとしてデコードするため、ハイライトが飛んでしまいます。ShrinkKitは両方の経路を明示的に処理します。',
+        },
+      ],
+    },
+    'hevc-vs-h264-iphone': {
+      badge: 'コーデック • HEVC vs H.264',
+      shortTitle: 'HEVCとH.264の選び方',
+      title: 'iPhoneのHEVC（H.265）とH.264、どちらを選ぶ？',
+      excerpt: 'HEVCは同じ画質で最大40〜50%小さくなります。一方H.264は、ほぼすべての古い画面やブラウザで再生できる安心感があります。',
+      steps: [
+        {
+          title: '個人保存とAppleエコシステムにはHEVC（H.265）',
+          body: '4Kと10ビットHDRを保ったまま、iPhoneとiCloudの空き容量を増やすのに最適です。',
+        },
+        {
+          title: 'Discord・メール・古いPCにはH.264',
+          body: '相手が古いブラウザ、Windows Media Player、埋め込みWebプレイヤーを使う場合に最適です。',
+        },
+      ],
+      checklist: [
+        'ライブラリの一括整理（Space Saver）にはHEVCを。',
+        '最後の20%のファイルサイズより互換性を優先するならH.264を。',
+      ],
+      faqs: [
+        {
+          q: 'HEVCはiPhoneでの圧縮が遅いのですか？',
+          a: 'いいえ。最近のiPhoneにはHEVC・H.264両対応のVideoToolboxハードウェアエンコーダが搭載されています。',
+        },
+      ],
+    },
+    'keep-video-metadata-gps-albums': {
+      badge: 'メタデータ • アルバム',
+      shortTitle: '日時・GPS・アルバムを保持',
+      title: '圧縮しても撮影日時・GPS・アルバムを保持する方法',
+      excerpt: '多くの圧縮アプリは撮影日時をリセットし、GPSやアルバムの紐付けを失います。ShrinkKitは作成日時・位置情報・お気に入り・アルバムを自動で保持します。',
+      steps: [
+        {
+          title: '「メタデータとアルバムを保持」がオンか確認',
+          body: 'ShrinkKitはデフォルトで元のタイムスタンプ、GPS座標、お気に入り状態を保持します。',
+        },
+        {
+          title: '任意：「共有時に位置情報を削除」をオン',
+          body: 'ライブラリ内のコピーはそのままに、共有する書き出しだけGPS座標を取り除けます。',
+        },
+        {
+          title: '圧縮したクリップを写真アプリで確認',
+          body: '小さくなった動画も、同じ年・同じ旅行・同じアルバムの中に残ります。',
+        },
+      ],
+      checklist: [
+        '個人ライブラリの整理には「メタデータとアルバムを保持」をオンのままに。',
+        'オンラインで公開共有するときは「位置情報を削除」をオンにしましょう。',
+      ],
+      faqs: [
+        {
+          q: '圧縮した動画が「最近の項目」の一番下に今日の日付で移動しませんか？',
+          a: '移動しません。ShrinkKitは元の作成日時をPhotoKitのアセットに書き戻すため、本来の時系列の位置に残ります。',
+        },
+      ],
     },
     'free-up-iphone-storage-without-icloud': {
       badge: '容量節約 • Space Saver',
       shortTitle: 'iCloud+なしで容量確保',
       title: 'iCloud+を増量せずにiPhoneの空き容量を数十GB増やす方法',
+      excerpt: 'iCloud+の月額プランを上げるのはもう終わりに。4K動画の一括圧縮、Live Photosのスリム化、重複バーストの整理をすべて端末内で行い、数十GBを取り戻せます。',
+      steps: [
+        {
+          title: 'ShrinkKitの「Space Saver」タブを開く',
+          body: '大きな4K動画・Live Photos・類似バーストごとに、取り戻せるGB数が一目で分かります。',
+        },
+        {
+          title: '一番大きな動画をまとめて圧縮',
+          body: '巨大なクリップを複数キューに入れ、Dynamic Islandで進捗をライブ確認できます。',
+        },
+        {
+          title: '類似写真と太いLive Photosを整理',
+          body: '各バーストのベストショットを残し、不要なLive Photosをスリム化します。',
+        },
+      ],
+      checklist: [
+        '新しいコピーの出来栄えを確認したら、iOSの「最近削除した項目」を空にしましょう。',
+        '500MB超の動画から始めると、最速でGB単位の成果が出ます。',
+      ],
+      faqs: [
+        {
+          q: 'iCloudに保存された動画（「iPhoneのストレージを最適化」）も圧縮できますか？',
+          a: 'はい。ShrinkKitが必要なアセットをその場でダウンロードし、端末内で圧縮して、小さくなった版をライブラリに戻します。',
+        },
+      ],
+    },
+    'shrink-live-photos-iphone': {
+      badge: 'Live Photos • 整理',
+      shortTitle: 'Live Photosをスリム化',
+      title: 'iPhoneのLive Photosを小さくしてGB単位で節約',
+      excerpt: 'Live Photoには静止画の裏に3秒のMOV動画が隠れています。不要なLive Photosをくっきりした静止画に変換し、お気に入りはそのまま残せます。',
+      steps: [
+        {
+          title: 'Space Saverまたはツールで「Live Photoスリム化」を開く',
+          body: 'ShrinkKitがLive Photosをスキャンし、取り戻せる容量の合計を推定します。',
+        },
+        {
+          title: '動きが要らないLive Photosを選ぶ',
+          body: '領収書・書類・風景・静物などのショットに、3秒の動画はほとんど必要ありません。',
+        },
+        {
+          title: '静止画に変換し、元を「最近削除した項目」へ',
+          body: '高解像度の静止画フレーム、日時、GPS、アルバムの紐付けはそのまま残ります。',
+        },
+      ],
+      checklist: [
+        'ペット・子ども・アクションシーンの瞬間はLiveの動きを残しましょう。',
+        '静物やカメラで撮ったスクリーンショット風の写真はスリム化で即節約。',
+      ],
+      faqs: [
+        {
+          q: 'Live Photoをスリム化すると静止画の解像度は下がりますか？',
+          a: '下がりません。付随する動画ストリームだけを取り除き、静止画はフル解像度のまま保持されます。',
+        },
+      ],
+    },
+    'clean-similar-duplicate-photos-iphone': {
+      badge: '写真整理 • Vision',
+      shortTitle: '類似・重複写真を整理',
+      title: 'iPhoneの類似写真・重複写真を整理する方法',
+      excerpt: 'バースト撮影やそっくりな写真が、気づかないうちにGB単位で容量を圧迫。ShrinkKitはApple Visionで端末内クラスタリングし、ベストショットをおすすめします。',
+      steps: [
+        {
+          title: 'ShrinkKitで「類似・重複写真」を起動',
+          body: '2段階のローカルクラスタリングで、完全な重複とほぼ同一のバーストを正確に見つけます。',
+        },
+        {
+          title: '自動選択されたベストショットを確認',
+          body: 'ShrinkKitはお気に入り、開いた目、シャープさ、解像度、Live Photoかどうかを優先します。',
+        },
+        {
+          title: '選んだ余分な写真を安全に整理',
+          body: '余分な写真はiOSの「最近削除した項目」へ移動するので、必要なら30日以内に復元できます。',
+        },
+      ],
+      checklist: [
+        '「整理」をタップする前に、各グループをざっと確認しましょう。',
+        'お気に入りは自動的にベストショットとして優先されます。',
+      ],
+      faqs: [
+        {
+          q: 'ShrinkKitはどうやってベストショットを選ぶのですか？',
+          a: 'お気に入りを最優先に、顔と目の品質、シャープさ、画素解像度、Live Photoかどうかをスコア化して選びます。',
+        },
+      ],
+    },
+    'batch-compress-photos-heic-jpg': {
+      badge: '写真圧縮 • HEIC/JPG',
+      shortTitle: '写真をまとめて圧縮',
+      title: 'iPhoneの写真をまとめて圧縮（HEIC・JPG）',
+      excerpt: '48MPのProRAW、一眼のRAW、重いJPEG書き出しを、適切なSDRトーンマッピングと完全なEXIF保持で、くっきりしたHEICやJPGにまとめて変換できます。',
+      steps: [
+        {
+          title: 'ツールで「写真の一括圧縮」を開く',
+          body: '重い写真や48MPのショットを一度に何十枚も選べます。',
+        },
+        {
+          title: '目標品質か最大サイズを選ぶ',
+          body: '効率最大ならHEIC、どこへでも送るならJPGを選びます。',
+        },
+        {
+          title: '安全に書き出すか元を置き換える',
+          body: '日時とアルバムを保持したままライブラリへ保存します。',
+        },
+      ],
+      checklist: [
+        'iPhone/MacでのアーカイブにはHEICを。',
+        '古いWebフォームへのアップロードにはJPGを。',
+      ],
+      faqs: [
+        {
+          q: 'iPhoneのHDRゲインマップ写真も正しく扱えますか？',
+          a: 'はい。ShrinkKitは適切なSDRトーンマッピングを適用するため、ハイライトが飛んだり暗くなったりしません。',
+        },
+      ],
+    },
+    'video-to-gif-extract-audio-iphone': {
+      badge: 'ツール • GIFと音声',
+      shortTitle: '動画をGIF化・音声抽出',
+      title: 'iPhone動画をGIFに変換・音声を抽出する方法',
+      excerpt: '短いクリップを共有しやすいGIFに変換したり、講義や音楽クリップからクリーンなM4A/AAC音声を取り出したり。Web変換サイトもアップロード待ちも不要です。',
+      steps: [
+        {
+          title: 'ツール →「動画をGIFに」または「音声を抽出」を開く',
+          body: '写真アプリやファイルアプリから任意の動画を選べます。',
+        },
+        {
+          title: 'トリミングや出力設定を調整',
+          body: 'フレームレートと幅を設定して軽くてくっきりしたGIFに。または音声をそのまま抽出します。',
+        },
+        {
+          title: 'そのまま保存・共有',
+          body: 'ファイル、メッセージ、Discordへ直接書き出せます。',
+        },
+      ],
+      checklist: [
+        'GIFは10秒以下・15〜20fpsに収めると、滑らかでコンパクトなファイルになります。',
+      ],
+      faqs: [
+        {
+          q: '動画のGIF化や音声抽出にネット接続は必要ですか？',
+          a: 'いいえ。すべてiPhone上でオフラインで動作します。',
+        },
+      ],
+    },
+    'compress-without-full-photo-access': {
+      badge: 'プライバシー • 権限ゼロ',
+      shortTitle: 'フルアクセスなしで圧縮',
+      title: '写真へのフルアクセスなしで動画を圧縮する方法',
+      excerpt: '写真ライブラリへのフルアクセスはちょっと…という方へ。ShrinkKitはAppleのプライベートなPhotosPickerと、ファイル/iCloud Driveのピッカーだけで完結します。',
+      steps: [
+        {
+          title: '「権限なしで動画を選ぶ」または「ファイルから読み込む」を選ぶ',
+          body: '圧縮したい動画だけを選ぶので、ShrinkKitがライブラリの残りを見ることは一切ありません。',
+        },
+        {
+          title: '圧縮して共有または保存',
+          body: '共有シートから直接書き出すか、圧縮結果だけを写真アプリへ戻せます。',
+        },
+      ],
+      checklist: [
+        '単発のクリップには、プライバシー最大のPhotosPickerを。',
+        'フルアクセスは、Space Saverにライブラリ全体から大きなファイルを探させたいときだけ許可しましょう。',
+      ],
+      faqs: [
+        {
+          q: '写真の権限で「許可しない」を押してしまっても使えますか？',
+          a: 'はい。PhotosPicker、ファイルからの読み込み、共有シート拡張機能はすべて、ライブラリへのフル権限なしで動作します。',
+        },
+      ],
+    },
+    'split-preview-anti-bloat-compression': {
+      badge: '画質 • プレビューとガードレール',
+      shortTitle: '3秒スプリットプレビューと保護',
+      title: '3秒スプリットプレビュー：肥大化を防ぐガードレール',
+      excerpt: '5分かけてエンコードしたのに、ぼやけた映像やもっと大きなファイルができたら台無し。3秒を左右でプレビューし、最適化済みのクリップは自動でスキップします。',
+      steps: [
+        {
+          title: '動画で「3秒スプリットプレビュー」をタップ',
+          body: 'ShrinkKitは3秒分だけを数秒でエンコードするので、実際の圧縮アーティファクトをその場で確認できます。',
+        },
+        {
+          title: 'カーテンを「元の動画」と「圧縮後」の間でスライド',
+          body: '文字・顔・細かい質感を、確定前にチェックできます。',
+        },
+        {
+          title: '肥大化防止のガードレールがキューを守る',
+          body: '出力が元の動画より大きくなる、またはほとんど小さくならない場合、ShrinkKitは自動でスキップします。',
+        },
+      ],
+      checklist: [
+        '水・紙吹雪・夜景など複雑なシーンを圧縮するときはスプリットプレビューを使いましょう。',
+      ],
+      faqs: [
+        {
+          q: '動画が「スキップ済み（すでに最適）」と表示されたのはなぜ？',
+          a: 'その動画はすでに十分に圧縮されています。再エンコードするとバッテリーを浪費するかファイルが大きくなるため、ShrinkKitのガードレールが守ってくれています。',
+        },
+      ],
+    },
+    'offline-vs-cloud-video-compression': {
+      badge: '比較 • プライバシー',
+      shortTitle: 'オフライン vs クラウド圧縮',
+      title: 'オフライン圧縮がクラウド圧縮に勝る理由',
+      excerpt: '2GBの4K動画をWeb圧縮サイトへアップロードするのは遅く、モバイルデータを消費し、私的な映像を第三者のサーバーに渡すことになります。端末内処理が勝る理由を解説します。',
+      steps: [
+        {
+          title: '速度を比較：ローカルVideoToolbox vs アップロード＋待機＋ダウンロード',
+          body: '端末内のハードウェアエンコードは、クラウドサイトが2GBファイルのアップロードを終える前に完了します。',
+        },
+        {
+          title: 'プライバシーとメタデータを比較',
+          body: 'クラウドサイトは写真のアルバム情報を剥がし、未知の保持ポリシーへの信頼を要求します。ShrinkKitはサーバーに一切触れません。',
+        },
+      ],
+      checklist: [
+        '家族の動画や仕事の機密クリップを、広告付きWeb圧縮サイトへアップロードするのは避けましょう。',
+      ],
+      faqs: [
+        {
+          q: 'オフライン圧縮は機内や圏外でも使えますか？',
+          a: 'はい。iPhone内にローカル保存されたすべての動画と写真で使えます。',
+        },
+      ],
     },
   },
   ko: {
@@ -840,26 +2070,1927 @@ const OVERRIDES: Partial<Record<LocaleCode, Partial<Record<GuideSlug, LocalizedG
       badge: '동영상 압축 • 4K',
       shortTitle: '4K 동영상 고화질 압축',
       title: '아이폰 4K 동영상을 화질 손실 없이 압축하는 방법',
+      excerpt: '아이폰 4K/60fps 동영상을 Apple VideoToolbox HEVC로 70~85% 줄이면서 화질, 촬영 날짜, GPS, 앨범은 그대로 유지하세요.',
+      steps: [
+        {
+          title: 'ShrinkKit에서 가장 큰 4K 동영상 고르기',
+          body: 'ShrinkKit을 열고 "큰 파일 순"으로 정렬하세요. 4K/60fps와 HDR 같은 무거운 클립이 정확한 파일 크기와 함께 맨 위에 나타납니다.',
+        },
+        {
+          title: '스마트 압축 또는 맞춤 해상도 선택',
+          body: '스마트 압축은 비트레이트와 해상도(예: 4K 또는 1080p HEVC)의 균형을 맞춰 깨짐 없이 최대한 줄여 줍니다.',
+        },
+        {
+          title: '3초 분할 미리보기로 확인하기',
+          body: '3초 샘플 클립 위에서 라이브 커튼을 드래그해 전체 인코딩 전에 선명도와 색감을 확인하세요.',
+        },
+        {
+          title: '저장하고 원본은 최근 삭제된 항목으로',
+          body: 'ShrinkKit이 오디오/비디오 트랙 무결성을 검증하고 날짜·GPS·앨범을 이전한 뒤, 원본을 한 번의 탭으로 안전하게 지울 수 있게 합니다.',
+        },
+      ],
+      checklist: [
+        '아이폰에서 압축 효율을 최대로 높이려면 HEVC(H.265)를 사용하세요.',
+        '"메타데이터 및 앨범 유지"를 켜 두면 타임라인의 시간 순서가 그대로 유지됩니다.',
+        '빠른 움직임이나 나뭇잎 장면에서는 3초 분할 미리보기로 꼭 확인하세요.',
+      ],
+      faqs: [
+        {
+          q: '1GB짜리 아이폰 4K 동영상에서 얼마나 절약할 수 있나요?',
+          a: '대부분의 4K/60fps 동영상은 약 1.0GB에서 150~280MB로 줄면서도 휴대폰과 TV 화면에서 선명함을 유지합니다.',
+        },
+        {
+          q: 'ShrinkKit이 원본 동영상을 자동으로 삭제하나요?',
+          a: '아니요. 항상 압축 결과를 먼저 확인한 뒤 "원본 삭제"를 탭해야 기존 복사본이 iOS 최근 삭제된 항목(30일간 복구 가능)으로 이동합니다.',
+        },
+      ],
     },
     'discord-10mb-video-compression': {
       badge: '업로드 제한 • Discord',
       shortTitle: 'Discord 10MB 압축',
       title: '아이폰 동영상을 Discord 10MB 이하로 맞추는 방법',
+      excerpt: 'Discord 무료 업로드 한도 10MB를 한 번에 맞추세요. 슬라이더를 이리저리 시험할 필요 없이 10MB 프리셋을 고르고 공유 시트에서 바로 보내면 됩니다.',
+      steps: [
+        {
+          title: 'ShrinkKit 또는 공유 시트에서 동영상 열기',
+          body: '사진 앱에서 아무 동영상이나 공유를 탭하고 ShrinkKit을 선택하거나, 앱 안에서 직접 고르세요.',
+        },
+        {
+          title: '"Discord 10MB" 프리셋 탭하기',
+          body: 'ShrinkKit이 최적의 비트레이트와 해상도를 계산해 최종 파일이 10MB 아래로 안전하게 들어가게 합니다.',
+        },
+        {
+          title: '선택 사항: 공개 서버용으로 GPS 제거',
+          body: '공개 Discord 채널에 올릴 때는 "공유 시 위치 제거"를 켜세요.',
+        },
+        {
+          title: '내보내고 Discord에 바로 업로드',
+          body: '압축된 파일을 Nitro 없이 Discord로 바로 공유할 수 있습니다.',
+        },
+      ],
+      checklist: [
+        '10MB 아래로 약간의 여유를 두세요(ShrinkKit은 자동으로 약 9.5MB를 목표로 합니다).',
+        '친구들이 오래된 Windows나 브라우저로 본다면 H.264 + SDR을 쓰세요.',
+        '공개 서버에 올리기 전에 "위치 제거"를 켜세요.',
+      ],
+      faqs: [
+        {
+          q: '왜 Discord는 10.1MB 동영상을 거부하나요?',
+          a: 'Discord는 Nitro가 없는 계정에 엄격한 이진 크기 제한을 적용합니다. ShrinkKit의 10MB 프리셋은 한도보다 살짝 아래를 노려 업로드가 안정적으로 성공합니다.',
+        },
+        {
+          q: 'ShrinkKit을 먼저 열지 않고 사진 앱에서 바로 압축할 수 있나요?',
+          a: '네. 사진 앱이나 파일 앱에서 바로 ShrinkKit의 공유 시트 확장 기능을 쓸 수 있습니다.',
+        },
+      ],
     },
     'email-25mb-video-compression': {
       badge: '이메일 첨부 • 25MB',
       shortTitle: '이메일 25MB 압축',
       title: 'Gmail·이메일 첨부용으로 아이폰 동영상 25MB 이하 압축하기',
+      excerpt: '대부분의 메일 서비스는 첨부를 25MB로 제한합니다(일부 회사 서버는 20MB). 아이폰 동영상을 정확한 MB 크기로 줄이고 범용 H.264로 보내세요.',
+      steps: [
+        {
+          title: 'ShrinkKit에서 클립 선택하기',
+          body: '보관함이나 파일 앱에서 동영상을 고르세요.',
+        },
+        {
+          title: '"이메일 25MB" 프리셋 탭하기(또는 18~20MB 입력)',
+          body: '메일 인코딩에는 MIME 오버헤드가 붙기 때문에 20~23MB를 노리면 Gmail, Outlook, Apple Mail에서 확실히 전달됩니다.',
+        },
+        {
+          title: '데스크톱 재생을 위해 H.264 + SDR 사용',
+          body: 'Windows, macOS, 웹메일 수신자가 코덱 경고 없이 첨부를 재생할 수 있습니다.',
+        },
+        {
+          title: '첨부하고 보내기',
+          body: '결과 화면에서 공유를 탭하고 Mail이나 Gmail을 바로 선택하세요.',
+        },
+      ],
+      checklist: [
+        'MIME Base64 인코딩으로 첨부가 약 33% 불어난다는 점을 기억하세요. 엄격한 서버에는 약 18~23MB로 맞추는 게 좋습니다.',
+        '상대방의 Windows/Android 환경을 모를 때는 HEVC보다 H.264를 우선하세요.',
+      ],
+      faqs: [
+        {
+          q: '24MB 동영상이 Gmail에서 왜 실패했나요?',
+          a: '첨부 파일은 Base64로 인코딩되면서 크기가 늘어납니다. 18~22MB를 목표로 하거나 Mail Drop을 쓰면 거부를 피할 수 있습니다.',
+        },
+      ],
+    },
+    'whatsapp-imessage-video-compression': {
+      badge: '메시징 • WhatsApp',
+      shortTitle: 'WhatsApp·iMessage 압축',
+      title: 'WhatsApp·iMessage용 동영상 압축하는 방법',
+      excerpt: '메시징 앱은 큰 동영상을 가차 없이 뭉개 버립니다. ShrinkKit에서 먼저 깔끔하게 압축하면 움직임은 더 선명하게, 전송은 모바일 데이터에서도 더 빠르게 됩니다.',
+      steps: [
+        {
+          title: 'WhatsApp을 열기 전에 동영상 고르기',
+          body: '미리 압축하면 WhatsApp의 가혹한 자동 축소를 피할 수 있습니다.',
+        },
+        {
+          title: '스마트 압축 또는 15~30MB 맞춤 목표 선택',
+          body: 'VideoToolbox의 깨끗한 비트레이트로 1080p 해상도를 유지하세요.',
+        },
+        {
+          title: '플랫폼 간 공유 시 HDR을 SDR로 변환',
+          body: '오래된 Android 휴대폰에서 색이 바래 보이는 현상을 막아 줍니다.',
+        },
+      ],
+      checklist: [
+        '아이폰 Dolby Vision 클립을 Android 채팅으로 보낼 때는 HDR→SDR 변환을 쓰세요.',
+        '4G/5G에서 빠르게 올리려면 클립을 16~30MB 아래로 유지하세요.',
+      ],
+      faqs: [
+        {
+          q: 'WhatsApp으로 보내면 아이폰 동영상 색이 왜 바래 보이나요?',
+          a: '일부 메시징 앱은 톤 매핑 없이 10비트 HDR 메타데이터를 버립니다. ShrinkKit의 HDR→SDR 합성은 피부 톤과 하이라이트를 자연스럽게 유지합니다.',
+        },
+      ],
     },
     'preserve-hdr-dolby-vision-video': {
       badge: 'HDR 색상 • 10-bit',
       shortTitle: '10-bit HDR 유지',
       title: '아이폰 HDR 및 Dolby Vision 동영상 색감 유지하며 압축하기',
+      excerpt: '압축한 아이폰 동영상이 회색으로 뜨거나, 하얗게 날아가거나, 보라색으로 변하는 문제를 해결하세요. 10비트 HDR 원본 유지와 정확한 HDR→SDR 톤 매핑 중 선택할 수 있습니다.',
+      steps: [
+        {
+          title: 'ShrinkKit에서 HDR 동영상 열기',
+          body: 'ShrinkKit은 10비트 HLG, PQ, Dolby Vision 트랙을 자동으로 감지해 HDR 배지를 붙입니다.',
+        },
+        {
+          title: '"HDR 유지" 또는 "SDR로 변환" 선택',
+          body: '"HDR 유지"는 Apple 기기와 최신 TV를 위해 10비트 다이내믹 레인지를 그대로 보존합니다. "SDR로 변환"은 어디서든 공유할 수 있게 올바르게 톤 매핑합니다.',
+        },
+        {
+          title: '3초 분할 미리보기로 하이라이트 확인',
+          body: '전체 내보내기 전에 밝은 하늘과 피부 톤을 나란히 비교하세요.',
+        },
+      ],
+      checklist: [
+        '톤 매핑 없이 HDR 영상을 8비트 H.264 인코더로 처리하면 절대 안 됩니다.',
+        '아이폰, 아이패드, Mac, Apple TV용 보관에는 "HDR 유지"를 쓰세요.',
+      ],
+      faqs: [
+        {
+          q: '다른 압축 앱은 왜 HDR 동영상을 과노출로 만드나요?',
+          a: '10비트 HLG/PQ를 색 공간 변환 없이 표준 8비트 SDR로 디코딩해 하이라이트가 날아가 버립니다. ShrinkKit은 두 경로를 명시적으로 처리합니다.',
+        },
+      ],
+    },
+    'hevc-vs-h264-iphone': {
+      badge: '코덱 • HEVC vs H.264',
+      shortTitle: 'HEVC와 H.264 고르기',
+      title: '아이폰 HEVC(H.265)와 H.264, 무엇을 고를까?',
+      excerpt: 'HEVC는 같은 화질에서 최대 40~50% 더 작은 파일을 만듭니다. 반면 H.264는 거의 모든 구형 화면과 브라우저에서 재생되는 안정감이 있습니다.',
+      steps: [
+        {
+          title: '개인 보관과 Apple 생태계에는 HEVC(H.265)',
+          body: '4K와 10비트 HDR을 유지하면서 아이폰과 iCloud 공간을 비우는 데 이상적입니다.',
+        },
+        {
+          title: 'Discord, 이메일, 구형 PC에는 H.264',
+          body: '상대방이 구형 브라우저, Windows Media Player, 임베디드 웹 플레이어를 쓸 때 가장 좋습니다.',
+        },
+      ],
+      checklist: [
+        'Space Saver 일괄 보관함 정리에는 HEVC를 쓰세요.',
+        '마지막 20%의 파일 크기보다 호환성이 중요하면 H.264를 쓰세요.',
+      ],
+      faqs: [
+        {
+          q: 'HEVC는 아이폰에서 압축이 더 느린가요?',
+          a: '아니요. 최신 아이폰에는 HEVC와 H.264 모두를 위한 전용 VideoToolbox 하드웨어 인코더가 들어 있습니다.',
+        },
+      ],
+    },
+    'keep-video-metadata-gps-albums': {
+      badge: '메타데이터 • 앨범',
+      shortTitle: '날짜·GPS·앨범 유지',
+      title: '압축해도 날짜·GPS·앨범을 유지하는 방법',
+      excerpt: '대부분의 압축 앱은 촬영 날짜를 초기화하고 GPS와 앨범 연결을 잃어버립니다. ShrinkKit은 생성 날짜, 위치, 즐겨찾기, 앨범을 자동으로 유지합니다.',
+      steps: [
+        {
+          title: '"메타데이터 및 앨범 유지"가 켜져 있는지 확인',
+          body: 'ShrinkKit은 기본적으로 원본 타임스탬프, GPS 좌표, 즐겨찾기 상태를 보존합니다.',
+        },
+        {
+          title: '선택 사항: "공유 시 위치 제거" 켜기',
+          body: '보관함 속 복사본은 그대로 두고, 공유용 내보내기에서만 GPS 좌표를 제거합니다.',
+        },
+        {
+          title: '사진 앱에서 압축된 클립 확인하기',
+          body: '줄어든 동영상도 같은 해, 같은 여행, 같은 앨범 안에 그대로 남습니다.',
+        },
+      ],
+      checklist: [
+        '개인 보관함 정리에는 "메타데이터 및 앨범 유지"를 켠 채로 두세요.',
+        '온라인에 공개 공유할 때는 "위치 제거"를 켜세요.',
+      ],
+      faqs: [
+        {
+          q: '압축한 동영상이 오늘 날짜로 "최근 항목" 맨 아래로 이동하나요?',
+          a: '아니요. ShrinkKit은 원본 생성 날짜를 PhotoKit 항목에 다시 기록하므로 실제 시간 순서 자리에 그대로 남습니다.',
+        },
+      ],
     },
     'free-up-iphone-storage-without-icloud': {
       badge: '저장 공간 • Space Saver',
       shortTitle: 'iCloud+ 없이 용량 확보',
       title: 'iCloud+ 추가 결제 없이 아이폰 저장 공간 수십 GB 확보하기',
+      excerpt: 'iCloud+ 요금제를 계속 올리는 일은 이제 그만. 4K 동영상 일괄 압축, Live Photo 다이어트, 중복 연속 촬영 정리를 모두 기기 안에서 처리해 수십 GB를 되찾으세요.',
+      steps: [
+        {
+          title: 'ShrinkKit의 Space Saver 탭 열기',
+          body: '큰 4K 동영상, Live Photo, 비슷한 연속 촬영별로 되찾을 수 있는 GB를 한눈에 볼 수 있습니다.',
+        },
+        {
+          title: '가장 큰 동영상들을 일괄로 줄이기',
+          body: '거대한 클립 여러 개를 대기열에 넣고 Dynamic Island에서 진행 상황을 실시간으로 확인하세요.',
+        },
+        {
+          title: '비슷한 사진과 불어난 Live Photo 정리하기',
+          body: '각 연속 촬영에서 가장 선명한 베스트 샷을 남기고 불필요한 Live Photo를 가볍게 만드세요.',
+        },
+      ],
+      checklist: [
+        '새 복사본이 잘 나왔는지 확인한 뒤에는 iOS 최근 삭제된 항목을 비우세요.',
+        '500MB가 넘는 동영상부터 시작하면 가장 빠르게 GB를 확보할 수 있습니다.',
+      ],
+      faqs: [
+        {
+          q: 'iCloud에 저장된 동영상("iPhone 저장 공간 최적화")도 압축할 수 있나요?',
+          a: '네. ShrinkKit이 필요한 항목을 그때그때 내려받아 기기에서 압축하고, 작아진 버전을 보관함에 다시 저장합니다.',
+        },
+      ],
+    },
+    'shrink-live-photos-iphone': {
+      badge: 'Live Photo • 정리',
+      shortTitle: 'Live Photo 가볍게 만들기',
+      title: '아이폰 Live Photo를 줄여 GB 단위로 절약하기',
+      excerpt: '모든 Live Photo에는 정지 이미지 뒤에 3초짜리 MOV 동영상이 숨어 있습니다. 불필요한 Live Photo는 선명한 정지 사진으로 바꾸고, 즐겨찾기는 그대로 두세요.',
+      steps: [
+        {
+          title: 'Space Saver나 도구에서 Live Photo 다이어트 열기',
+          body: 'ShrinkKit이 Live Photo를 스캔해 되찾을 수 있는 전체 공간을 추정합니다.',
+        },
+        {
+          title: '움직임이 필요 없는 Live Photo 고르기',
+          body: '영수증, 문서, 풍경, 정물 사진에는 3초 클립이 거의 필요 없습니다.',
+        },
+        {
+          title: '정지 사진으로 바꾸고 원본은 최근 삭제된 항목으로',
+          body: '고해상도 정지 프레임, 날짜, GPS, 앨범 연결은 그대로 유지됩니다.',
+        },
+      ],
+      checklist: [
+        '반려동물, 아이, 액션 순간에는 Live 움직임을 남겨 두세요.',
+        '정물 사진과 카메라로 찍은 스크린샷류는 가볍게 만들면 바로 절약됩니다.',
+      ],
+      faqs: [
+        {
+          q: 'Live Photo를 가볍게 만들면 정지 사진 해상도가 떨어지나요?',
+          a: '아니요. 딸린 움직임 동영상 스트림만 제거하고 정지 이미지는 전체 해상도 그대로 유지합니다.',
+        },
+      ],
+    },
+    'clean-similar-duplicate-photos-iphone': {
+      badge: '사진 정리 • Vision',
+      shortTitle: '비슷한·중복 사진 정리',
+      title: '아이폰에서 비슷한 사진과 중복 사진 정리하기',
+      excerpt: '연속 촬영과 거의 똑같은 사진들이 조용히 GB를 먹어 치웁니다. ShrinkKit은 Apple Vision으로 기기 안에서 비슷한 사진을 묶고 베스트 샷을 추천합니다.',
+      steps: [
+        {
+          title: 'ShrinkKit에서 비슷한·중복 사진 실행하기',
+          body: '2단계 로컬 클러스터링이 완전 중복과 거의 똑같은 연속 촬영을 정확히 찾아냅니다.',
+        },
+        {
+          title: '자동으로 골라진 베스트 샷 확인하기',
+          body: 'ShrinkKit은 즐겨찾기, 뜬 눈, 선명도, 해상도, Live Photo 여부를 우선합니다.',
+        },
+        {
+          title: '선택한 여분 사진 안전하게 정리하기',
+          body: '여분은 iOS 최근 삭제된 항목으로 이동하므로 필요하면 30일 안에 복구할 수 있습니다.',
+        },
+      ],
+      checklist: [
+        '"정리"를 탭하기 전에 각 그룹을 한 번씩 훑어보세요.',
+        '즐겨찾기는 자동으로 베스트 샷으로 우선됩니다.',
+      ],
+      faqs: [
+        {
+          q: 'ShrinkKit은 베스트 샷을 어떻게 고르나요?',
+          a: '즐겨찾기를 가장 먼저, 그다음 얼굴·눈 품질, 선명도, 픽셀 해상도, Live Photo 여부를 점수화해 고릅니다.',
+        },
+      ],
+    },
+    'batch-compress-photos-heic-jpg': {
+      badge: '사진 압축 • HEIC/JPG',
+      shortTitle: '사진 일괄 압축',
+      title: '아이폰 사진을 한 번에 압축하기(HEIC·JPG)',
+      excerpt: '48MP ProRAW, DSLR RAW, 무거운 JPEG 내보내기를 올바른 SDR 톤 매핑과 완전한 EXIF 유지로 선명한 HEIC나 JPG 파일로 한 번에 줄이세요.',
+      steps: [
+        {
+          title: '도구에서 사진 일괄 압축 열기',
+          body: '무거운 사진이나 48MP 촬영본을 한 번에 수십 장 고를 수 있습니다.',
+        },
+        {
+          title: '목표 품질 또는 최대 크기 고르기',
+          body: '효율 최대는 HEIC, 어디서나 공유는 JPG를 고르세요.',
+        },
+        {
+          title: '안전하게 내보내거나 원본 교체하기',
+          body: '날짜와 앨범을 그대로 유지한 채 보관함에 저장합니다.',
+        },
+      ],
+      checklist: [
+        '아이폰/Mac 보관에는 HEIC를 쓰세요.',
+        '구형 웹 양식에 올릴 때는 JPG를 쓰세요.',
+      ],
+      faqs: [
+        {
+          q: 'ShrinkKit은 아이폰 HDR 게인 맵 사진을 제대로 처리하나요?',
+          a: '네. 올바른 SDR 톤 매핑을 적용해 하이라이트가 잘리거나 어두워지지 않습니다.',
+        },
+      ],
+    },
+    'video-to-gif-extract-audio-iphone': {
+      badge: '도구 • GIF와 오디오',
+      shortTitle: '동영상 GIF 변환·오디오 추출',
+      title: '아이폰 동영상을 GIF로 바꾸고 오디오 추출하기',
+      excerpt: '짧은 클립을 공유하기 좋은 GIF로 바꾸거나, 강의와 음악 클립에서 깨끗한 M4A/AAC 오디오를 뽑아내세요. 웹 변환 사이트도, 업로드 대기도 없습니다.',
+      steps: [
+        {
+          title: '도구 → 동영상 GIF 변환 또는 오디오 추출 열기',
+          body: '사진 앱이나 파일 앱에서 아무 동영상이나 고르세요.',
+        },
+        {
+          title: '자르기나 출력 설정 조정하기',
+          body: '프레임 속도와 너비를 설정해 선명하고 가벼운 GIF를 만들거나, 오디오를 바로 추출하세요.',
+        },
+        {
+          title: '바로 저장하거나 공유하기',
+          body: '파일, 메시지, Discord로 직접 내보낼 수 있습니다.',
+        },
+      ],
+      checklist: [
+        'GIF는 10초 아래, 15~20fps로 유지하면 부드럽고 작은 파일이 됩니다.',
+      ],
+      faqs: [
+        {
+          q: '동영상을 GIF나 오디오로 바꾸려면 인터넷이 필요한가요?',
+          a: '아니요. 모든 작업이 아이폰에서 오프라인으로 실행됩니다.',
+        },
+      ],
+    },
+    'compress-without-full-photo-access': {
+      badge: '개인정보 • 권한 제로',
+      shortTitle: '전체 접근 없이 압축',
+      title: '사진 전체 접근 권한 없이 동영상 압축하기',
+      excerpt: '사진 보관함 전체 접근을 주고 싶지 않으신가요? ShrinkKit은 Apple의 비공개 PhotosPicker와 파일/iCloud Drive 선택기만으로 완전히 동작합니다.',
+      steps: [
+        {
+          title: '"권한 없이 동영상 고르기" 또는 "파일에서 가져오기" 선택',
+          body: '압축하고 싶은 바로 그 동영상만 고르면 됩니다. ShrinkKit은 보관함의 나머지를 절대 보지 않습니다.',
+        },
+        {
+          title: '압축하고 공유하거나 저장하기',
+          body: '공유 시트로 바로 내보내거나, 압축 결과만 사진 앱에 다시 저장하세요.',
+        },
+      ],
+      checklist: [
+        '개별 클립에는 개인정보 보호가 가장 강한 PhotosPicker를 쓰세요.',
+        '전체 접근은 Space Saver가 보관함 전체에서 큰 파일을 찾게 하고 싶을 때만 허용하세요.',
+      ],
+      faqs: [
+        {
+          q: '사진 권한에서 "허용 안 함"을 눌렀어도 ShrinkKit을 쓸 수 있나요?',
+          a: '네. PhotosPicker, 파일 가져오기, 공유 시트 확장 기능 모두 전체 보관함 권한 없이 동작합니다.',
+        },
+      ],
+    },
+    'split-preview-anti-bloat-compression': {
+      badge: '화질 • 미리보기와 가드레일',
+      shortTitle: '3초 분할 미리보기와 보호 장치',
+      title: '3초 분할 미리보기: 팽창 방지 가드레일',
+      excerpt: '5분이나 인코딩했는데 흐릿한 영상이나 더 큰 파일이 나오면 허탈하죠. 3초를 나란히 미리 보고, 이미 최적화된 클립은 자동으로 건너뜁니다.',
+      steps: [
+        {
+          title: '동영상에서 "3초 분할 미리보기" 탭하기',
+          body: 'ShrinkKit은 3초 구간만 몇 초 만에 인코딩해 실제 압축 아티팩트를 바로 확인할 수 있게 합니다.',
+        },
+        {
+          title: '원본과 압축본 사이로 커튼 밀기',
+          body: '확정하기 전에 글자, 얼굴, 미세한 질감을 확인하세요.',
+        },
+        {
+          title: '팽창 방지 가드레일이 대기열을 지키게 하기',
+          body: '결과물이 원본보다 크거나 거의 줄지 않을 경우 ShrinkKit이 자동으로 건너뜁니다.',
+        },
+      ],
+      checklist: [
+        '물, 색종이 조각, 야경처럼 복잡한 장면을 압축할 때는 분할 미리보기를 쓰세요.',
+      ],
+      faqs: [
+        {
+          q: '왜 ShrinkKit이 동영상을 "건너뜀(이미 최적화됨)"으로 표시했나요?',
+          a: '그 동영상은 이미 충분히 압축돼 있습니다. 다시 인코딩하면 배터리를 낭비하거나 파일이 더 커지므로 ShrinkKit의 가드레일이 보호해 주는 것입니다.',
+        },
+      ],
+    },
+    'offline-vs-cloud-video-compression': {
+      badge: '비교 • 개인정보',
+      shortTitle: '오프라인 vs 클라우드 압축',
+      title: '오프라인 압축이 클라우드 압축을 이기는 이유',
+      excerpt: '2GB짜리 4K 동영상을 웹 압축 사이트에 올리는 건 느리고, 모바일 데이터를 태우고, 사적인 영상을 제3자 서버에 넘기는 일입니다. 기기 내 처리가 이기는 이유를 설명합니다.',
+      steps: [
+        {
+          title: '속도 비교: 로컬 VideoToolbox vs 업로드 + 대기 + 다운로드',
+          body: '기기 내 하드웨어 인코딩은 클라우드 사이트가 2GB 파일 업로드를 마치기도 전에 끝납니다.',
+        },
+        {
+          title: '개인정보와 메타데이터 비교',
+          body: '클라우드 사이트는 사진 앨범 정보를 벗겨 내고 알 수 없는 보관 정책을 믿으라고 요구합니다. ShrinkKit은 서버에 절대 닿지 않습니다.',
+        },
+      ],
+      checklist: [
+        '가족 동영상이나 민감한 업무 클립을 광고 달린 웹 압축 사이트에 올리지 마세요.',
+      ],
+      faqs: [
+        {
+          q: '오프라인 압축은 비행기 안이나 신호가 없을 때도 되나요?',
+          a: '네. 아이폰에 로컬로 저장된 모든 동영상과 사진에 사용할 수 있습니다.',
+        },
+      ],
+    },
+  },
+  es: {
+    'compress-4k-iphone-video': {
+      badge: 'Compresión de vídeo • 4K',
+      shortTitle: 'Comprimir vídeo 4K del iPhone',
+      title: 'Comprimir vídeos 4K del iPhone y ahorrar espacio',
+      excerpt: 'Reduce tus grabaciones 4K/60fps del iPhone entre un 70 % y un 85 % con HEVC de VideoToolbox, manteniendo el detalle, la fecha, el GPS y los álbumes.',
+      steps: [
+        {
+          title: 'Elige tu vídeo 4K más pesado en ShrinkKit',
+          body: 'Abre ShrinkKit y ordena por tamaño, de mayor a menor. Los clips 4K/60fps y HDR aparecen arriba del todo con su tamaño exacto.',
+        },
+        {
+          title: 'Elige Compresión inteligente o una resolución a medida',
+          body: 'La compresión inteligente equilibra bitrate y resolución (por ejemplo, 4K o 1080p en HEVC) para ahorrar al máximo sin que aparezcan bloques.',
+        },
+        {
+          title: 'Revisa la vista previa dividida de 3 segundos',
+          body: 'Desliza la cortina en vivo sobre una muestra de 3 segundos para comprobar la nitidez y el color antes de codificar el vídeo completo.',
+        },
+        {
+          title: 'Guarda y manda el original a Eliminado',
+          body: 'ShrinkKit verifica la integridad de audio y vídeo, migra fecha, GPS y álbumes, y te permite borrar el original de forma segura con un toque.',
+        },
+      ],
+      checklist: [
+        'Usa HEVC (H.265) para lograr la máxima eficiencia de compresión en el iPhone.',
+        'Activa «Conservar metadatos y álbumes» para que tu cronología mantenga el orden.',
+        'Comprueba la vista previa de 3 segundos en escenas con movimiento rápido o follaje.',
+      ],
+      faqs: [
+        {
+          q: '¿Cuánto puedo ahorrar en un vídeo 4K de 1 GB del iPhone?',
+          a: 'La mayoría de los vídeos 4K/60fps pasan de ~1,0 GB a 150–280 MB y se siguen viendo nítidos en el móvil y en la tele.',
+        },
+        {
+          q: '¿ShrinkKit borra mi vídeo original automáticamente?',
+          a: 'No. Siempre revisas primero el resultado comprimido y después tocas «Eliminar originales» para mover la copia antigua a Eliminado de iOS (recuperable durante 30 días).',
+        },
+      ],
+    },
+    'discord-10mb-video-compression': {
+      badge: 'Límite social • Discord',
+      shortTitle: 'Vídeo de 10 MB para Discord',
+      title: 'Comprimir vídeo para Discord por debajo de 10 MB',
+      excerpt: 'Acierta a la primera con el límite gratuito de 10 MB de Discord. Sin probar controles a ciegas: elige el ajuste de 10 MB y envíalo desde el menú Compartir.',
+      steps: [
+        {
+          title: 'Abre el vídeo en ShrinkKit o desde el menú Compartir',
+          body: 'Toca Compartir en cualquier vídeo de Fotos y elige ShrinkKit, o selecciónalo dentro de la app.',
+        },
+        {
+          title: 'Toca el ajuste «Discord 10 MB»',
+          body: 'ShrinkKit calcula el bitrate y la resolución óptimos para que el archivo final quede con seguridad por debajo de 10 MB.',
+        },
+        {
+          title: 'Opcional: quita el GPS en servidores públicos',
+          body: 'Activa «Quitar ubicación al compartir» si vas a publicar en un canal público de Discord.',
+        },
+        {
+          title: 'Exporta y sube directamente a Discord',
+          body: 'Comparte el archivo comprimido directamente a Discord, sin necesidad de Nitro.',
+        },
+      ],
+      checklist: [
+        'Deja un pequeño margen por debajo de 10 MB (ShrinkKit apunta a ~9,5 MB automáticamente).',
+        'Usa H.264 + SDR si tus amigos ven los clips en Windows antiguo o en el navegador.',
+        'Activa «Quitar ubicación» antes de publicar en servidores públicos.',
+      ],
+      faqs: [
+        {
+          q: '¿Por qué Discord rechaza mi vídeo de 10,1 MB?',
+          a: 'Discord aplica un límite binario estricto en las cuentas sin Nitro. El ajuste de 10 MB de ShrinkKit apunta un poco por debajo del tope para que la subida no falle.',
+        },
+        {
+          q: '¿Puedo comprimir desde Fotos sin abrir ShrinkKit primero?',
+          a: 'Sí. Usa la extensión de ShrinkKit en el menú Compartir directamente desde Fotos o Archivos.',
+        },
+      ],
+    },
+    'email-25mb-video-compression': {
+      badge: 'Límite de correo • 25 MB',
+      shortTitle: 'Correo y Gmail 25 MB',
+      title: 'Comprimir vídeos para correo y Gmail hasta 25 MB',
+      excerpt: 'La mayoría de proveedores limita los adjuntos a 25 MB. Reduce vídeos del iPhone a un tamaño exacto en MB con H.264, compatible con cualquier pantalla.',
+      steps: [
+        {
+          title: 'Selecciona tu clip en ShrinkKit',
+          body: 'Elige el vídeo de tu fototeca o de la app Archivos.',
+        },
+        {
+          title: 'Toca el ajuste «Correo 25 MB» (o introduce 18–20 MB)',
+          body: 'El correo añade sobrecarga MIME al codificar, así que apuntar a 20–23 MB garantiza la entrega en Gmail, Outlook y Apple Mail.',
+        },
+        {
+          title: 'Usa H.264 + SDR para reproducirlo en cualquier ordenador',
+          body: 'Así los destinatarios en Windows, macOS y webmail podrán ver el adjunto sin avisos de códec.',
+        },
+        {
+          title: 'Adjunta y envía',
+          body: 'Toca Compartir y elige Mail o Gmail directamente desde la pantalla de resultado.',
+        },
+      ],
+      checklist: [
+        'Recuerda que la codificación base64 de MIME añade ~33 % de sobrecarga: deja los vídeos en ~18–23 MB en servidores estrictos.',
+        'Prefiere H.264 frente a HEVC al enviar a destinatarios con Windows o Android desconocidos.',
+      ],
+      faqs: [
+        {
+          q: '¿Por qué falló un vídeo de 24 MB en Gmail?',
+          a: 'Los adjuntos se codifican en base64 y el tamaño crece. Con un objetivo de 18–22 MB o con Mail Drop evitarás los rechazos.',
+        },
+      ],
+    },
+    'whatsapp-imessage-video-compression': {
+      badge: 'Mensajería • WhatsApp',
+      shortTitle: 'WhatsApp e iMessage',
+      title: 'Comprimir vídeos para WhatsApp e iMessage',
+      excerpt: 'Las apps de mensajería destrozan los vídeos grandes al comprimirlos. Si comprimes antes en ShrinkKit, el movimiento se ve más nítido y el envío va más rápido.',
+      steps: [
+        {
+          title: 'Elige el vídeo antes de abrir WhatsApp',
+          body: 'Comprimirlo antes evita la agresiva reducción automática de WhatsApp.',
+        },
+        {
+          title: 'Elige Compresión inteligente o un objetivo de 15–30 MB',
+          body: 'Mantén la resolución 1080p con bitrates limpios de VideoToolbox.',
+        },
+        {
+          title: 'Convierte HDR a SDR si compartes entre plataformas',
+          body: 'Evita los colores lavados en móviles Android antiguos.',
+        },
+      ],
+      checklist: [
+        'Usa la conversión HDR a SDR al enviar clips Dolby Vision del iPhone a chats de Android.',
+        'Mantén los clips por debajo de 16–30 MB para subir rápido con 4G/5G.',
+      ],
+      faqs: [
+        {
+          q: '¿Por qué los vídeos del iPhone se ven lavados en WhatsApp?',
+          a: 'Algunas apps eliminan los metadatos HDR de 10 bits sin mapeo de tonos. La conversión HDR a SDR de ShrinkKit mantiene naturales los tonos de piel y las luces.',
+        },
+      ],
+    },
+    'preserve-hdr-dolby-vision-video': {
+      badge: 'Color y HDR • 10 bits',
+      shortTitle: 'Conservar HDR de 10 bits',
+      title: 'Conservar HDR y Dolby Vision al comprimir',
+      excerpt: 'Evita que tus vídeos del iPhone se vean grises, quemados o morados al comprimir. Conserva el HDR nativo de 10 bits o aplica un mapeo de tonos HDR a SDR preciso.',
+      steps: [
+        {
+          title: 'Abre un vídeo HDR en ShrinkKit',
+          body: 'ShrinkKit detecta automáticamente las pistas HLG, PQ y Dolby Vision de 10 bits y las marca con una insignia HDR.',
+        },
+        {
+          title: 'Elige «Conservar HDR» o «Convertir a SDR»',
+          body: 'Conservar HDR mantiene todo el rango dinámico de 10 bits para dispositivos Apple y teles modernas. Convertir a SDR aplica el mapeo de tonos adecuado para compartir en cualquier sitio.',
+        },
+        {
+          title: 'Verifica las luces en la vista previa de 3 segundos',
+          body: 'Compara cielos brillantes y tonos de piel lado a lado antes de la exportación completa.',
+        },
+      ],
+      checklist: [
+        'Nunca uses un codificador H.264 de 8 bits con material HDR sin mapeo de tonos.',
+        'Usa «Conservar HDR» al archivar recuerdos para iPhone, iPad, Mac y Apple TV.',
+      ],
+      faqs: [
+        {
+          q: '¿Por qué otros compresores sobreexponen los vídeos HDR?',
+          a: 'Decodifican el HLG/PQ de 10 bits como SDR estándar de 8 bits sin convertir el espacio de color, y las luces se queman. ShrinkKit gestiona ambas rutas de forma explícita.',
+        },
+      ],
+    },
+    'hevc-vs-h264-iphone': {
+      badge: 'Códecs • HEVC vs H.264',
+      shortTitle: 'HEVC vs H.264 en iPhone',
+      title: 'HEVC (H.265) o H.264 en iPhone: ¿cuál elegir?',
+      excerpt: 'HEVC ofrece archivos un 40–50 % más pequeños con la misma calidad; H.264 garantiza la reproducción en prácticamente cualquier pantalla y navegador.',
+      steps: [
+        {
+          title: 'Elige HEVC (H.265) para tu archivo personal y el ecosistema Apple',
+          body: 'Ideal para liberar espacio en el iPhone y en iCloud manteniendo el 4K y el HDR de 10 bits.',
+        },
+        {
+          title: 'Elige H.264 para Discord, correo y PC antiguos',
+          body: 'Mejor cuando los destinatarios usan navegadores antiguos, Windows Media Player o reproductores web integrados.',
+        },
+      ],
+      checklist: [
+        'Usa HEVC en la limpieza por lotes de Ahorro de espacio.',
+        'Usa H.264 cuando la compatibilidad importe más que el último 20 % de tamaño.',
+      ],
+      faqs: [
+        {
+          q: '¿HEVC tarda más en comprimir en el iPhone?',
+          a: 'No. Los iPhone modernos tienen codificadores por hardware de VideoToolbox dedicados tanto para HEVC como para H.264.',
+        },
+      ],
+    },
+    'keep-video-metadata-gps-albums': {
+      badge: 'Metadatos • Álbumes',
+      shortTitle: 'Conservar fecha, GPS y álbumes',
+      title: 'Conservar fecha, GPS y álbumes al comprimir',
+      excerpt: 'La mayoría de compresores reinicia la fecha y pierde GPS y álbumes. ShrinkKit conserva automáticamente la fecha, la ubicación, los favoritos y los álbumes.',
+      steps: [
+        {
+          title: 'Comprueba que «Conservar metadatos y álbumes» está activado',
+          body: 'ShrinkKit conserva por defecto las marcas de tiempo originales, las coordenadas GPS y el estado de favorito.',
+        },
+        {
+          title: 'Opcional: activa «Quitar ubicación al compartir»',
+          body: 'Mantén intacta tu copia de la fototeca y elimina las coordenadas GPS solo en las exportaciones compartidas.',
+        },
+        {
+          title: 'Revisa tu clip comprimido en Fotos',
+          body: 'Tu vídeo reducido permanece en el mismo año, viaje y álbum.',
+        },
+      ],
+      checklist: [
+        'Deja «Conservar metadatos y álbumes» activado para limpiar tu fototeca personal.',
+        'Activa «Quitar ubicación» al compartir clips públicamente en internet.',
+      ],
+      faqs: [
+        {
+          q: '¿Mi vídeo comprimido saltará al final de Recientes con la fecha de hoy?',
+          a: 'No. ShrinkKit vuelve a escribir la fecha de creación original en el recurso de PhotoKit para que ocupe su lugar cronológico real.',
+        },
+      ],
+    },
+    'free-up-iphone-storage-without-icloud': {
+      badge: 'Almacenamiento • Ahorro de espacio',
+      shortTitle: 'Liberar espacio sin iCloud+',
+      title: 'Liberar espacio en el iPhone sin pagar iCloud+',
+      excerpt: 'Deja de subir de plan en iCloud+. Comprime por lotes vídeos 4K, recorta Fotos Live y limpia ráfagas duplicadas en local para recuperar decenas de gigas.',
+      steps: [
+        {
+          title: 'Abre la pestaña Ahorro de espacio en ShrinkKit',
+          body: 'Ve al instante cuántos gigas puedes recuperar entre vídeos 4K grandes, Fotos Live y ráfagas similares.',
+        },
+        {
+          title: 'Comprime por lotes tus vídeos más grandes',
+          body: 'Pon en cola varios clips enormes y sigue el progreso en vivo en la Dynamic Island.',
+        },
+        {
+          title: 'Limpia fotos similares y Fotos Live hinchadas',
+          body: 'Conserva la mejor foto de cada ráfaga y adelgaza las Fotos Live que no lo necesitan.',
+        },
+      ],
+      checklist: [
+        'Vacía Eliminado de iOS cuando confirmes que las copias nuevas se ven bien.',
+        'Empieza por los vídeos de más de 500 MB para ganar gigas más rápido.',
+      ],
+      faqs: [
+        {
+          q: '¿Puede ShrinkKit comprimir vídeos guardados en iCloud («Optimizar almacenamiento»)?',
+          a: 'Sí. ShrinkKit descarga el recurso necesario bajo demanda, lo comprime en local y guarda la versión reducida en tu fototeca.',
+        },
+      ],
+    },
+    'shrink-live-photos-iphone': {
+      badge: 'Fotos Live • Limpieza',
+      shortTitle: 'Adelgazar Fotos Live',
+      title: 'Adelgazar Fotos Live del iPhone y ahorrar gigas',
+      excerpt: 'Cada Foto Live esconde un vídeo MOV de 3 segundos junto a la imagen. Convierte las prescindibles en fotos fijas nítidas y conserva intactas tus favoritas.',
+      steps: [
+        {
+          title: 'Abre el adelgazador de Fotos Live en Ahorro de espacio o Herramientas',
+          body: 'ShrinkKit analiza tus Fotos Live y estima el espacio total recuperable.',
+        },
+        {
+          title: 'Selecciona las Fotos Live que no necesitan movimiento',
+          body: 'Recibos, documentos, paisajes y fotos estáticas rara vez necesitan un clip de 3 segundos.',
+        },
+        {
+          title: 'Conviértelas en fotos fijas y manda los originales a Eliminado',
+          body: 'El fotograma fijo en alta resolución, la fecha, el GPS y los álbumes quedan intactos.',
+        },
+      ],
+      checklist: [
+        'Conserva el movimiento Live en mascotas, niños y momentos de acción.',
+        'Adelgaza fotos estáticas y capturas hechas con la cámara para ahorrar al instante.',
+      ],
+      faqs: [
+        {
+          q: '¿Adelgazar una Foto Live reduce la resolución de la foto fija?',
+          a: 'No. Solo elimina el flujo de vídeo en movimiento asociado y conserva la imagen fija a resolución completa.',
+        },
+      ],
+    },
+    'clean-similar-duplicate-photos-iphone': {
+      badge: 'Limpieza de fotos • Vision',
+      shortTitle: 'Limpiar fotos similares y duplicadas',
+      title: 'Limpiar fotos similares y duplicadas en iPhone',
+      excerpt: 'Las ráfagas y los casi duplicados devoran gigas en silencio. ShrinkKit agrupa las fotos similares en el dispositivo con Apple Vision y recomienda la mejor foto.',
+      steps: [
+        {
+          title: 'Abre Fotos similares y duplicadas en ShrinkKit',
+          body: 'Una agrupación local en dos fases encuentra duplicados exactos y ráfagas casi idénticas con precisión.',
+        },
+        {
+          title: 'Revisa la mejor foto elegida automáticamente',
+          body: 'ShrinkKit prioriza favoritos, ojos abiertos, nitidez, resolución y Fotos Live.',
+        },
+        {
+          title: 'Limpia los extras seleccionados con seguridad',
+          body: 'Los extras van a Eliminado de iOS, así que puedes recuperarlos durante 30 días si hace falta.',
+        },
+      ],
+      checklist: [
+        'Revisa cada grupo antes de tocar Limpiar.',
+        'Los favoritos se favorecen automáticamente como mejor foto.',
+      ],
+      faqs: [
+        {
+          q: '¿Cómo elige ShrinkKit la mejor foto?',
+          a: 'Puntúa primero los favoritos y después la calidad de caras y ojos, la nitidez, la resolución en píxeles y si es Foto Live.',
+        },
+      ],
+    },
+    'batch-compress-photos-heic-jpg': {
+      badge: 'Compresión de fotos • HEIC/JPG',
+      shortTitle: 'Comprimir fotos por lotes',
+      title: 'Comprimir fotos de iPhone por lotes (HEIC y JPG)',
+      excerpt: 'Reduce ProRAW de 48 MP, RAW de réflex o JPEG pesados a archivos HEIC o JPG nítidos, por lotes, con mapeo de tonos SDR correcto y EXIF completo.',
+      steps: [
+        {
+          title: 'Abre Compresión de fotos por lotes en Herramientas',
+          body: 'Selecciona decenas de fotos pesadas o tomas de 48 MP de una vez.',
+        },
+        {
+          title: 'Elige calidad objetivo o dimensión máxima',
+          body: 'Elige HEIC para máxima eficiencia o JPG para compartir en cualquier sitio.',
+        },
+        {
+          title: 'Exporta o sustituye los originales con seguridad',
+          body: 'Guarda en tu fototeca con fechas y álbumes intactos.',
+        },
+      ],
+      checklist: [
+        'Usa HEIC al archivar en iPhone o Mac.',
+        'Usa JPG al subir a formularios web antiguos.',
+      ],
+      faqs: [
+        {
+          q: '¿ShrinkKit trata bien las fotos HDR con mapa de ganancia del iPhone?',
+          a: 'Sí. Aplica el mapeo de tonos SDR adecuado para que las luces no se recorten ni se oscurezcan.',
+        },
+      ],
+    },
+    'video-to-gif-extract-audio-iphone': {
+      badge: 'Herramientas • GIF y audio',
+      shortTitle: 'Vídeo a GIF y audio',
+      title: 'Convertir vídeo de iPhone a GIF o extraer audio',
+      excerpt: 'Convierte clips cortos en GIF para compartir o extrae pistas de audio M4A/AAC limpias de clases y música, sin conversores web ni esperas de subida.',
+      steps: [
+        {
+          title: 'Abre Herramientas → Vídeo a GIF o Extraer audio',
+          body: 'Elige cualquier vídeo de Fotos o de la app Archivos.',
+        },
+        {
+          title: 'Ajusta el recorte o los parámetros de salida',
+          body: 'Define la frecuencia de imagen y el ancho para GIF ligeros y nítidos, o extrae el audio directamente.',
+        },
+        {
+          title: 'Guarda o comparte al instante',
+          body: 'Exporta directamente a Archivos, Mensajes o Discord.',
+        },
+      ],
+      checklist: [
+        'Mantén los GIF por debajo de 10 segundos y a 15–20 fps para archivos fluidos y compactos.',
+      ],
+      faqs: [
+        {
+          q: '¿Necesito conexión a internet para convertir vídeo a GIF o audio?',
+          a: 'No. Todo funciona sin conexión en tu iPhone.',
+        },
+      ],
+    },
+    'compress-without-full-photo-access': {
+      badge: 'Privacidad • Cero permisos',
+      shortTitle: 'Comprimir sin acceso total',
+      title: 'Comprimir vídeos sin acceso total a Fotos',
+      excerpt: '¿No quieres dar acceso total a tu fototeca? ShrinkKit funciona con el selector privado PhotosPicker de Apple y con el selector de Archivos e iCloud Drive.',
+      steps: [
+        {
+          title: 'Elige «Elegir vídeos (sin permiso)» o «Importar desde Archivos»',
+          body: 'Selecciona solo el vídeo exacto que quieres comprimir: ShrinkKit nunca ve el resto de tu fototeca.',
+        },
+        {
+          title: 'Comprime y comparte o guarda',
+          body: 'Exporta directamente desde el menú Compartir o guarda solo el resultado comprimido en Fotos.',
+        },
+      ],
+      checklist: [
+        'Usa PhotosPicker para máxima privacidad en clips sueltos.',
+        'Concede el acceso total solo si quieres que Ahorro de espacio analice toda tu fototeca en busca de archivos grandes.',
+      ],
+      faqs: [
+        {
+          q: '¿Puedo usar ShrinkKit si toqué «No permitir» en el permiso de Fotos?',
+          a: 'Sí. PhotosPicker, la importación desde Archivos y la extensión del menú Compartir funcionan sin permiso total a la fototeca.',
+        },
+      ],
+    },
+    'split-preview-anti-bloat-compression': {
+      badge: 'Calidad • Vista previa y límites',
+      shortTitle: 'Vista previa de 3 s y límites',
+      title: 'Vista previa dividida de 3 s antirrelleno',
+      excerpt: 'No pierdas 5 minutos codificando para obtener vídeo borroso o un archivo mayor. Previsualiza 3 segundos lado a lado y salta los clips ya óptimos.',
+      steps: [
+        {
+          title: 'Toca «Vista previa dividida de 3 s» en cualquier vídeo',
+          body: 'ShrinkKit codifica solo un segmento de 3 segundos en segundos para que inspecciones los artefactos reales de compresión.',
+        },
+        {
+          title: 'Desliza la cortina entre Original y Comprimido',
+          body: 'Comprueba texto, caras y texturas finas antes de decidirte.',
+        },
+        {
+          title: 'Deja que los límites antihinchado protejan tu cola',
+          body: 'Si un resultado fuera más grande o apenas menor que el original, ShrinkKit lo salta automáticamente.',
+        },
+      ],
+      checklist: [
+        'Usa la vista previa dividida al comprimir escenas complejas como agua, confeti o tomas nocturnas.',
+      ],
+      faqs: [
+        {
+          q: '¿Por qué ShrinkKit marcó un vídeo como «Omitido (ya óptimo)»?',
+          a: 'Ese vídeo ya está muy comprimido. Volver a codificarlo gastaría batería o haría el archivo más grande, así que el límite de ShrinkKit te protege.',
+        },
+      ],
+    },
+    'offline-vs-cloud-video-compression': {
+      badge: 'Comparativa • Privacidad',
+      shortTitle: 'Sin conexión vs en la nube',
+      title: 'Por qué comprimir sin conexión supera a la nube',
+      excerpt: 'Subir un vídeo 4K de 2 GB a un compresor web es lento, gasta datos móviles y entrega imágenes privadas a un servidor ajeno. Así gana el dispositivo.',
+      steps: [
+        {
+          title: 'Compara velocidad: VideoToolbox local frente a subir + esperar + descargar',
+          body: 'La codificación por hardware en el dispositivo termina antes de que una web acabe de subir tu archivo de 2 GB.',
+        },
+        {
+          title: 'Compara privacidad y metadatos',
+          body: 'Las webs eliminan tus álbumes de Fotos y exigen confiar en políticas de retención desconocidas. ShrinkKit nunca toca un servidor.',
+        },
+      ],
+      checklist: [
+        'Evita subir vídeos familiares personales o clips de trabajo sensibles a compresores web con anuncios.',
+      ],
+      faqs: [
+        {
+          q: '¿La compresión sin conexión funciona en avión o sin cobertura?',
+          a: 'Sí, para todos los vídeos y fotos guardados localmente en tu iPhone.',
+        },
+      ],
+    },
+  },
+  de: {
+    'compress-4k-iphone-video': {
+      badge: 'Video komprimieren • 4K',
+      shortTitle: '4K-Video komprimieren',
+      title: 'iPhone-Videos in 4K verlustfrei komprimieren',
+      excerpt: 'Verkleinere riesige 4K/60fps-Aufnahmen vom iPhone mit VideoToolbox HEVC um 70–85 % – bei voller Schärfe und mit Datum, GPS und Alben.',
+      steps: [
+        {
+          title: 'Wähle dein größtes 4K-Video in ShrinkKit',
+          body: 'Öffne ShrinkKit und sortiere nach „Größte zuerst“. Schwere 4K/60fps- und HDR-Clips stehen mit exakter Dateigröße ganz oben.',
+        },
+        {
+          title: 'Smart Compress oder eigene Auflösung wählen',
+          body: 'Smart Compress balanciert Bitrate und Auflösung (z. B. 4K oder 1080p HEVC) für maximale Ersparnis ohne sichtbare Klötzchen.',
+        },
+        {
+          title: 'Die 3-Sekunden-Vorschau im Split-Screen prüfen',
+          body: 'Ziehe den Live-Vorhang über einen 3-Sekunden-Ausschnitt, um Schärfe und Farben vor dem kompletten Export zu kontrollieren.',
+        },
+        {
+          title: 'Speichern und Original in „Zuletzt gelöscht“ legen',
+          body: 'ShrinkKit prüft die Audio-/Videospuren, übernimmt Datum, GPS und Alben und lässt dich das Original sicher mit einem Tipp löschen.',
+        },
+      ],
+      checklist: [
+        'HEVC (H.265) für die beste Kompressionseffizienz auf dem iPhone nutzen.',
+        '„Metadaten & Alben behalten“ aktivieren, damit deine Timeline chronologisch bleibt.',
+        'Die 3-Sekunden-Vorschau bei schnellen Bewegungen oder Blättern besonders prüfen.',
+      ],
+      faqs: [
+        {
+          q: 'Wie viel spare ich bei einem 1 GB großen 4K-Video vom iPhone?',
+          a: 'Die meisten 4K/60fps-Videos schrumpfen von ~1,0 GB auf 150–280 MB und bleiben auf Handy und TV gestochen scharf.',
+        },
+        {
+          q: 'Löscht ShrinkKit mein Originalvideo automatisch?',
+          a: 'Nein. Du prüfst immer zuerst das Ergebnis und tippst dann auf „Originale löschen“, um die alte Kopie in „Zuletzt gelöscht“ von iOS zu verschieben (30 Tage wiederherstellbar).',
+        },
+      ],
+    },
+    'discord-10mb-video-compression': {
+      badge: 'Upload-Limit • Discord',
+      shortTitle: 'Discord-Video unter 10 MB',
+      title: 'Video für Discord unter 10 MB komprimieren',
+      excerpt: 'Triff das kostenlose 10-MB-Limit von Discord auf Anhieb. Kein Rätselraten mit Reglern – wähle einfach das 10-MB-Preset und sende direkt aus dem Teilen-Menü.',
+      steps: [
+        {
+          title: 'Öffne das Video in ShrinkKit oder über das Teilen-Menü',
+          body: 'Tippe in der Fotos-App bei einem Video auf „Teilen“ und wähle ShrinkKit – oder direkt in der App.',
+        },
+        {
+          title: 'Tippe auf das Preset „Discord 10 MB“',
+          body: 'ShrinkKit berechnet die optimale Bitrate und Auflösung, damit die Datei sicher unter 10 MB bleibt.',
+        },
+        {
+          title: 'Optional: GPS für öffentliche Server entfernen',
+          body: 'Aktiviere „Standort beim Teilen entfernen“, wenn du in einem öffentlichen Discord-Kanal postest.',
+        },
+        {
+          title: 'Exportieren und direkt in Discord hochladen',
+          body: 'Teile die komprimierte Datei direkt in Discord – ganz ohne Nitro.',
+        },
+      ],
+      checklist: [
+        'Etwas Puffer unter 10 MB lassen (ShrinkKit zielt automatisch auf ~9,5 MB).',
+        'H.264 + SDR nutzen, wenn Freunde die Clips auf älterem Windows oder im Browser ansehen.',
+        'Vor dem Posten in öffentlichen Servern „Standort entfernen“ aktivieren.',
+      ],
+      faqs: [
+        {
+          q: 'Warum lehnt Discord mein 10,1 MB großes Video ab?',
+          a: 'Discord setzt für Konten ohne Nitro ein striktes binäres Limit durch. Das 10-MB-Preset von ShrinkKit zielt knapp darunter, damit Uploads zuverlässig klappen.',
+        },
+        {
+          q: 'Kann ich direkt aus der Fotos-App komprimieren, ohne ShrinkKit vorher zu öffnen?',
+          a: 'Ja. Nutze die Teilen-Erweiterung von ShrinkKit direkt aus Fotos oder Dateien.',
+        },
+      ],
+    },
+    'email-25mb-video-compression': {
+      badge: 'E-Mail-Limit • 25 MB',
+      shortTitle: 'E-Mail & Gmail 25 MB',
+      title: 'Video für E-Mail auf 25 MB komprimieren',
+      excerpt: 'Fast alle Anbieter deckeln Anhänge bei 25 MB. Verkleinere iPhone-Videos auf eine exakte MB-Größe – mit H.264, das überall läuft.',
+      steps: [
+        {
+          title: 'Wähle deinen Clip in ShrinkKit',
+          body: 'Wähle das Video aus deiner Mediathek oder der Dateien-App.',
+        },
+        {
+          title: 'Tippe auf das Preset „E-Mail 25 MB“ (oder gib 18–20 MB ein)',
+          body: 'Die E-Mail-Kodierung verursacht etwas MIME-Overhead. Mit 20–23 MB Zielgröße kommt der Anhang bei Gmail, Outlook und Apple Mail sicher an.',
+        },
+        {
+          title: 'H.264 + SDR für universelle Wiedergabe am Desktop',
+          body: 'So spielen Empfänger unter Windows, macOS und im Webmail den Anhang ohne Codec-Warnung ab.',
+        },
+        {
+          title: 'Anhängen und senden',
+          body: 'Tippe auf „Teilen“ und wähle direkt im Ergebnisbildschirm Mail oder Gmail.',
+        },
+      ],
+      checklist: [
+        'Denk daran: Base64-Kodierung (MIME) bläht Anhänge um ~33 % auf – Videos bei strengen Servern unter ~18–23 MB halten.',
+        'Bei unbekannten Windows-/Android-Empfängern H.264 statt HEVC bevorzugen.',
+      ],
+      faqs: [
+        {
+          q: 'Warum ist ein 24-MB-Video in Gmail fehlgeschlagen?',
+          a: 'Anhänge werden Base64-kodiert, was die Datenmenge vergrößert. Mit einem Ziel von 18–22 MB oder per Mail Drop vermeidest du Ablehnungen.',
+        },
+      ],
+    },
+    'whatsapp-imessage-video-compression': {
+      badge: 'Messenger • WhatsApp',
+      shortTitle: 'WhatsApp & iMessage',
+      title: 'Videos für WhatsApp & iMessage komprimieren',
+      excerpt: 'Messenger verkleinern große Videos gnadenlos. Wer vorher sauber in ShrinkKit komprimiert, behält schärfere Bewegungen und sendet über Mobilfunk schneller.',
+      steps: [
+        {
+          title: 'Wähle dein Video aus, bevor du WhatsApp öffnest',
+          body: 'Vorheriges Komprimieren umgeht die harte automatische Verkleinerung von WhatsApp.',
+        },
+        {
+          title: 'Smart Compress oder 15–30 MB als Ziel wählen',
+          body: 'Behalte 1080p-Auflösung mit sauberen VideoToolbox-Bitraten.',
+        },
+        {
+          title: 'HDR in SDR umwandeln, wenn du plattformübergreifend teilst',
+          body: 'Verhindert ausgewaschene Farben auf älteren Android-Handys.',
+        },
+      ],
+      checklist: [
+        'SDR-Tonemapping nutzen, wenn du Dolby-Vision-Clips vom iPhone in Android-Chats sendest.',
+        'Clips unter 16–30 MB halten für schnelle Uploads über 4G/5G.',
+      ],
+      faqs: [
+        {
+          q: 'Warum sehen iPhone-Videos in WhatsApp ausgewaschen aus?',
+          a: 'Manche Messenger verwerfen 10-Bit-HDR-Metadaten ohne Tonemapping. Die HDR-zu-SDR-Umwandlung von ShrinkKit hält Hauttöne und Highlights natürlich.',
+        },
+      ],
+    },
+    'preserve-hdr-dolby-vision-video': {
+      badge: 'Farbe & HDR • 10-Bit',
+      shortTitle: '10-Bit-HDR erhalten',
+      title: 'HDR und Dolby Vision beim Komprimieren erhalten',
+      excerpt: 'Damit deine komprimierten iPhone-Videos nicht grau, überbelichtet oder violett wirken: natives 10-Bit-HDR erhalten oder präzise von HDR nach SDR tonemappen.',
+      steps: [
+        {
+          title: 'Öffne ein HDR-Video in ShrinkKit',
+          body: 'ShrinkKit erkennt 10-Bit-Spuren in HLG, PQ und Dolby Vision automatisch und markiert sie mit einem HDR-Badge.',
+        },
+        {
+          title: '„HDR behalten“ oder „In SDR umwandeln“ wählen',
+          body: '„HDR behalten“ sichert den vollen 10-Bit-Dynamikumfang für Apple-Geräte und moderne TVs. „In SDR umwandeln“ wendet korrektes Tonemapping für universelles Teilen an.',
+        },
+        {
+          title: 'Highlights in der 3-Sekunden-Vorschau prüfen',
+          body: 'Vergleiche helle Himmel und Hauttöne Seite an Seite, bevor du den vollen Export startest.',
+        },
+      ],
+      checklist: [
+        'Niemals HDR-Material ohne Tonemapping mit einem 8-Bit-H.264-Encoder verarbeiten.',
+        '„HDR behalten“ nutzen, wenn du Erinnerungen für iPhone, iPad, Mac und Apple TV archivierst.',
+      ],
+      faqs: [
+        {
+          q: 'Warum lassen andere Komprimierer HDR-Videos überbelichtet aussehen?',
+          a: 'Sie dekodieren 10-Bit-HLG/PQ als normales 8-Bit-SDR ohne Farbraum-Konvertierung und sprengen die Highlights. ShrinkKit behandelt beide Wege ausdrücklich.',
+        },
+      ],
+    },
+    'hevc-vs-h264-iphone': {
+      badge: 'Codecs • HEVC vs. H.264',
+      shortTitle: 'HEVC vs. H.264 auf dem iPhone',
+      title: 'HEVC (H.265) oder H.264 auf dem iPhone?',
+      excerpt: 'HEVC liefert bei gleicher Bildqualität bis zu 40–50 % kleinere Dateien, während H.264 auf praktisch jedem älteren Bildschirm und Browser läuft.',
+      steps: [
+        {
+          title: 'HEVC (H.265) für private Ablage & Apple-Ökosystem wählen',
+          body: 'Ideal, um Platz auf iPhone und in iCloud zu sparen – inklusive 4K und 10-Bit-HDR.',
+        },
+        {
+          title: 'H.264 für Discord, E-Mail und ältere PCs wählen',
+          body: 'Am besten, wenn Empfänger ältere Browser, den Windows Media Player oder eingebettete Web-Player nutzen.',
+        },
+      ],
+      checklist: [
+        'HEVC für die Stapel-Bereinigung mit Space Saver nutzen.',
+        'H.264 nutzen, wenn Kompatibilität wichtiger ist als die letzten 20 % Dateigröße.',
+      ],
+      faqs: [
+        {
+          q: 'Ist HEVC auf dem iPhone langsamer zu komprimieren?',
+          a: 'Nein. Moderne iPhones haben dedizierte VideoToolbox-Hardware-Encoder für HEVC und H.264.',
+        },
+      ],
+    },
+    'keep-video-metadata-gps-albums': {
+      badge: 'Metadaten • Alben',
+      shortTitle: 'Datum, GPS & Alben behalten',
+      title: 'Datum, GPS und Alben beim Komprimieren behalten',
+      excerpt: 'Viele Komprimierer setzen das Datum zurück und verlieren GPS und Alben. ShrinkKit behält Datum, Standort, Favoriten und Alben automatisch.',
+      steps: [
+        {
+          title: 'Prüfe, ob „Metadaten & Alben behalten“ aktiviert ist',
+          body: 'ShrinkKit bewahrt standardmäßig Original-Zeitstempel, GPS-Koordinaten und Favoriten-Status.',
+        },
+        {
+          title: 'Optional: „Standort beim Teilen entfernen“ aktivieren',
+          body: 'Deine Mediathek-Kopie bleibt intakt, während GPS-Koordinaten nur bei geteilten Exporten entfernt werden.',
+        },
+        {
+          title: 'Prüfe deinen komprimierten Clip in der Fotos-App',
+          body: 'Dein verkleinertes Video bleibt im selben Jahr, auf derselben Reise und im selben Album.',
+        },
+      ],
+      checklist: [
+        '„Metadaten & Alben behalten“ für die private Mediathek-Bereinigung AN lassen.',
+        '„Standort entfernen“ einschalten, wenn du Clips öffentlich online teilst.',
+      ],
+      faqs: [
+        {
+          q: 'Springt mein komprimiertes Video ans Ende von „Zuletzt“ mit dem heutigen Datum?',
+          a: 'Nein. ShrinkKit schreibt das originale Erstellungsdatum in das PhotoKit-Asset zurück, damit es an seiner echten chronologischen Stelle bleibt.',
+        },
+      ],
+    },
+    'free-up-iphone-storage-without-icloud': {
+      badge: 'iPhone-Speicher • Space Saver',
+      shortTitle: 'Speicher frei ohne iCloud+',
+      title: 'iPhone-Speicher freigeben – ohne iCloud+',
+      excerpt: 'Statt den iCloud+-Tarif aufzustocken: 4K-Videos im Stapel verkleinern, Live Photos trimmen und doppelte Serien lokal löschen – für zig GB zurück.',
+      steps: [
+        {
+          title: 'Öffne den Tab „Space Saver“ in ShrinkKit',
+          body: 'Sieh sofort, wie viele GB du bei großen 4K-Videos, Live Photos und ähnlichen Serien zurückgewinnen kannst.',
+        },
+        {
+          title: 'Verkleinere deine größten Videos im Stapel',
+          body: 'Stelle mehrere riesige Clips in die Warteschlange und verfolge den Fortschritt live auf der Dynamic Island.',
+        },
+        {
+          title: 'Ähnliche Fotos und aufgeblähte Live Photos bereinigen',
+          body: 'Behalte das schärfste Best Shot jeder Serie und verschlanke Live Photos, die keine Bewegung brauchen.',
+        },
+      ],
+      checklist: [
+        'Leere „Zuletzt gelöscht“ in iOS, sobald du sicher bist, dass die neuen Kopien gut aussehen.',
+        'Beginne mit Videos über 500 MB für die schnellsten GB-Gewinne.',
+      ],
+      faqs: [
+        {
+          q: 'Kann ShrinkKit Videos komprimieren, die in iCloud liegen („iPhone-Speicher optimieren“)?',
+          a: 'Ja. ShrinkKit lädt das benötigte Asset bei Bedarf herunter, komprimiert es lokal und speichert die kleinere Version zurück in deine Mediathek.',
+        },
+      ],
+    },
+    'shrink-live-photos-iphone': {
+      badge: 'Live Photos • Bereinigen',
+      shortTitle: 'Live Photos verkleinern',
+      title: 'Live Photos verkleinern und GB sparen',
+      excerpt: 'Jedes Live Photo versteckt ein 3-Sekunden-MOV neben dem Standbild. Wandle entbehrliche Live Photos in scharfe Fotos um – deine Favoriten bleiben unberührt.',
+      steps: [
+        {
+          title: 'Öffne den Live-Photo-Slimmer in Space Saver oder Werkzeuge',
+          body: 'ShrinkKit scannt deine Live Photos und schätzt den insgesamt rückgewinnbaren Speicher.',
+        },
+        {
+          title: 'Wähle Live Photos aus, die keine Bewegung brauchen',
+          body: 'Belege, Dokumente, Landschaften und statische Motive brauchen selten einen 3-Sekunden-Clip.',
+        },
+        {
+          title: 'In Fotos umwandeln und Originale in „Zuletzt gelöscht“ legen',
+          body: 'Dein hochauflösendes Standbild, Datum, GPS und Album-Verknüpfungen bleiben unberührt.',
+        },
+      ],
+      checklist: [
+        'Live-Bewegung bei Haustieren, Kindern und Action-Momenten behalten.',
+        'Statische Motive und Kamera-Screenshots für sofortige Ersparnis verschlanken.',
+      ],
+      faqs: [
+        {
+          q: 'Verringert das Verschlanken eines Live Photos die Auflösung des Standbilds?',
+          a: 'Nein. Es entfernt nur den zugehörigen Bewegtbild-Stream und erhält das Standbild in voller Auflösung.',
+        },
+      ],
+    },
+    'clean-similar-duplicate-photos-iphone': {
+      badge: 'Foto-Bereinigung • Vision',
+      shortTitle: 'Ähnliche & doppelte Fotos löschen',
+      title: 'Ähnliche Fotos auf dem iPhone aufräumen',
+      excerpt: 'Serienbilder und Beinahe-Duplikate fressen still GB. ShrinkKit clustert ähnliche Fotos lokal mit Apple Vision und empfiehlt das Best Shot.',
+      steps: [
+        {
+          title: 'Starte „Ähnliche & doppelte Fotos“ in ShrinkKit',
+          body: 'Ein zweistufiges lokales Clustering findet exakte Duplikate und fast identische Serien zuverlässig.',
+        },
+        {
+          title: 'Prüfe das automatisch gewählte Best Shot',
+          body: 'ShrinkKit priorisiert Favoriten, offene Augen, Schärfe, Auflösung und Live Photos.',
+        },
+        {
+          title: 'Ausgewählte Extras sicher bereinigen',
+          body: 'Extras wandern in „Zuletzt gelöscht“ von iOS – 30 Tage lang wiederherstellbar.',
+        },
+      ],
+      checklist: [
+        'Jede Gruppe vor dem Tippen auf „Bereinigen“ kurz prüfen.',
+        'Favoriten werden automatisch als Best Shot bevorzugt.',
+      ],
+      faqs: [
+        {
+          q: 'Wie wählt ShrinkKit das Best Shot aus?',
+          a: 'Es bewertet zuerst Favoriten, dann Gesichts-/Augenqualität, Schärfe, Pixelauflösung und Live-Photo-Status.',
+        },
+      ],
+    },
+    'batch-compress-photos-heic-jpg': {
+      badge: 'Foto-Kompression • HEIC/JPG',
+      shortTitle: 'Fotos im Stapel komprimieren',
+      title: 'Fotos im Stapel komprimieren (HEIC und JPG)',
+      excerpt: 'Verkleinere 48-MP-ProRAW, DSLR-RAW oder schwere JPEG-Exporte im Stapel zu scharfen HEIC- oder JPG-Dateien – mit korrektem SDR-Tonemapping und vollem EXIF.',
+      steps: [
+        {
+          title: 'Öffne „Fotos im Stapel komprimieren“ in den Werkzeugen',
+          body: 'Wähle Dutzende schwere Fotos oder 48-MP-Aufnahmen auf einmal aus.',
+        },
+        {
+          title: 'Zielqualität oder maximale Abmessung wählen',
+          body: 'Wähle HEIC für maximale Effizienz oder JPG für universelles Teilen.',
+        },
+        {
+          title: 'Exportieren oder Originale sicher ersetzen',
+          body: 'Speichere in deine Mediathek – mit Datum und Alben intakt.',
+        },
+      ],
+      checklist: [
+        'HEIC beim Archivieren auf iPhone/Mac nutzen.',
+        'JPG beim Hochladen in alte Webformulare nutzen.',
+      ],
+      faqs: [
+        {
+          q: 'Behandelt ShrinkKit HDR-Gain-Map-Fotos vom iPhone korrekt?',
+          a: 'Ja. ShrinkKit wendet korrektes SDR-Tonemapping an, damit Highlights weder clippen noch abdunkeln.',
+        },
+      ],
+    },
+    'video-to-gif-extract-audio-iphone': {
+      badge: 'Werkzeuge • GIF & Audio',
+      shortTitle: 'Video zu GIF & Audio',
+      title: 'Video in GIF umwandeln oder Audio extrahieren',
+      excerpt: 'Verwandle kurze Clips in teilbare GIFs oder extrahiere saubere M4A/AAC-Audiospuren aus Vorlesungen und Musikclips – ohne Web-Konverter und Upload-Wartezeit.',
+      steps: [
+        {
+          title: 'Öffne Werkzeuge → „Video zu GIF“ oder „Audio extrahieren“',
+          body: 'Wähle ein beliebiges Video aus Fotos oder der Dateien-App.',
+        },
+        {
+          title: 'Zuschnitt oder Ausgabe-Einstellungen anpassen',
+          body: 'Stelle Bildrate und Breite für scharfe, leichte GIFs ein – oder extrahiere das Audio direkt.',
+        },
+        {
+          title: 'Sofort speichern oder teilen',
+          body: 'Exportiere direkt in Dateien, Nachrichten oder Discord.',
+        },
+      ],
+      checklist: [
+        'GIFs unter 10 Sekunden und bei 15–20 fps halten – für flüssige, kompakte Dateien.',
+      ],
+      faqs: [
+        {
+          q: 'Brauche ich Internet, um ein Video in GIF oder Audio umzuwandeln?',
+          a: 'Nein. Alles läuft offline auf deinem iPhone.',
+        },
+      ],
+    },
+    'compress-without-full-photo-access': {
+      badge: 'Privatsphäre • Null Berechtigung',
+      shortTitle: 'Komprimieren ohne Vollzugriff',
+      title: 'Videos komprimieren ohne vollen Foto-Zugriff',
+      excerpt: 'Keinen Vollzugriff auf die Mediathek gewähren? ShrinkKit arbeitet komplett mit Apples privatem PhotosPicker und der Auswahl aus Dateien / iCloud Drive.',
+      steps: [
+        {
+          title: 'Wähle „Videos auswählen (keine Berechtigung)“ oder „Aus Dateien importieren“',
+          body: 'Wähle nur genau das Video aus, das du komprimieren willst – ShrinkKit sieht den Rest deiner Mediathek nie.',
+        },
+        {
+          title: 'Komprimieren und teilen oder speichern',
+          body: 'Exportiere direkt über das Teilen-Menü oder speichere nur das komprimierte Ergebnis zurück nach Fotos.',
+        },
+      ],
+      checklist: [
+        'PhotosPicker für maximale Privatsphäre bei einzelnen Clips nutzen.',
+        'Vollzugriff nur erteilen, wenn Space Saver deine gesamte Mediathek nach großen Dateien durchsuchen soll.',
+      ],
+      faqs: [
+        {
+          q: 'Kann ich ShrinkKit nutzen, wenn ich bei der Fotos-Berechtigung auf „Nicht erlauben“ getippt habe?',
+          a: 'Ja. PhotosPicker, Dateien-Import und die Teilen-Erweiterung funktionieren alle ohne vollen Mediathek-Zugriff.',
+        },
+      ],
+    },
+    'split-preview-anti-bloat-compression': {
+      badge: 'Qualität • Vorschau & Schutz',
+      shortTitle: '3s-Split-Vorschau & Schutzregeln',
+      title: '3-Sekunden-Split-Vorschau: Anti-Aufbläh-Schutz',
+      excerpt: 'Nie 5 Minuten kodieren, nur um Unschärfe oder eine größere Datei zu bekommen: 3 Sekunden Seite an Seite prüfen, optimale Clips werden übersprungen.',
+      steps: [
+        {
+          title: 'Tippe bei einem Video auf „3s-Split-Vorschau“',
+          body: 'ShrinkKit kodiert nur ein 3-Sekunden-Segment in Sekunden, damit du echte Kompressionsartefakte prüfen kannst.',
+        },
+        {
+          title: 'Schiebe den Vorhang zwischen Original und Komprimiert',
+          body: 'Prüfe Text, Gesichter und feine Texturen, bevor du dich festlegst.',
+        },
+        {
+          title: 'Lass die Anti-Aufbläh-Regeln deine Warteschlange schützen',
+          body: 'Wäre ein Ergebnis größer oder kaum kleiner als das Original, überspringt ShrinkKit es automatisch.',
+        },
+      ],
+      checklist: [
+        'Die Split-Vorschau bei komplexen Szenen wie Wasser, Konfetti oder Nachtaufnahmen nutzen.',
+      ],
+      faqs: [
+        {
+          q: 'Warum hat ShrinkKit ein Video als „Übersprungen (bereits optimal)“ markiert?',
+          a: 'Dieses Video ist bereits stark komprimiert. Erneutes Kodieren würde Akku kosten oder die Datei vergrößern – die Schutzregel von ShrinkKit bewahrt dich davor.',
+        },
+      ],
+    },
+    'offline-vs-cloud-video-compression': {
+      badge: 'Vergleich • Privatsphäre',
+      shortTitle: 'Offline vs. Cloud-Komprimierer',
+      title: 'Offline schlägt Cloud beim Video-Komprimieren',
+      excerpt: 'Ein 2 GB großes 4K-Video auf eine Website hochzuladen ist langsam, frisst Datenvolumen und gibt Privates an fremde Server. Darum gewinnt On-Device.',
+      steps: [
+        {
+          title: 'Tempo vergleichen: lokale VideoToolbox vs. Hochladen + Warten + Herunterladen',
+          body: 'Die Hardware-Kodierung auf dem Gerät ist fertig, bevor eine Website deine 2-GB-Datei überhaupt hochgeladen hat.',
+        },
+        {
+          title: 'Privatsphäre & Metadaten vergleichen',
+          body: 'Cloud-Seiten entfernen deine Fotos-Alben und verlangen Vertrauen in unbekannte Aufbewahrungsregeln. ShrinkKit berührt nie einen Server.',
+        },
+      ],
+      checklist: [
+        'Keine privaten Familienvideos oder sensiblen Arbeitsclips auf werbefinanzierte Web-Komprimierer hochladen.',
+      ],
+      faqs: [
+        {
+          q: 'Funktioniert Offline-Kompression im Flugzeug oder ohne Empfang?',
+          a: 'Ja – für alle lokal auf deinem iPhone gespeicherten Videos und Fotos.',
+        },
+      ],
+    },
+  },
+  fr: {
+    'compress-4k-iphone-video': {
+      badge: 'Compression vidéo • 4K',
+      shortTitle: 'Compresser une vidéo 4K iPhone',
+      title: 'Compresser une vidéo 4K sur iPhone sans perte',
+      excerpt: 'Réduisez vos enregistrements 4K/60 i/s de l\'iPhone de 70 à 85 % grâce au HEVC de VideoToolbox, en gardant netteté, date d\'origine, GPS et albums.',
+    },
+    'discord-10mb-video-compression': {
+      badge: 'Limite sociale • Discord',
+      shortTitle: 'Vidéo Discord de 10 Mo',
+      title: 'Compresser une vidéo pour Discord sous les 10 Mo',
+      excerpt: 'Respectez la limite gratuite de 10 Mo de Discord du premier coup : choisissez le préréglage 10 Mo et envoyez directement depuis le menu Partager.',
+    },
+    'email-25mb-video-compression': {
+      badge: 'Limite e-mail • 25 Mo',
+      shortTitle: 'E-mail et Gmail 25 Mo',
+      title: 'Compresser une vidéo pour l\'e-mail à 25 Mo',
+      excerpt: 'La plupart des messageries limitent les pièces jointes à 25 Mo. Réduisez vos vidéos iPhone à une taille exacte en Mo, avec un H.264 qui passe partout.',
+    },
+    'whatsapp-imessage-video-compression': {
+      badge: 'Messagerie • WhatsApp',
+      shortTitle: 'WhatsApp et iMessage',
+      title: 'Compresser des vidéos pour WhatsApp et iMessage',
+      excerpt: 'Les messageries écrasent les grosses vidéos sans ménagement. Compressez avant dans ShrinkKit : mouvements plus nets, envois plus rapides en 4G/5G.',
+    },
+    'preserve-hdr-dolby-vision-video': {
+      badge: 'Couleur et HDR • 10 bits',
+      shortTitle: 'Préserver le HDR 10 bits',
+      title: 'Préserver HDR et Dolby Vision en compressant',
+      excerpt: 'Ne laissez plus vos vidéos compressées virer au gris ou au violet : préservation native du HDR 10 bits ou conversion tonale HDR vers SDR précise.',
+    },
+    'hevc-vs-h264-iphone': {
+      badge: 'Codecs • HEVC vs H.264',
+      shortTitle: 'HEVC ou H.264 sur iPhone',
+      title: 'HEVC (H.265) ou H.264 sur iPhone : que choisir ?',
+      excerpt: 'Le HEVC réduit les fichiers de 40 à 50 % à qualité égale ; le H.264, lui, se lit sur pratiquement tous les écrans et navigateurs, même anciens.',
+    },
+    'keep-video-metadata-gps-albums': {
+      badge: 'Métadonnées • Albums',
+      shortTitle: 'Garder date, GPS et albums',
+      title: 'Garder date, GPS et albums en compressant',
+      excerpt: 'La plupart des compresseurs réinitialisent la date et perdent GPS et albums. ShrinkKit conserve date, position, favoris et albums automatiquement.',
+    },
+    'free-up-iphone-storage-without-icloud': {
+      badge: 'Stockage iPhone • Gain de place',
+      shortTitle: 'Libérer de l\'espace sans iCloud+',
+      title: 'Libérer de l\'espace iPhone sans iCloud+',
+      excerpt: 'Plutôt que de payer iCloud+ : compressez vos vidéos 4K par lots, allégez les Live Photos et nettoyez les rafales en local. Des dizaines de Go récupérés.',
+    },
+    'shrink-live-photos-iphone': {
+      badge: 'Live Photos • Nettoyage',
+      shortTitle: 'Alléger les Live Photos',
+      title: 'Alléger vos Live Photos et gagner des gigas',
+      excerpt: 'Chaque Live Photo cache une vidéo MOV de 3 secondes à côté de l\'image fixe. Convertissez les superflues en photos fixes nettes, favorites intactes.',
+    },
+    'clean-similar-duplicate-photos-iphone': {
+      badge: 'Nettoyage photo • Vision',
+      shortTitle: 'Nettoyer photos similaires et doublons',
+      title: 'Nettoyer les photos similaires sur iPhone',
+      excerpt: 'Rafales et quasi-doublons dévorent vos gigas en silence. ShrinkKit les regroupe sur l\'appareil avec Apple Vision et recommande la meilleure prise.',
+    },
+    'batch-compress-photos-heic-jpg': {
+      badge: 'Compression photo • HEIC/JPG',
+      shortTitle: 'Compresser les photos par lots',
+      title: 'Compresser des photos par lots (HEIC et JPG)',
+      excerpt: 'Réduisez vos ProRAW 48 Mpx, RAW de reflex ou gros JPEG en fichiers HEIC ou JPG nets, par lots — avec conversion tonale SDR correcte et EXIF complet.',
+    },
+    'video-to-gif-extract-audio-iphone': {
+      badge: 'Outils • GIF et audio',
+      shortTitle: 'Vidéo en GIF et audio',
+      title: 'Transformer une vidéo en GIF ou en audio',
+      excerpt: 'Transformez de courts clips en GIF à partager ou extrayez des pistes audio M4A/AAC propres de cours et de musique — sans convertisseur web ni attente d\'envoi.',
+    },
+    'compress-without-full-photo-access': {
+      badge: 'Confidentialité • Zéro autorisation',
+      shortTitle: 'Compresser sans accès complet',
+      title: 'Compresser sans accès complet à Photos',
+      excerpt: 'Sans donner l\'accès complet à votre photothèque : ShrinkKit fonctionne avec le sélecteur privé PhotosPicker d\'Apple et celui de Fichiers / iCloud Drive.',
+    },
+    'split-preview-anti-bloat-compression': {
+      badge: 'Qualité • Aperçu et garde-fous',
+      shortTitle: 'Aperçu partagé 3 s et garde-fous',
+      title: 'Aperçu partagé de 3 secondes anti-gonflement',
+      excerpt: 'Ne perdez plus 5 minutes à encoder pour un résultat flou ou plus gros : prévisualisez 3 secondes côte à côte, les clips déjà optimaux sont sautés.',
+    },
+    'offline-vs-cloud-video-compression': {
+      badge: 'Comparatif • Confidentialité',
+      shortTitle: 'Hors ligne ou cloud',
+      title: 'Pourquoi la compression hors ligne bat le cloud',
+      excerpt: 'Envoyer une vidéo 4K de 2 Go à un compresseur web est lent, mange vos données et confie vos images privées à un tiers. L\'appareil fait mieux.',
+    },
+  },
+  'pt-br': {
+    'compress-4k-iphone-video': {
+      badge: 'Compressão de vídeo • 4K',
+      shortTitle: 'Comprimir vídeo 4K do iPhone',
+      title: 'Comprimir vídeo 4K sem perder qualidade',
+      excerpt: 'Reduza suas gravações 4K/60fps do iPhone em 70–85% com o HEVC do VideoToolbox, mantendo nitidez, data original, GPS e álbuns.',
+      steps: [
+        {
+          title: 'Escolha seu vídeo 4K mais pesado no ShrinkKit',
+          body: 'Abra o ShrinkKit e ordene por Maiores primeiro. Os clipes 4K/60fps e HDR aparecem no topo, com o tamanho exato do arquivo.',
+        },
+        {
+          title: 'Escolha Compressão inteligente ou uma resolução personalizada',
+          body: 'A compressão inteligente equilibra bitrate e resolução (por exemplo, 4K ou 1080p em HEVC) para economizar ao máximo sem blocos visíveis.',
+        },
+        {
+          title: 'Confira a prévia dividida de 3 segundos',
+          body: 'Arraste a cortina ao vivo sobre um trecho de 3 segundos para verificar nitidez e cor antes de codificar o vídeo inteiro.',
+        },
+        {
+          title: 'Salve e mande o original para Apagados',
+          body: 'O ShrinkKit verifica a integridade de áudio e vídeo, migra data, GPS e álbuns, e permite apagar o original com segurança em um toque.',
+        },
+      ],
+      checklist: [
+        'Use HEVC (H.265) para a maior eficiência de compressão no iPhone.',
+        'Ative "Manter metadados e álbuns" para sua linha do tempo continuar em ordem cronológica.',
+        'Confira a prévia de 3 segundos em cenas com movimento rápido ou folhagem.',
+      ],
+      faqs: [
+        {
+          q: 'Quanto economizo em um vídeo 4K de 1 GB do iPhone?',
+          a: 'A maioria dos vídeos 4K/60fps cai de ~1,0 GB para 150–280 MB e continua nítida na tela do celular e na TV.',
+        },
+        {
+          q: 'O ShrinkKit apaga meu vídeo original automaticamente?',
+          a: 'Não. Você sempre confere o resultado comprimido primeiro e depois toca em "Apagar originais" para mover a cópia antiga para Apagados do iOS (recuperável por 30 dias).',
+        },
+      ],
+    },
+    'discord-10mb-video-compression': {
+      badge: 'Limite social • Discord',
+      shortTitle: 'Vídeo de 10 MB para Discord',
+      title: 'Comprimir vídeo para Discord (até 10 MB)',
+      excerpt: 'Acerte o limite gratuito de 10 MB do Discord de primeira. Sem ficar testando controles: escolha o ajuste de 10 MB e envie direto pelo menu Compartilhar.',
+      steps: [
+        {
+          title: 'Abra o vídeo no ShrinkKit ou pelo menu Compartilhar',
+          body: 'Toque em Compartilhar em qualquer vídeo do Fotos e escolha ShrinkKit, ou selecione dentro do app.',
+        },
+        {
+          title: 'Toque no ajuste "Discord 10 MB"',
+          body: 'O ShrinkKit calcula o bitrate e a resolução ideais para o arquivo final ficar com segurança abaixo de 10 MB.',
+        },
+        {
+          title: 'Opcional: remova o GPS em servidores públicos',
+          body: 'Ative "Remover localização ao compartilhar" se for postar em um canal público do Discord.',
+        },
+        {
+          title: 'Exporte e envie direto para o Discord',
+          body: 'Compartilhe o arquivo comprimido direto para o Discord, sem precisar de Nitro.',
+        },
+      ],
+      checklist: [
+        'Deixe uma folguinha abaixo de 10 MB (o ShrinkKit mira em ~9,5 MB automaticamente).',
+        'Use H.264 + SDR se seus amigos assistem aos clipes em Windows antigo ou no navegador.',
+        'Ative "Remover localização" antes de postar em servidores públicos.',
+      ],
+      faqs: [
+        {
+          q: 'Por que o Discord rejeita meu vídeo de 10,1 MB?',
+          a: 'O Discord aplica um limite binário rígido para contas sem Nitro. O ajuste de 10 MB do ShrinkKit mira um pouco abaixo do teto para o envio não falhar.',
+        },
+        {
+          q: 'Posso comprimir direto do Fotos sem abrir o ShrinkKit antes?',
+          a: 'Sim. Use a extensão de compartilhamento do ShrinkKit direto do Fotos ou do Arquivos.',
+        },
+      ],
+    },
+    'email-25mb-video-compression': {
+      badge: 'Limite de e-mail • 25 MB',
+      shortTitle: 'E-mail e Gmail 25 MB',
+      title: 'Comprimir vídeo para e-mail e Gmail até 25 MB',
+      excerpt: 'A maioria dos provedores limita anexos a 25 MB (20 MB em alguns servidores corporativos). Reduza vídeos do iPhone a um tamanho exato em MB com H.264 universal.',
+      steps: [
+        {
+          title: 'Selecione seu clipe no ShrinkKit',
+          body: 'Escolha o vídeo da sua biblioteca ou do app Arquivos.',
+        },
+        {
+          title: 'Toque no ajuste "E-mail 25 MB" (ou digite 18–20 MB)',
+          body: 'A codificação do e-mail adiciona sobrecarga MIME, então mirar em 20–23 MB garante a entrega no Gmail, Outlook e Apple Mail.',
+        },
+        {
+          title: 'Use H.264 + SDR para tocar em qualquer computador',
+          body: 'Assim, quem receber no Windows, macOS ou webmail assiste ao anexo sem avisos de codec.',
+        },
+        {
+          title: 'Anexe e envie',
+          body: 'Toque em Compartilhar e escolha Mail ou Gmail direto na tela de resultado.',
+        },
+      ],
+      checklist: [
+        'Lembre: a codificação base64 do MIME adiciona ~33% de sobrecarga — mantenha os vídeos em ~18–23 MB em servidores rígidos.',
+        'Prefira H.264 em vez de HEVC ao enviar para contatos com Windows/Android desconhecidos.',
+      ],
+      faqs: [
+        {
+          q: 'Por que um vídeo de 24 MB falhou no Gmail?',
+          a: 'Os anexos são codificados em base64, o que aumenta o tamanho. Usar uma meta de 18–22 MB ou o Mail Drop evita rejeições.',
+        },
+      ],
+    },
+    'whatsapp-imessage-video-compression': {
+      badge: 'Mensagens • WhatsApp',
+      shortTitle: 'WhatsApp e iMessage',
+      title: 'Comprimir vídeos para WhatsApp e iMessage',
+      excerpt: 'Apps de mensagem detonam vídeos grandes ao comprimir. Comprimir antes no ShrinkKit mantém o movimento nítido e o envio rápido no 4G/5G.',
+      steps: [
+        {
+          title: 'Escolha o vídeo antes de abrir o WhatsApp',
+          body: 'Comprimir antes evita a redução automática agressiva do WhatsApp.',
+        },
+        {
+          title: 'Escolha Compressão inteligente ou uma meta de 15–30 MB',
+          body: 'Mantenha a resolução 1080p com bitrates limpos do VideoToolbox.',
+        },
+        {
+          title: 'Converta HDR para SDR ao compartilhar entre plataformas',
+          body: 'Evita cores lavadas em celulares Android mais antigos.',
+        },
+      ],
+      checklist: [
+        'Use a conversão de HDR para SDR ao enviar clipes Dolby Vision do iPhone para conversas no Android.',
+        'Mantenha os clipes abaixo de 16–30 MB para envios rápidos no 4G/5G.',
+      ],
+      faqs: [
+        {
+          q: 'Por que os vídeos do iPhone ficam lavados no WhatsApp?',
+          a: 'Alguns apps removem os metadados HDR de 10 bits sem mapeamento de tons. A composição HDR para SDR do ShrinkKit mantém tons de pele e brilhos naturais.',
+        },
+      ],
+    },
+    'preserve-hdr-dolby-vision-video': {
+      badge: 'Cor e HDR • 10 bits',
+      shortTitle: 'Preservar HDR de 10 bits',
+      title: 'Manter HDR e Dolby Vision ao comprimir',
+      excerpt: 'Não deixe seus vídeos do iPhone ficarem cinzentos, estourados ou roxos: preserve o HDR nativo de 10 bits ou aplique um mapeamento HDR para SDR preciso.',
+      steps: [
+        {
+          title: 'Abra um vídeo HDR no ShrinkKit',
+          body: 'O ShrinkKit detecta automaticamente faixas HLG, PQ e Dolby Vision de 10 bits e as marca com um selo HDR.',
+        },
+        {
+          title: 'Escolha "Manter HDR" ou "Converter para SDR"',
+          body: 'Manter HDR preserva toda a faixa dinâmica de 10 bits para aparelhos Apple e TVs modernas. Converter para SDR aplica o mapeamento de tons certo para compartilhar em qualquer lugar.',
+        },
+        {
+          title: 'Verifique os brilhos na prévia dividida de 3 segundos',
+          body: 'Compare céus claros e tons de pele lado a lado antes da exportação completa.',
+        },
+      ],
+      checklist: [
+        'Nunca use um codificador H.264 de 8 bits em material HDR sem mapeamento de tons.',
+        'Use "Manter HDR" ao arquivar memórias para iPhone, iPad, Mac e Apple TV.',
+      ],
+      faqs: [
+        {
+          q: 'Por que outros compressores deixam vídeos HDR estourados?',
+          a: 'Eles decodificam HLG/PQ de 10 bits como SDR comum de 8 bits, sem conversão de espaço de cor, e estouram os brilhos. O ShrinkKit trata os dois caminhos explicitamente.',
+        },
+      ],
+    },
+    'hevc-vs-h264-iphone': {
+      badge: 'Codecs • HEVC vs H.264',
+      shortTitle: 'HEVC vs H.264 no iPhone',
+      title: 'HEVC (H.265) ou H.264 no iPhone: qual escolher?',
+      excerpt: 'O HEVC entrega arquivos 40–50% menores com a mesma qualidade; o H.264 garante reprodução em praticamente qualquer tela e navegador.',
+      steps: [
+        {
+          title: 'Escolha HEVC (H.265) para acervo pessoal e ecossistema Apple',
+          body: 'Ideal para liberar espaço no iPhone e no iCloud mantendo 4K e HDR de 10 bits.',
+        },
+        {
+          title: 'Escolha H.264 para Discord, e-mail e PCs antigos',
+          body: 'Melhor quando quem recebe usa navegadores antigos, Windows Media Player ou players web embutidos.',
+        },
+      ],
+      checklist: [
+        'Use HEVC na limpeza em lote do Economizador de espaço.',
+        'Use H.264 quando a compatibilidade importar mais que os últimos 20% de tamanho.',
+      ],
+      faqs: [
+        {
+          q: 'O HEVC demora mais para comprimir no iPhone?',
+          a: 'Não. Os iPhones modernos têm codificadores de hardware VideoToolbox dedicados para HEVC e H.264.',
+        },
+      ],
+    },
+    'keep-video-metadata-gps-albums': {
+      badge: 'Metadados • Álbuns',
+      shortTitle: 'Manter data, GPS e álbuns',
+      title: 'Manter data, GPS e álbuns ao comprimir',
+      excerpt: 'A maioria dos compressores zera a data de captura e perde GPS e álbuns. O ShrinkKit mantém automaticamente data de criação, localização, favoritos e álbuns.',
+      steps: [
+        {
+          title: 'Confirme que "Manter metadados e álbuns" está ativado',
+          body: 'O ShrinkKit preserva por padrão os horários originais, as coordenadas GPS e o status de favorito.',
+        },
+        {
+          title: 'Opcional: ative "Remover localização ao compartilhar"',
+          body: 'Mantenha sua cópia da biblioteca intacta removendo as coordenadas GPS só nos arquivos compartilhados.',
+        },
+        {
+          title: 'Confira seu clipe comprimido no Fotos',
+          body: 'Seu vídeo reduzido continua no mesmo ano, na mesma viagem e no mesmo álbum.',
+        },
+      ],
+      checklist: [
+        'Deixe "Manter metadados e álbuns" ativado para limpar sua biblioteca pessoal.',
+        'Ative "Remover localização" ao compartilhar clipes publicamente na internet.',
+      ],
+      faqs: [
+        {
+          q: 'Meu vídeo comprimido vai pular para o fim de Recentes com a data de hoje?',
+          a: 'Não. O ShrinkKit regrava a data de criação original no item do PhotoKit, que permanece no seu lugar cronológico real.',
+        },
+      ],
+    },
+    'free-up-iphone-storage-without-icloud': {
+      badge: 'Armazenamento • Economizador',
+      shortTitle: 'Liberar espaço sem iCloud+',
+      title: 'Liberar espaço no iPhone sem pagar iCloud+',
+      excerpt: 'Pare de aumentar seu plano do iCloud+. Comprima vídeos 4K em lote, apare Fotos Live e limpe sequências duplicadas localmente para recuperar dezenas de GB.',
+      steps: [
+        {
+          title: 'Abra a aba Economizador de espaço no ShrinkKit',
+          body: 'Veja na hora o detalhamento de GB recuperáveis entre vídeos 4K grandes, Fotos Live e sequências semelhantes.',
+        },
+        {
+          title: 'Comprima seus maiores vídeos em lote',
+          body: 'Enfileire vários clipes gigantes e acompanhe o progresso ao vivo na Dynamic Island.',
+        },
+        {
+          title: 'Limpe fotos semelhantes e Fotos Live inchadas',
+          body: 'Mantenha a melhor foto de cada sequência e enxugue as Fotos Live que não precisam de movimento.',
+        },
+      ],
+      checklist: [
+        'Esvazie Apagados do iOS depois de confirmar que as novas cópias ficaram boas.',
+        'Comece pelos vídeos acima de 500 MB para ganhar GB mais rápido.',
+      ],
+      faqs: [
+        {
+          q: 'O ShrinkKit comprime vídeos guardados no iCloud ("Otimizar armazenamento")?',
+          a: 'Sim. O ShrinkKit baixa o item necessário sob demanda, comprime localmente e salva a versão menor de volta na sua biblioteca.',
+        },
+      ],
+    },
+    'shrink-live-photos-iphone': {
+      badge: 'Fotos Live • Limpeza',
+      shortTitle: 'Enxugar Fotos Live',
+      title: 'Enxugar Fotos Live no iPhone e economizar GB',
+      excerpt: 'Toda Foto Live esconde um vídeo MOV de 3 segundos junto da imagem. Converta as dispensáveis em fotos estáticas nítidas, mantendo suas favoritas intactas.',
+      steps: [
+        {
+          title: 'Abra o Enxugador de Fotos Live no Economizador ou em Ferramentas',
+          body: 'O ShrinkKit escaneia suas Fotos Live e estima o espaço total recuperável.',
+        },
+        {
+          title: 'Selecione as Fotos Live que não precisam de movimento',
+          body: 'Recibos, documentos, paisagens e fotos estáticas raramente precisam de um clipe de 3 segundos.',
+        },
+        {
+          title: 'Converta em fotos estáticas e mande os originais para Apagados',
+          body: 'O quadro estático em alta resolução, a data, o GPS e os álbuns permanecem intactos.',
+        },
+      ],
+      checklist: [
+        'Mantenha o movimento Live para pets, crianças e momentos de ação.',
+        'Enxugue fotos estáticas e capturas feitas com a câmera para economizar na hora.',
+      ],
+      faqs: [
+        {
+          q: 'Enxugar uma Foto Live reduz a resolução da foto estática?',
+          a: 'Não. Remove apenas o fluxo de vídeo de movimento associado, preservando a imagem estática em resolução total.',
+        },
+      ],
+    },
+    'clean-similar-duplicate-photos-iphone': {
+      badge: 'Limpeza de fotos • Vision',
+      shortTitle: 'Limpar fotos semelhantes e duplicadas',
+      title: 'Limpar fotos semelhantes e duplicadas no iPhone',
+      excerpt: 'Sequências e quase-duplicadas comem GB em silêncio. O ShrinkKit agrupa fotos semelhantes no aparelho usando o Apple Vision e recomenda a melhor foto.',
+      steps: [
+        {
+          title: 'Abra Fotos semelhantes e duplicadas no ShrinkKit',
+          body: 'Um agrupamento local em dois estágios encontra duplicadas exatas e sequências quase idênticas com precisão.',
+        },
+        {
+          title: 'Confira a melhor foto escolhida automaticamente',
+          body: 'O ShrinkKit prioriza favoritos, olhos abertos, nitidez, resolução e Fotos Live.',
+        },
+        {
+          title: 'Limpe os extras selecionados com segurança',
+          body: 'Os extras vão para Apagados do iOS, então você pode recuperá-los por 30 dias se precisar.',
+        },
+      ],
+      checklist: [
+        'Confira cada grupo antes de tocar em Limpar.',
+        'Favoritos são automaticamente favorecidos como melhor foto.',
+      ],
+      faqs: [
+        {
+          q: 'Como o ShrinkKit escolhe a melhor foto?',
+          a: 'Ele pontua favoritos primeiro, depois qualidade de rosto e olhos, nitidez, resolução em pixels e status de Foto Live.',
+        },
+      ],
+    },
+    'batch-compress-photos-heic-jpg': {
+      badge: 'Compressão de fotos • HEIC/JPG',
+      shortTitle: 'Comprimir fotos em lote',
+      title: 'Comprimir fotos do iPhone em lote (HEIC e JPG)',
+      excerpt: 'Reduza ProRAW de 48 MP, RAW de DSLR ou JPEGs pesados a arquivos HEIC ou JPG nítidos, em lote — com mapeamento SDR correto e EXIF completo.',
+      steps: [
+        {
+          title: 'Abra Compressão de fotos em lote em Ferramentas',
+          body: 'Selecione dezenas de fotos pesadas ou registros de 48 MP de uma vez.',
+        },
+        {
+          title: 'Escolha qualidade-alvo ou dimensão máxima',
+          body: 'Escolha HEIC para eficiência máxima ou JPG para compartilhar em qualquer lugar.',
+        },
+        {
+          title: 'Exporte ou substitua os originais com segurança',
+          body: 'Salve na sua biblioteca com datas e álbuns intactos.',
+        },
+      ],
+      checklist: [
+        'Use HEIC ao arquivar no iPhone/Mac.',
+        'Use JPG ao enviar para formulários web antigos.',
+      ],
+      faqs: [
+        {
+          q: 'O ShrinkKit trata corretamente as fotos HDR Gain Map do iPhone?',
+          a: 'Sim. Ele aplica o mapeamento de tons SDR correto para os brilhos não cortarem nem escurecerem.',
+        },
+      ],
+    },
+    'video-to-gif-extract-audio-iphone': {
+      badge: 'Ferramentas • GIF e áudio',
+      shortTitle: 'Vídeo para GIF e áudio',
+      title: 'Converter vídeo em GIF ou extrair o áudio',
+      excerpt: 'Transforme clipes curtos em GIFs compartilháveis ou extraia faixas de áudio M4A/AAC limpas de aulas e músicas — sem conversor web, sem espera de upload.',
+      steps: [
+        {
+          title: 'Abra Ferramentas → Vídeo para GIF ou Extrair áudio',
+          body: 'Escolha qualquer vídeo do Fotos ou do app Arquivos.',
+        },
+        {
+          title: 'Ajuste o corte ou as configurações de saída',
+          body: 'Defina taxa de quadros e largura para GIFs nítidos e leves, ou extraia o áudio direto.',
+        },
+        {
+          title: 'Salve ou compartilhe na hora',
+          body: 'Exporte direto para Arquivos, Mensagens ou Discord.',
+        },
+      ],
+      checklist: [
+        'Mantenha os GIFs abaixo de 10 segundos e 15–20 fps para arquivos fluidos e compactos.',
+      ],
+      faqs: [
+        {
+          q: 'Preciso de internet para converter vídeo em GIF ou áudio?',
+          a: 'Não. Tudo roda offline no seu iPhone.',
+        },
+      ],
+    },
+    'compress-without-full-photo-access': {
+      badge: 'Privacidade • Zero permissão',
+      shortTitle: 'Comprimir sem acesso total',
+      title: 'Comprimir vídeos sem acesso total ao Fotos',
+      excerpt: 'Prefere não liberar acesso total às suas fotos? O ShrinkKit funciona com o PhotosPicker privado da Apple e com o seletor do Arquivos / iCloud Drive.',
+      steps: [
+        {
+          title: 'Escolha "Escolher vídeos (sem permissão)" ou "Importar do Arquivos"',
+          body: 'Selecione só o vídeo exato que quer comprimir — o ShrinkKit nunca vê o resto da sua biblioteca.',
+        },
+        {
+          title: 'Comprima e compartilhe ou salve',
+          body: 'Exporte direto pelo menu Compartilhar ou salve só o resultado comprimido de volta no Fotos.',
+        },
+      ],
+      checklist: [
+        'Use o PhotosPicker para privacidade máxima em clipes individuais.',
+        'Libere o acesso total só se quiser que o Economizador escaneie toda a biblioteca em busca de arquivos grandes.',
+      ],
+      faqs: [
+        {
+          q: 'Posso usar o ShrinkKit se toquei em "Não permitir" na permissão do Fotos?',
+          a: 'Sim. PhotosPicker, importação do Arquivos e a extensão de compartilhamento funcionam sem permissão total à biblioteca.',
+        },
+      ],
+    },
+    'split-preview-anti-bloat-compression': {
+      badge: 'Qualidade • Prévia e travas',
+      shortTitle: 'Prévia dividida de 3 s e travas',
+      title: 'Prévia dividida de 3 s: travas anti-inchaço',
+      excerpt: 'Nunca perca 5 minutos codificando para descobrir vídeo borrado ou um arquivo maior. Prévia de 3 segundos lado a lado; travas pulam clipes já otimizados.',
+      steps: [
+        {
+          title: 'Toque em "Prévia dividida de 3 s" em qualquer vídeo',
+          body: 'O ShrinkKit codifica só um trecho de 3 segundos, em segundos, para você inspecionar os artefatos reais da compressão.',
+        },
+        {
+          title: 'Deslize a cortina entre Original e Comprimido',
+          body: 'Confira textos, rostos e texturas finas antes de decidir.',
+        },
+        {
+          title: 'Deixe as travas anti-inchaço protegerem sua fila',
+          body: 'Se um resultado ficasse maior ou quase igual à fonte, o ShrinkKit pula automaticamente.',
+        },
+      ],
+      checklist: [
+        'Use a prévia dividida ao comprimir cenas complexas como água, confete ou cenas noturnas.',
+      ],
+      faqs: [
+        {
+          q: 'Por que o ShrinkKit marcou um vídeo como "Pulado (já otimizado)"?',
+          a: 'Esse vídeo já está bem comprimido. Recodificá-lo gastaria bateria ou aumentaria o arquivo, então a trava do ShrinkKit protege você.',
+        },
+      ],
+    },
+    'offline-vs-cloud-video-compression': {
+      badge: 'Comparativo • Privacidade',
+      shortTitle: 'Offline vs compressores na nuvem',
+      title: 'Por que comprimir offline vence a nuvem',
+      excerpt: 'Enviar um vídeo 4K de 2 GB a um compressor web é lento, gasta dados móveis e entrega imagens privadas a terceiros. Veja por que o aparelho vence.',
+      steps: [
+        {
+          title: 'Compare a velocidade: VideoToolbox local vs upload + fila + download',
+          body: 'A codificação por hardware no aparelho termina antes de um site terminar de enviar seu arquivo de 2 GB.',
+        },
+        {
+          title: 'Compare privacidade e metadados',
+          body: 'Sites na nuvem removem seus álbuns do Fotos e exigem confiar em políticas de retenção desconhecidas. O ShrinkKit nunca toca em um servidor.',
+        },
+      ],
+      checklist: [
+        'Evite enviar vídeos de família ou clipes de trabalho sensíveis para compressores web cheios de anúncios.',
+      ],
+      faqs: [
+        {
+          q: 'A compressão offline funciona em avião ou sem sinal?',
+          a: 'Sim, para todos os vídeos e fotos armazenados localmente no seu iPhone.',
+        },
+      ],
     },
   },
 };
