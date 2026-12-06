@@ -68,7 +68,7 @@ const EN_GUIDES: GuideItem[] = [
     category: 'compression',
     badge: 'Video Compression • 4K',
     shortTitle: 'Compress 4K iPhone Video',
-    title: 'How to Compress 4K iPhone Video Without Losing Quality',
+    title: 'Compress 4K iPhone Video Without Losing Quality',
     excerpt:
       'Reduce huge 4K/60fps iPhone recordings by 70–85% using Apple VideoToolbox HEVC while keeping crisp detail, original dates, GPS, and albums.',
     readTime: '3 min read',
@@ -118,7 +118,7 @@ const EN_GUIDES: GuideItem[] = [
     category: 'sharing',
     badge: 'Social Limit • Discord',
     shortTitle: 'Discord 10 MB Video',
-    title: 'How to Compress a Video for Discord (Under 10 MB) on iPhone',
+    title: 'Compress iPhone Video for Discord (Under 10 MB)',
     excerpt:
       'Hit Discord’s 10 MB free upload limit on the first try. No trial-and-error sliders — pick the 10 MB preset and send straight from the Share Sheet.',
     readTime: '2 min read',
@@ -168,7 +168,7 @@ const EN_GUIDES: GuideItem[] = [
     category: 'sharing',
     badge: 'Email Limit • 25 MB',
     shortTitle: 'Email & Gmail 25 MB',
-    title: 'Compress Video for Email & Gmail (Under 25 MB) on iPhone',
+    title: 'Compress Video for Email & Gmail to 25 MB',
     excerpt:
       'Most email providers cap attachments at 25 MB (20 MB on some corporate servers). Shrink iPhone videos to an exact MB target with universal H.264 playback.',
     readTime: '2 min read',
@@ -213,7 +213,7 @@ const EN_GUIDES: GuideItem[] = [
     category: 'sharing',
     badge: 'Messaging • WhatsApp',
     shortTitle: 'WhatsApp & iMessage',
-    title: 'Compress Videos for WhatsApp & iMessage Without Blurry Re-Encoding',
+    title: 'Compress Videos for WhatsApp & iMessage',
     excerpt:
       'Messaging apps aggressively crush oversized videos. Pre-compressing cleanly in ShrinkKit preserves sharper motion and faster sends on cellular data.',
     readTime: '3 min read',
@@ -254,7 +254,7 @@ const EN_GUIDES: GuideItem[] = [
     category: 'formats',
     badge: 'Color & HDR • 10-bit',
     shortTitle: 'Preserve 10-bit HDR',
-    title: 'How to Preserve HDR & Dolby Vision When Compressing iPhone Videos',
+    title: 'Keep HDR & Dolby Vision When Compressing',
     excerpt:
       'Stop your compressed iPhone videos from turning gray, blown-out, or purple. Choose between native 10-bit HDR preservation or accurate HDR-to-SDR tone mapping.',
     readTime: '4 min read',
@@ -295,7 +295,7 @@ const EN_GUIDES: GuideItem[] = [
     category: 'formats',
     badge: 'Codecs • HEVC vs H.264',
     shortTitle: 'HEVC vs H.264 on iPhone',
-    title: 'HEVC (H.265) vs H.264 on iPhone: Which Codec Should You Pick?',
+    title: 'HEVC (H.265) vs H.264 on iPhone: Which to Pick?',
     excerpt:
       'HEVC delivers up to 40–50% smaller files at the same visual quality, while H.264 guarantees playback on virtually every legacy screen and browser.',
     readTime: '3 min read',
@@ -332,9 +332,9 @@ const EN_GUIDES: GuideItem[] = [
     category: 'compression',
     badge: 'Metadata • Albums',
     shortTitle: 'Keep Date, GPS & Albums',
-    title: 'How to Keep Original Date, GPS & Albums After Compressing Videos',
+    title: 'Keep Date, GPS and Albums When Compressing',
     excerpt:
-      'Most video compressors reset your shooting date to "Today" and drop GPS & album links. ShrinkKit migrates creationDate, location, Favorites, and albums automatically.',
+      'Most compressors reset your shooting date and drop GPS and album links. ShrinkKit keeps creation date, location, Favorites, and albums automatically.',
     readTime: '3 min read',
     specPill: 'EXIF & Albums Kept',
     specs: [
@@ -373,7 +373,7 @@ const EN_GUIDES: GuideItem[] = [
     category: 'storage',
     badge: 'iPhone Storage • Space Saver',
     shortTitle: 'Free Space Without iCloud+',
-    title: 'How to Free Up iPhone Storage Without Paying for iCloud+',
+    title: 'Free iPhone Storage Without Paying for iCloud+',
     excerpt:
       'Stop upgrading your monthly iCloud+ tier. Batch-shrink 4K videos, trim Live Photos, and clean duplicate bursts locally to reclaim tens of gigabytes.',
     readTime: '4 min read',
@@ -414,7 +414,7 @@ const EN_GUIDES: GuideItem[] = [
     category: 'storage',
     badge: 'Live Photos • Cleanup',
     shortTitle: 'Shrink Live Photos',
-    title: 'How to Shrink Live Photos on iPhone to Save Gigabytes',
+    title: 'Shrink Live Photos on iPhone to Save Gigabytes',
     excerpt:
       'Every Live Photo hides a 3-second MOV video alongside the still image. Convert non-essential Live Photos to crisp stills while keeping your favorites intact.',
     readTime: '3 min read',
@@ -455,7 +455,7 @@ const EN_GUIDES: GuideItem[] = [
     category: 'storage',
     badge: 'Photo Cleanup • Vision',
     shortTitle: 'Clean Similar & Duplicate Photos',
-    title: 'Find & Clean Similar or Duplicate Photos on iPhone Offline',
+    title: 'Clean Similar & Duplicate Photos on iPhone',
     excerpt:
       'Burst shots and near-duplicates quietly eat gigabytes. ShrinkKit clusters similar photos on-device using Apple Vision and recommends the Best Shot.',
     readTime: '3 min read',
@@ -496,7 +496,7 @@ const EN_GUIDES: GuideItem[] = [
     category: 'storage',
     badge: 'Photo Compression • HEIC/JPG',
     shortTitle: 'Batch Compress Photos',
-    title: 'Batch Compress iPhone Photos (HEIC & JPG) Locally',
+    title: 'Batch Compress iPhone Photos (HEIC & JPG)',
     excerpt:
       'Shrink 48 MP ProRAW, DSLR RAW, or heavy JPEG exports into crisp HEIC or JPG files in bulk — with proper SDR tone-mapping and full EXIF preservation.',
     readTime: '3 min read',
@@ -537,7 +537,7 @@ const EN_GUIDES: GuideItem[] = [
     category: 'formats',
     badge: 'Tools • GIF & Audio',
     shortTitle: 'Video to GIF & Audio',
-    title: 'Convert iPhone Video to GIF or Extract Audio Offline',
+    title: 'Convert iPhone Video to GIF or Extract Audio',
     excerpt:
       'Turn short clips into shareable GIFs or extract clean M4A/AAC audio tracks from lectures and music clips — no web converter, no upload wait.',
     readTime: '2 min read',
@@ -577,7 +577,7 @@ const EN_GUIDES: GuideItem[] = [
     category: 'compare',
     badge: 'Privacy • Zero Permission',
     shortTitle: 'Compress Without Full Access',
-    title: 'Compress Videos from Files & PhotosPicker Without Full Photo Access',
+    title: 'Compress Videos Without Full Photo Access',
     excerpt:
       'Prefer not to grant full photo library access? ShrinkKit works completely with Apple’s private PhotosPicker and the Files / iCloud Drive picker.',
     readTime: '2 min read',
@@ -614,9 +614,9 @@ const EN_GUIDES: GuideItem[] = [
     category: 'compression',
     badge: 'Quality • Preview & Guardrails',
     shortTitle: '3s Split Preview & Guardrails',
-    title: '3-Second Split Preview & Anti-Bloat Guardrails Explained',
+    title: '3-Second Split Preview: Anti-Bloat Guardrails',
     excerpt:
-      'Never waste 5 minutes encoding only to find blurry footage or a larger file. Preview 3 seconds side-by-side and let anti-bloat guardrails skip already-optimal clips.',
+      'Never waste 5 minutes encoding only to find blurry footage or a bigger file. Preview 3 seconds side-by-side; anti-bloat guardrails skip already-optimal clips.',
     readTime: '3 min read',
     specPill: '3s Split + Guardrail',
     specs: [
@@ -654,9 +654,9 @@ const EN_GUIDES: GuideItem[] = [
     category: 'compare',
     badge: 'Comparison • Privacy',
     shortTitle: 'Offline vs Cloud Compressors',
-    title: 'Why Offline On-Device Video Compression Beats Cloud Compressors',
+    title: 'Why Offline Compression Beats Cloud Compressors',
     excerpt:
-      'Uploading a 2 GB 4K video to a free web compressor takes forever, burns cellular data, and hands your private footage to a third-party server. Here’s why on-device wins.',
+      'Uploading a 2 GB 4K video to a web compressor is slow, burns cellular data, and hands private footage to a third-party server. Here’s why on-device wins.',
     readTime: '3 min read',
     specPill: 'On-Device vs Cloud',
     specs: [
