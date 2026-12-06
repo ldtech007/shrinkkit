@@ -73,7 +73,7 @@ export interface UiCopy {
 }
 
 const EN: UiCopy = {
-  seoTitle: 'ShrinkKit — On-Device Video & Photo Compressor for iPhone',
+  seoTitle: 'ShrinkKit — Offline Video & Photo Compressor for iPhone',
   seoDescription:
     'Shrink 4K HDR videos by up to 85% on iPhone without losing dates, GPS, or albums. Exact MB presets for Discord & Email, 3s split preview, 100% offline.',
   navGuides: 'Guides',
@@ -393,7 +393,7 @@ const DE: UiCopy = {
 
 const FR: UiCopy = {
   ...EN,
-  seoTitle: 'ShrinkKit — Compresseur Vidéo & Photo Hors-Ligne sur iPhone',
+  seoTitle: 'ShrinkKit — Compresseur Vidéo & Photo Hors-Ligne iPhone',
   seoDescription: 'Réduisez vos vidéos 4K HDR jusqu’à 85 % sur iPhone en gardant dates, GPS et albums. Préréglages Discord 10 Mo et Email 25 Mo, aperçu 3 s, 100 % local.',
   navGuides: 'Guides',
   navHow: 'Fonctionnement',
