@@ -27,6 +27,127 @@ const ui = getUiCopy(locale);
 const canonical = `${SITE_URL}${localePath(locale, subPath)}`;
 const homeHref = localePath(locale, '/');
 const appStoreHref = getAppStoreUrl(locale);
+
+const MORE_APPS: Record<LocaleCode, { title: string; links: string[] }> = {
+  en: {
+    title: 'More apps',
+    links: [
+      'SubLive — live subtitles for any video',
+      'TMirror — mirror your iPhone to the Tesla screen',
+      'SnapID — passport & ID photos',
+      'Screen Mirroring: Browser Cast — mirror iPhone to any browser',
+      'FinderX — right-click new file on Mac Finder',
+      'Stud Finder — find studs & metal in walls',
+      'Subtitle tools — convert & merge SRT/VTT/ASS subtitles',
+    ],
+  },
+  'zh-cn': {
+    title: '其他 App',
+    links: [
+      'SubLive — 任何视频的实时字幕',
+      'TMirror — 把 iPhone 投到特斯拉屏幕',
+      'SnapID — 护照与证件照',
+      'Screen Mirroring: Browser Cast — 把 iPhone 投到浏览器',
+      'FinderX — Mac Finder 右键新建文件',
+      'Stud Finder — 找墙内的立柱与金属',
+      '字幕工具 — SRT/VTT/ASS 字幕转换与合并',
+    ],
+  },
+  'zh-tw': {
+    title: '其他 App',
+    links: [
+      'SubLive — 任何影片的即時字幕',
+      'TMirror — 把 iPhone 投到特斯拉螢幕',
+      'SnapID — 護照與證件照',
+      'Screen Mirroring: Browser Cast — 把 iPhone 投到瀏覽器',
+      'FinderX — Mac Finder 右鍵新增檔案',
+      'Stud Finder — 找牆內的立柱與金屬',
+      '字幕工具 — SRT/VTT/ASS 字幕轉換與合併',
+    ],
+  },
+  ja: {
+    title: 'その他のアプリ',
+    links: [
+      'SubLive — あらゆる動画にリアルタイム字幕',
+      'TMirror — iPhoneをテスラの画面にミラーリング',
+      'SnapID — パスポート・証明写真',
+      'Screen Mirroring: Browser Cast — iPhoneをブラウザにミラーリング',
+      'FinderX — MacのFinderで右クリック新規ファイル',
+      'Stud Finder — 壁の中の柱・金属を探す',
+      '字幕ツール — SRT/VTT/ASS字幕の変換・結合',
+    ],
+  },
+  ko: {
+    title: '다른 앱',
+    links: [
+      'SubLive — 모든 동영상 실시간 자막',
+      'TMirror — iPhone을 테슬라 화면에 미러링',
+      'SnapID — 여권·증명사진',
+      'Screen Mirroring: Browser Cast — iPhone을 브라우저에 미러링',
+      'FinderX — Mac Finder 우클릭 새 파일',
+      'Stud Finder — 벽 속 기둥·금속 찾기',
+      '자막 도구 — SRT/VTT/ASS 자막 변환·병합',
+    ],
+  },
+  es: {
+    title: 'Más apps',
+    links: [
+      'SubLive — subtítulos en vivo para cualquier video',
+      'TMirror — refleja tu iPhone en la pantalla del Tesla',
+      'SnapID — fotos de pasaporte e identificación',
+      'Screen Mirroring: Browser Cast — refleja el iPhone en cualquier navegador',
+      'FinderX — archivo nuevo con clic derecho en Finder',
+      'Stud Finder — encuentra montantes y metal en paredes',
+      'Herramientas de subtítulos — convierte y une subtítulos SRT/VTT/ASS',
+    ],
+  },
+  de: {
+    title: 'Weitere Apps',
+    links: [
+      'SubLive — Live-Untertitel für jedes Video',
+      'TMirror — iPhone auf den Tesla-Bildschirm spiegeln',
+      'SnapID — Pass- & Ausweisfotos',
+      'Screen Mirroring: Browser Cast — iPhone in jeden Browser spiegeln',
+      'FinderX — neue Datei per Rechtsklick im Mac Finder',
+      'Stud Finder — Ständer & Metall in Wänden finden',
+      'Untertitel-Tools — SRT/VTT/ASS-Untertitel konvertieren & zusammenführen',
+    ],
+  },
+  fr: {
+    title: 'Autres apps',
+    links: [
+      'SubLive — sous-titres en direct pour toute vidéo',
+      'TMirror — affichez votre iPhone sur l’écran Tesla',
+      'SnapID — photos de passeport et d’identité',
+      'Screen Mirroring: Browser Cast — affichez l’iPhone dans un navigateur',
+      'FinderX — nouveau fichier au clic droit dans le Finder',
+      'Stud Finder — trouvez montants et métal dans les murs',
+      'Outils de sous-titres — convertir et fusionner des sous-titres SRT/VTT/ASS',
+    ],
+  },
+  'pt-br': {
+    title: 'Outros apps',
+    links: [
+      'SubLive — legendas ao vivo para qualquer vídeo',
+      'TMirror — espelhe o iPhone na tela do Tesla',
+      'SnapID — fotos de passaporte e documentos',
+      'Screen Mirroring: Browser Cast — espelhe o iPhone em qualquer navegador',
+      'FinderX — novo arquivo com clique direito no Finder',
+      'Stud Finder — encontre montantes e metal nas paredes',
+      'Ferramentas de legendas — converta e una legendas SRT/VTT/ASS',
+    ],
+  },
+};
+const moreApps = MORE_APPS[locale];
+const moreAppsUrls = [
+  `https://sublive.ldtiger.com${meta.prefix}/`,
+  `https://tmirror.ldtiger.com${meta.prefix}/`,
+  `https://snapid.ldtiger.com${meta.prefix}/`,
+  `https://airplayx.ldtiger.com${meta.prefix}/`,
+  `https://finderx.ldtiger.com${meta.prefix}/`,
+  `https://studfinder.ldtiger.com${meta.prefix}/`,
+  'https://tools.ldtiger.com/',
+];
 ---
 
 <!doctype html>
@@ -142,6 +263,16 @@ const appStoreHref = getAppStoreUrl(locale);
             {ui.footerDownload}
           </a>
         </span>
+      </div>
+      <div class="wrap more-apps">
+        <span class="more-apps-title">{moreApps.title}</span>
+        {
+          moreApps.links.map((label, i) => (
+            <a href={moreAppsUrls[i]} rel="noopener">
+              {label}
+            </a>
+          ))
+        }
       </div>
     </footer>
 
