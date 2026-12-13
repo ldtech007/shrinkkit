@@ -58,6 +58,7 @@ export const GUIDE_SLUGS = [
   'compress-without-full-photo-access',
   'split-preview-anti-bloat-compression',
   'offline-vs-cloud-video-compression',
+  'compress-video-instagram-reels-iphone',
 ] as const;
 
 export type GuideSlug = (typeof GUIDE_SLUGS)[number];
@@ -685,6 +686,59 @@ const EN_GUIDES: GuideItem[] = [
       },
     ],
   },
+  {
+    slug: "compress-video-instagram-reels-iphone",
+    category: 'sharing',
+    badge: "Social Limit • Instagram",
+    shortTitle: "Instagram Reels Video",
+    title: "Compress iPhone Video for Instagram Reels Without Blur",
+    excerpt: "Instagram re-encodes every Reel you upload, so hand it a clean 1080×1920 file at a sensible size instead of a huge 4K original: compress on your iPhone first, check the preview, then upload at highest quality.",
+    readTime: '3 min read',
+    specPill: "1080×1920 / 9:16",
+    specs: [
+      { label: "Target Frame", value: "1080×1920 (9:16)" },
+      { label: "Rule of Thumb", value: "~1–1.5 MB per second" },
+      { label: "Upload Setting", value: "Highest quality on" },
+      { label: "Processing", value: "100% On-Device" },
+    ],
+    steps: [
+      {
+        title: "Trim and frame it vertical first",
+        body: "Edit the clip to its final length in 9:16 before compressing. Instagram recommends 1080×1920 for Reels (at least 720 pixels wide); compression cannot fix wrong framing or dead seconds at the start.",
+      },
+      {
+        title: "Pick the clip in ShrinkKit and set a target size",
+        body: "Choose a preset or a custom MB target. A useful rule of thumb for 1080×1920 is about 1–1.5 MB per second — roughly 60–90 MB for a 60-second Reel, far smaller than a 4K original yet plenty for Instagram’s re-encode.",
+      },
+      {
+        title: "Check the split preview; pick SDR if HDR looks washed out",
+        body: "Drag the preview divider over faces and on-screen text to check detail before you commit. On HDR clips you can preserve HDR or export in SDR for compatibility if colors look grey or purple.",
+      },
+      {
+        title: "Save a copy, strip location, upload at highest quality",
+        body: "Remove location metadata before sharing and keep the original until the Reel is live. In Instagram’s Media quality settings, turn on Upload at highest quality, and upload on Wi-Fi so the app does not downscale for a weak connection.",
+      },
+    ],
+    checklist: [
+      "Keep the frame rate you shot at (30 or 60 fps); do not upscale a 720p clip to 1080×1920.",
+      "Never re-compress a copy you downloaded back from Instagram — double compression is what makes Reels look mushy.",
+      "Keep the original file until the Reel is posted and you have checked it on a second device.",
+    ],
+    faqs: [
+      {
+        q: "Why does my Reel look blurry after uploading?",
+        a: "Instagram re-encodes every upload. Blurry results usually come from uploading a file that was already compressed once, a frame below 720 pixels, or Upload at highest quality being off. Give it a clean 1080×1920 source at about 1–1.5 MB per second.",
+      },
+      {
+        q: "If Instagram recompresses anyway, why compress first?",
+        a: "You control the trade-off instead of the upload pipeline: a right-sized file uploads faster, fails less on mobile data, and you verify faces and text in the split preview before anything leaves your phone.",
+      },
+      {
+        q: "Should I upload HDR or SDR?",
+        a: "If your HDR clip looks washed out in the preview, export SDR for compatibility. If colors hold up, preserving HDR keeps the wider color range on supported screens.",
+      },
+    ],
+  },
 ];
 
 const OVERRIDES: Partial<Record<LocaleCode, Partial<Record<GuideSlug, LocalizedGuideOverride>>>> = {
@@ -1143,6 +1197,49 @@ const OVERRIDES: Partial<Record<LocaleCode, Partial<Record<GuideSlug, LocalizedG
         {
           q: '离线压缩在飞机上或没有信号时能用吗？',
           a: '可以，适用于所有储存在你 iPhone 本地的视频与照片。',
+        },
+      ],
+    },
+    "compress-video-instagram-reels-iphone": {
+      badge: "社交限制 • Instagram",
+      shortTitle: "Instagram Reels 视频",
+      title: "把 iPhone 视频压缩后发 Instagram Reels 不糊",
+      excerpt: "Instagram 会对每个上传的 Reel 重新编码。与其直接传巨大的 4K 原片，不如先在 iPhone 上压成干净的 1080×1920、大小合理的文件，检查预览后再以最高质量上传。",
+      steps: [
+        {
+          title: "先剪好并裁成竖屏",
+          body: "压缩前先把片段剪到最终时长、9:16 画幅。Instagram 推荐 Reels 用 1080×1920（至少 720 像素宽）；构图不对、开头拖沓，压缩救不回来。",
+        },
+        {
+          title: "在 ShrinkKit 里选片段并设目标大小",
+          body: "选预设或自定义 MB 目标。1080×1920 可按每秒约 1–1.5 MB 估算——60 秒的 Reel 约 60–90 MB，远小于 4K 原片，又足够 Instagram 重新编码。",
+        },
+        {
+          title: "看分屏预览；HDR 发灰就选 SDR",
+          body: "拖动预览分隔线检查人脸和画面文字再决定。HDR 片段可保留 HDR，若颜色发灰或发紫，导出 SDR 兼容性更好。",
+        },
+        {
+          title: "保存副本、去掉位置、最高质量上传",
+          body: "分享前移除位置信息，原片保留到 Reel 发布为止。在 Instagram 的「媒体质量」设置里打开「以最高质量上传」，并尽量用 Wi-Fi 上传，避免弱网时被降画质。",
+        },
+      ],
+      checklist: [
+        "保持拍摄帧率（30 或 60 fps），不要把 720p 硬拉到 1080×1920。",
+        "不要二次压缩从 Instagram 下载回来的副本——双重压缩正是画面糊的原因。",
+        "原片保留到 Reel 发布并在另一台设备上确认无误之后。",
+      ],
+      faqs: [
+        {
+          q: "为什么上传后 Reel 变糊了？",
+          a: "Instagram 会重新编码每个上传文件。变糊通常是因为源文件已被压缩过一次、画幅低于 720 像素，或没开「以最高质量上传」。给它一份干净的 1080×1920、每秒约 1–1.5 MB 的源文件。",
+        },
+        {
+          q: "反正 Instagram 会再压，为什么还要先压缩？",
+          a: "这样取舍由你控制：文件大小合适，上传更快、移动网络下更不易失败，而且离开手机前就能在分屏预览里确认人脸和文字。",
+        },
+        {
+          q: "该传 HDR 还是 SDR？",
+          a: "预览里 HDR 颜色发灰就导出 SDR；颜色正常则保留 HDR，在支持的屏幕上色域更宽。",
         },
       ],
     },
@@ -1605,6 +1702,49 @@ const OVERRIDES: Partial<Record<LocaleCode, Partial<Record<GuideSlug, LocalizedG
         },
       ],
     },
+    "compress-video-instagram-reels-iphone": {
+      badge: "社群限制 • Instagram",
+      shortTitle: "Instagram Reels 影片",
+      title: "把 iPhone 影片壓縮後發 Instagram Reels 不糊",
+      excerpt: "Instagram 會對每個上傳的 Reel 重新編碼。與其直接傳巨大的 4K 原片，不如先在 iPhone 上壓成乾淨的 1080×1920、大小合理的檔案，檢查預覽後再以最高品質上傳。",
+      steps: [
+        {
+          title: "先剪好並裁成直式",
+          body: "壓縮前先把片段剪到最終長度、9:16 畫幅。Instagram 推薦 Reels 用 1080×1920（至少 720 像素寬）；構圖不對、開頭拖沓，壓縮救不回來。",
+        },
+        {
+          title: "在 ShrinkKit 裡選片段並設目標大小",
+          body: "選預設或自訂 MB 目標。1080×1920 可按每秒約 1–1.5 MB 估算——60 秒的 Reel 約 60–90 MB，遠小於 4K 原片，又足夠 Instagram 重新編碼。",
+        },
+        {
+          title: "看分割預覽；HDR 發灰就選 SDR",
+          body: "拖動預覽分隔線檢查人臉和畫面文字再決定。HDR 片段可保留 HDR，若顏色發灰或發紫，匯出 SDR 相容性更好。",
+        },
+        {
+          title: "儲存副本、去掉位置、最高品質上傳",
+          body: "分享前移除位置資訊，原片保留到 Reel 發布為止。在 Instagram 的「媒體品質」設定裡打開「以最高品質上傳」，並盡量用 Wi-Fi 上傳，避免弱網時被降畫質。",
+        },
+      ],
+      checklist: [
+        "保持拍攝幀率（30 或 60 fps），不要把 720p 硬拉到 1080×1920。",
+        "不要二次壓縮從 Instagram 下載回來的副本——雙重壓縮正是畫面糊的原因。",
+        "原片保留到 Reel 發布並在另一台裝置上確認無誤之後。",
+      ],
+      faqs: [
+        {
+          q: "為什麼上傳後 Reel 變糊了？",
+          a: "Instagram 會重新編碼每個上傳檔案。變糊通常是因為來源檔案已被壓縮過一次、畫幅低於 720 像素，或沒開「以最高品質上傳」。給它一份乾淨的 1080×1920、每秒約 1–1.5 MB 的來源檔案。",
+        },
+        {
+          q: "反正 Instagram 會再壓，為什麼還要先壓縮？",
+          a: "這樣取捨由你控制：檔案大小合適，上傳更快、行動網路下更不易失敗，而且離開手機前就能在分割預覽裡確認人臉和文字。",
+        },
+        {
+          q: "該傳 HDR 還是 SDR？",
+          a: "預覽裡 HDR 顏色發灰就匯出 SDR；顏色正常則保留 HDR，在支援的螢幕上色域更寬。",
+        },
+      ],
+    },
   },
   ja: {
     'compress-4k-iphone-video': {
@@ -2061,6 +2201,49 @@ const OVERRIDES: Partial<Record<LocaleCode, Partial<Record<GuideSlug, LocalizedG
         {
           q: 'オフライン圧縮は機内や圏外でも使えますか？',
           a: 'はい。iPhone内にローカル保存されたすべての動画と写真で使えます。',
+        },
+      ],
+    },
+    "compress-video-instagram-reels-iphone": {
+      badge: "SNS制限 • Instagram",
+      shortTitle: "Instagramリール動画",
+      title: "iPhone動画を圧縮してInstagramリールにぼやけず投稿",
+      excerpt: "Instagramはアップロードされたリールをすべて再エンコードします。巨大な4Kオリジナルではなく、きれいな1080×1920で適正サイズのファイルを渡しましょう。iPhoneで先に圧縮し、プレビューを確認して最高画質でアップロードします。",
+      steps: [
+        {
+          title: "先にトリミングして縦向きに",
+          body: "圧縮前に最終の長さと9:16に編集します。Instagramのリール推奨は1080×1920（最低720ピクセル幅）。構図の失敗や冒頭の無駄は圧縮では直せません。",
+        },
+        {
+          title: "ShrinkKitでクリップを選び目標サイズを設定",
+          body: "プリセットかカスタムMB目標を選びます。1080×1920の目安は1秒あたり約1〜1.5MB、60秒のリールで約60〜90MB。4Kオリジナルよりずっと小さく、再エンコードには十分です。",
+        },
+        {
+          title: "分割プレビューを確認、HDRが白っぽければSDRに",
+          body: "プレビューの仕切りを顔や画面上の文字の上でドラッグして確認します。HDRは保持もできますが、色が灰色や紫っぽければSDR書き出しが互換性に優れます。",
+        },
+        {
+          title: "コピーを保存し位置情報を消して最高画質で投稿",
+          body: "共有前に位置情報を削除し、リール公開までオリジナルを残します。Instagramのメディア品質設定で「最高画質でアップロード」をオンにし、Wi-Fiで投稿すると弱い回線での画質低下を避けられます。",
+        },
+      ],
+      checklist: [
+        "撮影時のフレームレート（30または60fps）を維持し、720pを1080×1920に拡大しない。",
+        "Instagramからダウンロードしたコピーを再圧縮しない。二重圧縮がぼやけの原因です。",
+        "リールを投稿し別の端末で確認するまでオリジナルを残す。",
+      ],
+      faqs: [
+        {
+          q: "投稿後にリールがぼやけるのはなぜ？",
+          a: "Instagramはすべてのアップロードを再エンコードします。ぼやけの主因は、すでに一度圧縮されたファイル、720ピクセル未満の画面、「最高画質でアップロード」がオフのいずれかです。きれいな1080×1920で1秒あたり約1〜1.5MBのソースを渡しましょう。",
+        },
+        {
+          q: "どうせ再圧縮されるのに先に圧縮する意味は？",
+          a: "取捨選択を自分でコントロールできます。適正サイズならアップロードが速くモバイル回線でも失敗しにくく、送信前に分割プレビューで顔や文字を確認できます。",
+        },
+        {
+          q: "HDRとSDRどちらで投稿すべき？",
+          a: "プレビューでHDRの色が白っぽければSDR書き出しを。色が正常ならHDR保持で、対応画面では広い色域を活かせます。",
         },
       ],
     },
@@ -2523,6 +2706,49 @@ const OVERRIDES: Partial<Record<LocaleCode, Partial<Record<GuideSlug, LocalizedG
         },
       ],
     },
+    "compress-video-instagram-reels-iphone": {
+      badge: "소셜 제한 • Instagram",
+      shortTitle: "Instagram 릴스 영상",
+      title: "iPhone 영상을 압축해 Instagram 릴스에 흐리지 않게 올리기",
+      excerpt: "Instagram은 업로드된 모든 릴스를 다시 인코딩합니다. 거대한 4K 원본 대신 깨끗한 1080×1920에 적당한 크기의 파일을 넘기세요. iPhone에서 먼저 압축하고 미리보기를 확인한 뒤 최고 품질로 업로드합니다.",
+      steps: [
+        {
+          title: "먼저 자르고 세로로 맞추기",
+          body: "압축 전에 최종 길이와 9:16으로 편집하세요. Instagram 릴스 권장 규격은 1080×1920(최소 너비 720픽셀)입니다. 구도 실수나 늘어지는 도입부는 압축으로 고칠 수 없습니다.",
+        },
+        {
+          title: "ShrinkKit에서 클립을 고르고 목표 크기 설정",
+          body: "프리셋이나 사용자 지정 MB 목표를 선택하세요. 1080×1920 기준 초당 약 1–1.5MB, 60초 릴스면 약 60–90MB가 적당합니다. 4K 원본보다 훨씬 작으면서 재인코딩에는 충분합니다.",
+        },
+        {
+          title: "분할 미리보기 확인, HDR가 뿌옇면 SDR 선택",
+          body: "미리보기 구분선을 얼굴과 화면 텍스트 위로 드래그해 확인하세요. HDR를 유지할 수도 있지만 색이 회색이나 보라색으로 뜨면 SDR 내보내기가 호환성이 좋습니다.",
+        },
+        {
+          title: "사본 저장, 위치 제거, 최고 품질로 업로드",
+          body: "공유 전에 위치 정보를 제거하고 릴스가 게시될 때까지 원본을 보관하세요. Instagram 미디어 품질 설정에서 최고 품질 업로드를 켜고 Wi-Fi로 올리면 약한 연결에서 화질이 떨어지는 것을 피할 수 있습니다.",
+        },
+      ],
+      checklist: [
+        "촬영한 프레임 속도(30 또는 60fps)를 유지하고 720p를 1080×1920으로 늘리지 마세요.",
+        "Instagram에서 다시 내려받은 사본을 재압축하지 마세요. 이중 압축이 흐릿함의 원인입니다.",
+        "릴스를 게시하고 다른 기기에서 확인할 때까지 원본을 보관하세요.",
+      ],
+      faqs: [
+        {
+          q: "업로드 후 릴스가 흐려지는 이유는?",
+          a: "Instagram은 모든 업로드를 다시 인코딩합니다. 흐릿함은 대개 이미 한 번 압축된 파일, 720픽셀 미만의 화면, 최고 품질 업로드가 꺼진 경우에 생깁니다. 깨끗한 1080×1920에 초당 약 1–1.5MB인 원본을 넘기세요.",
+        },
+        {
+          q: "어차피 다시 압축되는데 왜 먼저 압축하나요?",
+          a: "선택권을 직접 갖기 위해서입니다. 적당한 크기면 업로드가 빠르고 모바일 데이터에서도 실패가 적으며, 보내기 전에 분할 미리보기로 얼굴과 텍스트를 확인할 수 있습니다.",
+        },
+        {
+          q: "HDR와 SDR 중 무엇으로 올릴까요?",
+          a: "미리보기에서 HDR 색이 뿌옇면 SDR로 내보내세요. 색이 정상이면 HDR를 유지해 지원 화면에서 넓은 색역을 살릴 수 있습니다.",
+        },
+      ],
+    },
   },
   es: {
     'compress-4k-iphone-video': {
@@ -2979,6 +3205,49 @@ const OVERRIDES: Partial<Record<LocaleCode, Partial<Record<GuideSlug, LocalizedG
         {
           q: '¿La compresión sin conexión funciona en avión o sin cobertura?',
           a: 'Sí, para todos los vídeos y fotos guardados localmente en tu iPhone.',
+        },
+      ],
+    },
+    "compress-video-instagram-reels-iphone": {
+      badge: "Límite social • Instagram",
+      shortTitle: "Vídeo para Reels de Instagram",
+      title: "Comprime vídeo de iPhone para Reels de Instagram sin borrosidad",
+      excerpt: "Instagram recodifica cada Reel que subes, así que entrégale un archivo limpio de 1080×1920 con un tamaño sensato en vez del enorme original 4K: comprime primero en tu iPhone, revisa la vista previa y sube en máxima calidad.",
+      steps: [
+        {
+          title: "Recorta y encuadra en vertical primero",
+          body: "Edita el clip a su duración final en 9:16 antes de comprimir. Instagram recomienda 1080×1920 para Reels (al menos 720 píxeles de ancho); la compresión no arregla un mal encuadre ni segundos muertos al inicio.",
+        },
+        {
+          title: "Elige el clip en ShrinkKit y fija un tamaño objetivo",
+          body: "Usa un preajuste o un objetivo personalizado en MB. Para 1080×1920, una buena referencia es 1–1,5 MB por segundo: unos 60–90 MB para un Reel de 60 segundos, mucho menos que el original 4K y suficiente para la recodificación.",
+        },
+        {
+          title: "Revisa la vista previa dividida; SDR si el HDR se lava",
+          body: "Arrastra el divisor sobre caras y texto en pantalla antes de confirmar. En clips HDR puedes conservar el HDR o exportar en SDR para compatibilidad si los colores se ven grises o morados.",
+        },
+        {
+          title: "Guarda una copia, quita la ubicación y sube en máxima calidad",
+          body: "Elimina la ubicación antes de compartir y conserva el original hasta publicar el Reel. En los ajustes de calidad multimedia de Instagram activa la subida en máxima calidad y sube por Wi-Fi para que la app no reduzca la calidad con una conexión débil.",
+        },
+      ],
+      checklist: [
+        "Mantén los fps que grabaste (30 o 60); no amplíes un clip 720p a 1080×1920.",
+        "Nunca recomprimas una copia descargada de Instagram: la doble compresión es lo que deja los Reels pastosos.",
+        "Conserva el original hasta publicar el Reel y revisarlo en otro dispositivo.",
+      ],
+      faqs: [
+        {
+          q: "¿Por qué mi Reel se ve borroso tras subirlo?",
+          a: "Instagram recodifica cada subida. La borrosidad suele venir de un archivo ya comprimido una vez, un encuadre bajo 720 píxeles o la subida en máxima calidad desactivada. Entrégale una fuente limpia de 1080×1920 a unos 1–1,5 MB por segundo.",
+        },
+        {
+          q: "Si Instagram recomprime igual, ¿para qué comprimir antes?",
+          a: "Tú controlas el equilibrio: un archivo bien dimensionado sube más rápido, falla menos con datos móviles y puedes verificar caras y texto en la vista previa dividida antes de que salga del teléfono.",
+        },
+        {
+          q: "¿Subo en HDR o en SDR?",
+          a: "Si el HDR se ve lavado en la vista previa, exporta en SDR. Si el color aguanta, conservar el HDR mantiene la gama amplia en pantallas compatibles.",
         },
       ],
     },
@@ -3441,6 +3710,49 @@ const OVERRIDES: Partial<Record<LocaleCode, Partial<Record<GuideSlug, LocalizedG
         },
       ],
     },
+    "compress-video-instagram-reels-iphone": {
+      badge: "Social-Limit • Instagram",
+      shortTitle: "Instagram-Reels-Video",
+      title: "iPhone-Video für Instagram Reels ohne Unschärfe komprimieren",
+      excerpt: "Instagram kodiert jedes hochgeladene Reel neu. Gib der App also eine saubere 1080×1920-Datei in vernünftiger Größe statt des riesigen 4K-Originals: erst auf dem iPhone komprimieren, Vorschau prüfen, dann in höchster Qualität hochladen.",
+      steps: [
+        {
+          title: "Zuerst schneiden und vertikal rahmen",
+          body: "Schneide den Clip vor dem Komprimieren auf die endgültige Länge in 9:16. Instagram empfiehlt 1080×1920 für Reels (mindestens 720 Pixel breit); Kompression repariert weder falschen Bildausschnitt noch tote Sekunden am Anfang.",
+        },
+        {
+          title: "Clip in ShrinkKit wählen und Zielgröße setzen",
+          body: "Nimm ein Preset oder ein eigenes MB-Ziel. Für 1080×1920 sind etwa 1–1,5 MB pro Sekunde ein guter Richtwert — rund 60–90 MB für ein 60-Sekunden-Reel, weit kleiner als das 4K-Original und genug für die Neukodierung.",
+        },
+        {
+          title: "Split-Vorschau prüfen; SDR, wenn HDR ausgewaschen wirkt",
+          body: "Ziehe den Vorschau-Vorhang über Gesichter und eingeblendeten Text, bevor du dich festlegst. Bei HDR-Clips kannst du HDR erhalten oder in SDR exportieren, wenn Farben grau oder lila wirken.",
+        },
+        {
+          title: "Kopie speichern, Standort entfernen, höchste Qualität hochladen",
+          body: "Entferne die Standortdaten vor dem Teilen und behalte das Original, bis das Reel online ist. Aktiviere in Instagrams Medienqualität-Einstellungen den Upload in höchster Qualität und lade per WLAN hoch, damit die App bei schwacher Verbindung nicht herunterrechnet.",
+        },
+      ],
+      checklist: [
+        "Behalte die aufgenommene Bildrate (30 oder 60 fps); skaliere 720p nicht auf 1080×1920 hoch.",
+        "Komprimiere nie eine von Instagram heruntergeladene Kopie erneut — doppelte Kompression macht Reels matschig.",
+        "Behalte das Original, bis das Reel gepostet und auf einem zweiten Gerät geprüft ist.",
+      ],
+      faqs: [
+        {
+          q: "Warum sieht mein Reel nach dem Upload unscharf aus?",
+          a: "Instagram kodiert jeden Upload neu. Unschärfe kommt meist von einer bereits einmal komprimierten Datei, einem Bild unter 720 Pixeln oder deaktiviertem Upload in höchster Qualität. Gib der App eine saubere 1080×1920-Quelle mit etwa 1–1,5 MB pro Sekunde.",
+        },
+        {
+          q: "Warum vorher komprimieren, wenn Instagram ohnehin neu kodiert?",
+          a: "Du steuerst den Kompromiss selbst: Eine richtig dimensionierte Datei lädt schneller hoch, scheitert seltener im Mobilfunknetz, und du prüfst Gesichter und Text in der Split-Vorschau, bevor etwas das Telefon verlässt.",
+        },
+        {
+          q: "HDR oder SDR hochladen?",
+          a: "Wirkt HDR in der Vorschau ausgewaschen, exportiere SDR. Halten die Farben, bewahrt HDR den weiteren Farbraum auf unterstützten Bildschirmen.",
+        },
+      ],
+    },
   },
   fr: {
     'compress-4k-iphone-video': {
@@ -3532,6 +3844,49 @@ const OVERRIDES: Partial<Record<LocaleCode, Partial<Record<GuideSlug, LocalizedG
       shortTitle: 'Hors ligne ou cloud',
       title: 'Pourquoi la compression hors ligne bat le cloud',
       excerpt: 'Envoyer une vidéo 4K de 2 Go à un compresseur web est lent, mange vos données et confie vos images privées à un tiers. L\'appareil fait mieux.',
+    },
+    "compress-video-instagram-reels-iphone": {
+      badge: "Limite sociale • Instagram",
+      shortTitle: "Vidéo Reels Instagram",
+      title: "Compresser une vidéo iPhone pour les Reels Instagram sans flou",
+      excerpt: "Instagram réencode chaque Reel téléversé : donnez-lui un fichier propre en 1080×1920 à une taille raisonnable plutôt que l’énorme original 4K. Compressez d’abord sur votre iPhone, vérifiez l’aperçu, puis téléversez en qualité maximale.",
+      steps: [
+        {
+          title: "Coupez et cadrez en vertical d’abord",
+          body: "Montez le clip à sa durée finale en 9:16 avant de compresser. Instagram recommande 1080×1920 pour les Reels (au moins 720 pixels de large) ; la compression ne corrige ni un mauvais cadrage ni des secondes mortes au début.",
+        },
+        {
+          title: "Choisissez le clip dans ShrinkKit et fixez une taille cible",
+          body: "Prenez un préréglage ou une cible personnalisée en Mo. Pour du 1080×1920, comptez environ 1 à 1,5 Mo par seconde, soit 60 à 90 Mo pour un Reel de 60 secondes : bien moins que l’original 4K, et assez pour le réencodage.",
+        },
+        {
+          title: "Vérifiez l’aperçu divisé ; SDR si le HDR paraît délavé",
+          body: "Faites glisser le rideau d’aperçu sur les visages et le texte à l’écran avant de valider. Sur les clips HDR, conservez le HDR ou exportez en SDR pour la compatibilité si les couleurs virent au gris ou au violet.",
+        },
+        {
+          title: "Enregistrez une copie, retirez la localisation, qualité maximale",
+          body: "Retirez la localisation avant de partager et gardez l’original jusqu’à la publication. Dans les réglages de qualité des médias d’Instagram, activez le téléversement en qualité maximale et passez par le Wi-Fi pour éviter une baisse de qualité sur une connexion faible.",
+        },
+      ],
+      checklist: [
+        "Gardez la cadence filmée (30 ou 60 i/s) ; n’agrandissez pas un clip 720p en 1080×1920.",
+        "Ne recompressez jamais une copie retéléchargée d’Instagram : la double compression rend les Reels pâteux.",
+        "Gardez l’original jusqu’à la publication du Reel et sa vérification sur un second appareil.",
+      ],
+      faqs: [
+        {
+          q: "Pourquoi mon Reel est-il flou après le téléversement ?",
+          a: "Instagram réencode chaque téléversement. Le flou vient le plus souvent d’un fichier déjà compressé une fois, d’une image sous 720 pixels ou du téléversement en qualité maximale désactivé. Donnez-lui une source propre en 1080×1920 à environ 1 à 1,5 Mo par seconde.",
+        },
+        {
+          q: "Si Instagram recompresse de toute façon, pourquoi compresser avant ?",
+          a: "Vous maîtrisez le compromis : un fichier bien dimensionné se téléverse plus vite, échoue moins en données mobiles, et vous vérifiez visages et texte dans l’aperçu divisé avant que quoi que ce soit quitte le téléphone.",
+        },
+        {
+          q: "HDR ou SDR à téléverser ?",
+          a: "Si le HDR paraît délavé dans l’aperçu, exportez en SDR. Si les couleurs tiennent, conserver le HDR garde la gamme étendue sur les écrans compatibles.",
+        },
+      ],
     },
   },
   'pt-br': {
@@ -3989,6 +4344,49 @@ const OVERRIDES: Partial<Record<LocaleCode, Partial<Record<GuideSlug, LocalizedG
         {
           q: 'A compressão offline funciona em avião ou sem sinal?',
           a: 'Sim, para todos os vídeos e fotos armazenados localmente no seu iPhone.',
+        },
+      ],
+    },
+    "compress-video-instagram-reels-iphone": {
+      badge: "Limite social • Instagram",
+      shortTitle: "Vídeo para Reels do Instagram",
+      title: "Comprimir vídeo do iPhone para Reels do Instagram sem borrar",
+      excerpt: "O Instagram recodifica cada Reel enviado, então entregue um arquivo limpo em 1080×1920 com tamanho sensato em vez do original 4K enorme: comprima antes no iPhone, confira a prévia e envie na qualidade máxima.",
+      steps: [
+        {
+          title: "Corte e enquadre na vertical primeiro",
+          body: "Edite o clipe no comprimento final em 9:16 antes de comprimir. O Instagram recomenda 1080×1920 para Reels (pelo menos 720 pixels de largura); a compressão não corrige enquadramento errado nem segundos mortos no início.",
+        },
+        {
+          title: "Escolha o clipe no ShrinkKit e defina um tamanho-alvo",
+          body: "Use um predefinido ou um alvo personalizado em MB. Para 1080×1920, uma boa referência é 1–1,5 MB por segundo — cerca de 60–90 MB para um Reel de 60 segundos, bem menos que o original 4K e suficiente para a recodificação.",
+        },
+        {
+          title: "Confira a prévia dividida; SDR se o HDR ficar lavado",
+          body: "Arraste a cortina da prévia sobre rostos e textos na tela antes de confirmar. Em clipes HDR, preserve o HDR ou exporte em SDR para compatibilidade se as cores ficarem cinzentas ou roxas.",
+        },
+        {
+          title: "Salve uma cópia, remova a localização e envie na qualidade máxima",
+          body: "Remova a localização antes de compartilhar e guarde o original até o Reel ir ao ar. Nos ajustes de qualidade de mídia do Instagram, ative o envio na qualidade máxima e envie pelo Wi-Fi para o app não reduzir a qualidade numa conexão fraca.",
+        },
+      ],
+      checklist: [
+        "Mantenha o fps gravado (30 ou 60); não amplie um clipe 720p para 1080×1920.",
+        "Nunca recomprima uma cópia baixada de volta do Instagram — a compressão dupla é o que deixa os Reels pastosos.",
+        "Guarde o original até publicar o Reel e conferir em outro aparelho.",
+      ],
+      faqs: [
+        {
+          q: "Por que meu Reel fica borrado depois do envio?",
+          a: "O Instagram recodifica cada envio. O borrão costuma vir de um arquivo já comprimido uma vez, imagem abaixo de 720 pixels ou envio na qualidade máxima desligado. Entregue uma fonte limpa em 1080×1920 com cerca de 1–1,5 MB por segundo.",
+        },
+        {
+          q: "Se o Instagram recomprime de qualquer jeito, por que comprimir antes?",
+          a: "Você controla o equilíbrio: um arquivo bem dimensionado envia mais rápido, falha menos nos dados móveis e você confere rostos e textos na prévia dividida antes de sair do telefone.",
+        },
+        {
+          q: "Envio em HDR ou SDR?",
+          a: "Se o HDR ficar lavado na prévia, exporte em SDR. Se as cores se mantiverem, preservar o HDR mantém a gama ampla em telas compatíveis.",
         },
       ],
     },
