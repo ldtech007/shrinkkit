@@ -42,3 +42,4 @@ The site is available in 9 languages: English (https://shrinkkit.ldtiger.com/), 
 - Compress Videos from Files & iCloud Drive (No Full Photo Access): https://shrinkkit.ldtiger.com/guides/compress-without-full-photo-access/
 - 3-Second Split Preview & Anti-Bloat Guardrails Explained: https://shrinkkit.ldtiger.com/guides/split-preview-anti-bloat-compression/
 - Why Offline On-Device Video Compression Beats Cloud Compressors: https://shrinkkit.ldtiger.com/guides/offline-vs-cloud-video-compression/
+- Compress iPhone Video for Instagram Reels Without Blur: https://shrinkkit.ldtiger.com/guides/compress-video-instagram-reels-iphone/
