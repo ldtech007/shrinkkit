@@ -691,8 +691,8 @@ const EN_GUIDES: GuideItem[] = [
     category: 'sharing',
     badge: "Social Limit • Instagram",
     shortTitle: "Instagram Reels Video",
-    title: "Compress iPhone Video for Instagram Reels Without Blur",
-    excerpt: "Instagram re-encodes every Reel you upload, so hand it a clean 1080×1920 file at a sensible size instead of a huge 4K original: compress on your iPhone first, check the preview, then upload at highest quality.",
+    title: "Compress Video for Instagram Reels Without Blur",
+    excerpt: "Instagram re-encodes every Reel, so upload a clean 1080×1920 file at a sensible size instead of a huge 4K original: compress on iPhone first, then upload.",
     readTime: '3 min read',
     specPill: "1080×1920 / 9:16",
     specs: [
@@ -3211,8 +3211,8 @@ const OVERRIDES: Partial<Record<LocaleCode, Partial<Record<GuideSlug, LocalizedG
     "compress-video-instagram-reels-iphone": {
       badge: "Límite social • Instagram",
       shortTitle: "Vídeo para Reels de Instagram",
-      title: "Comprime vídeo de iPhone para Reels de Instagram sin borrosidad",
-      excerpt: "Instagram recodifica cada Reel que subes, así que entrégale un archivo limpio de 1080×1920 con un tamaño sensato en vez del enorme original 4K: comprime primero en tu iPhone, revisa la vista previa y sube en máxima calidad.",
+      title: "Vídeo para Reels de Instagram sin borrosidad",
+      excerpt: "Instagram recodifica cada Reel: sube un archivo de 1080×1920 con un tamaño sensato en vez del original 4K. Comprime en tu iPhone y sube en calidad máxima.",
       steps: [
         {
           title: "Recorta y encuadra en vertical primero",
@@ -3713,8 +3713,8 @@ const OVERRIDES: Partial<Record<LocaleCode, Partial<Record<GuideSlug, LocalizedG
     "compress-video-instagram-reels-iphone": {
       badge: "Social-Limit • Instagram",
       shortTitle: "Instagram-Reels-Video",
-      title: "iPhone-Video für Instagram Reels ohne Unschärfe komprimieren",
-      excerpt: "Instagram kodiert jedes hochgeladene Reel neu. Gib der App also eine saubere 1080×1920-Datei in vernünftiger Größe statt des riesigen 4K-Originals: erst auf dem iPhone komprimieren, Vorschau prüfen, dann in höchster Qualität hochladen.",
+      title: "iPhone-Video für Instagram Reels komprimieren",
+      excerpt: "Instagram kodiert jedes Reel neu: Lade eine saubere 1080×1920-Datei in vernünftiger Größe statt des 4K-Originals hoch – erst auf dem iPhone komprimieren.",
       steps: [
         {
           title: "Zuerst schneiden und vertikal rahmen",
@@ -3848,8 +3848,8 @@ const OVERRIDES: Partial<Record<LocaleCode, Partial<Record<GuideSlug, LocalizedG
     "compress-video-instagram-reels-iphone": {
       badge: "Limite sociale • Instagram",
       shortTitle: "Vidéo Reels Instagram",
-      title: "Compresser une vidéo iPhone pour les Reels Instagram sans flou",
-      excerpt: "Instagram réencode chaque Reel téléversé : donnez-lui un fichier propre en 1080×1920 à une taille raisonnable plutôt que l’énorme original 4K. Compressez d’abord sur votre iPhone, vérifiez l’aperçu, puis téléversez en qualité maximale.",
+      title: "Vidéo iPhone pour Reels Instagram sans flou",
+      excerpt: "Instagram réencode chaque Reel : téléversez un fichier propre en 1080×1920 à taille raisonnable plutôt que l’original 4K. Compressez d’abord sur iPhone.",
       steps: [
         {
           title: "Coupez et cadrez en vertical d’abord",
@@ -4350,8 +4350,8 @@ const OVERRIDES: Partial<Record<LocaleCode, Partial<Record<GuideSlug, LocalizedG
     "compress-video-instagram-reels-iphone": {
       badge: "Limite social • Instagram",
       shortTitle: "Vídeo para Reels do Instagram",
-      title: "Comprimir vídeo do iPhone para Reels do Instagram sem borrar",
-      excerpt: "O Instagram recodifica cada Reel enviado, então entregue um arquivo limpo em 1080×1920 com tamanho sensato em vez do original 4K enorme: comprima antes no iPhone, confira a prévia e envie na qualidade máxima.",
+      title: "Vídeo para Reels do Instagram sem borrar",
+      excerpt: "O Instagram recodifica cada Reel: envie um arquivo limpo em 1080×1920 com tamanho sensato em vez do original 4K. Comprima antes no iPhone e envie.",
       steps: [
         {
           title: "Corte e enquadre na vertical primeiro",
