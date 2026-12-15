@@ -59,6 +59,7 @@ export const GUIDE_SLUGS = [
   'split-preview-anti-bloat-compression',
   'offline-vs-cloud-video-compression',
   'compress-video-instagram-reels-iphone',
+  'compress-video-under-100mb-iphone',
 ] as const;
 
 export type GuideSlug = (typeof GUIDE_SLUGS)[number];
@@ -739,6 +740,59 @@ const EN_GUIDES: GuideItem[] = [
       },
     ],
   },
+  {
+    slug: "compress-video-under-100mb-iphone",
+    category: 'sharing',
+    badge: "Upload Limit • 100 MB",
+    shortTitle: "Video Under 100 MB",
+    title: "Compress Video Under 100 MB on iPhone",
+    excerpt: "Aim for 92–95 MB, not exactly 100: set that as the target size in ShrinkKit, pick resolution by duration (1080p up to about 3 minutes, 720p beyond), check the split preview, and the upload portal accepts it first try.",
+    readTime: '3 min read',
+    specPill: "Target 92–95 MB",
+    specs: [
+      { label: "Safe Target", value: "92–95 MB" },
+      { label: "1-Minute Clip", value: "~12.7 Mbps budget" },
+      { label: "5-Minute Clip", value: "~2.5 Mbps budget" },
+      { label: "Processing", value: "100% On-Device" },
+    ],
+    steps: [
+      {
+        title: "Check the duration before anything else",
+        body: "100 MB is a bitrate budget, and duration decides everything: at a 95 MB target, 1 minute gets about 12.7 Mbps (plenty for crisp 1080p), 3 minutes about 4.2 Mbps, 5 minutes about 2.5 Mbps, and 10 minutes only about 1.3 Mbps. Trim dead seconds first — every second you cut raises the quality of what remains.",
+      },
+      {
+        title: "Set a 92–95 MB target size in ShrinkKit",
+        body: "Pick the video and enter a custom target of 92–95 MB instead of exactly 100. Portals count megabytes differently and container overhead adds a little, so the margin is what keeps a 100.4 MB rejection from happening. ShrinkKit works out the bitrate for you — no manual calculator needed.",
+      },
+      {
+        title: "Match resolution to the budget",
+        body: "Up to about 2–3 minutes, 1080p HEVC stays sharp. For 3–5 minutes, 1080p still works for talking-head or screen content, but fast motion looks cleaner at 720p. Past 5 minutes, choose 720p — a clean 720p beats a blocky 1080p starved of bitrate every time.",
+      },
+      {
+        title: "Verify in the split preview, then upload the copy",
+        body: "Drag the preview divider over faces and any on-screen text before committing. Save the compressed copy, strip location metadata if the file is going to a portal or form, and keep the original until the upload is confirmed accepted.",
+      },
+    ],
+    checklist: [
+      "Target 92–95 MB, never exactly 100 MB — the margin absorbs counting differences.",
+      "Trim first, compress second: shorter clips get more bitrate per second.",
+      "Long clip plus fast motion means 720p; do not force 1080p on a 1.3 Mbps budget.",
+    ],
+    faqs: [
+      {
+        q: "Why did my exactly-100 MB file get rejected?",
+        a: "Some portals count 1 MB as 1,000,000 bytes and others as 1,048,576, and the file container adds overhead on top of the video stream. Aiming for 92–95 MB clears both ways of counting with room to spare.",
+      },
+      {
+        q: "How long a video can fit in 100 MB and still look good?",
+        a: "About 2–3 minutes at sharp 1080p, around 5 minutes at good 720p or acceptable 1080p for calm scenes, and 10 minutes only at 720p with visible softness in motion. The math is fixed: 95 MB spread over more seconds means fewer bits per second.",
+      },
+      {
+        q: "Should I lower resolution or frame rate first?",
+        a: "Resolution first. Dropping 1080p to 720p frees far more bitrate than 60 fps to 30 fps, and most portals and viewers notice blockiness sooner than frame rate. Keep the frame rate you shot at unless the clip is a screen recording.",
+      },
+    ],
+  },
 ];
 
 const OVERRIDES: Partial<Record<LocaleCode, Partial<Record<GuideSlug, LocalizedGuideOverride>>>> = {
@@ -1240,6 +1294,49 @@ const OVERRIDES: Partial<Record<LocaleCode, Partial<Record<GuideSlug, LocalizedG
         {
           q: "该传 HDR 还是 SDR？",
           a: "预览里 HDR 颜色发灰就导出 SDR；颜色正常则保留 HDR，在支持的屏幕上色域更宽。",
+        },
+      ],
+    },
+    "compress-video-under-100mb-iphone": {
+      badge: "上传限制 • 100 MB",
+      shortTitle: "视频压到 100 MB 内",
+      title: "在 iPhone 上把视频压缩到 100 MB 以内",
+      excerpt: "目标别设 100，设 92–95 MB：在 ShrinkKit 里填这个目标大小，按时长选分辨率（约 3 分钟内用 1080p，更长用 720p），看一眼分屏预览，上传门户一次通过。",
+      steps: [
+        {
+          title: "先看时长，再谈压缩",
+          body: "100 MB 本质是码率预算，时长决定一切：目标 95 MB 时，1 分钟约有 12.7 Mbps（1080p 很清晰），3 分钟约 4.2 Mbps，5 分钟约 2.5 Mbps，10 分钟只剩约 1.3 Mbps。先剪掉没用的秒数——剪得越短，剩下的每一秒画质越高。",
+        },
+        {
+          title: "在 ShrinkKit 里设 92–95 MB 目标大小",
+          body: "选好视频，自定义目标填 92–95 MB，不要填满 100。不同门户对 MB 的算法不同，文件容器还有额外开销，留出余量才不会卡在 100.4 MB 被拒。码率由 ShrinkKit 自动算，不用自己拿计算器。",
+        },
+        {
+          title: "分辨率跟预算匹配",
+          body: "2–3 分钟以内，1080p HEVC 依然锐利。3–5 分钟时，口播或录屏类内容 1080p 还行，快速运动画面用 720p 更干净。超过 5 分钟选 720p——干净的 720p 永远好过码率饿死的马赛克 1080p。",
+        },
+        {
+          title: "分屏预览确认，再上传副本",
+          body: "提交前拖动预览分隔线，检查人脸和画面文字。保存压缩副本，传到门户或表单前去掉位置信息，原片保留到确认上传成功为止。",
+        },
+      ],
+      checklist: [
+        "目标设 92–95 MB，永远别设满 100 MB，余量用来吸收算法差异。",
+        "先剪辑、后压缩：时长越短，每秒分到的码率越高。",
+        "长视频加快速运动就用 720p，别拿 1.3 Mbps 的预算硬撑 1080p。",
+      ],
+      faqs: [
+        {
+          q: "为什么正好 100 MB 的文件被拒了？",
+          a: "有的门户按 1 MB = 1,000,000 字节算，有的按 1,048,576 算，文件容器在视频流之外还有开销。目标设 92–95 MB，两种算法都能稳稳过线。",
+        },
+        {
+          q: "100 MB 能装多长的视频还保持清晰？",
+          a: "约 2–3 分钟的清晰 1080p，5 分钟左右的良好 720p（安静场景 1080p 也可接受），10 分钟只能 720p 且运动画面会明显发软。账是固定的：95 MB 摊到更多秒，每秒的比特就更少。",
+        },
+        {
+          q: "先降分辨率还是先降帧率？",
+          a: "先降分辨率。1080p 降到 720p 省下的码率远多于 60 fps 降到 30 fps，而且门户和观众先注意到的是马赛克，不是帧率。除非是录屏，否则保持拍摄帧率。",
         },
       ],
     },
@@ -1745,6 +1842,49 @@ const OVERRIDES: Partial<Record<LocaleCode, Partial<Record<GuideSlug, LocalizedG
         },
       ],
     },
+    "compress-video-under-100mb-iphone": {
+      badge: "上傳限制 • 100 MB",
+      shortTitle: "影片壓到 100 MB 內",
+      title: "在 iPhone 上把影片壓縮到 100 MB 以內",
+      excerpt: "目標別設 100，設 92–95 MB：在 ShrinkKit 裡填這個目標大小，依長度選解析度（約 3 分鐘內用 1080p，更長用 720p），看一眼分割預覽，上傳入口一次通過。",
+      steps: [
+        {
+          title: "先看長度，再談壓縮",
+          body: "100 MB 本質是位元率預算，長度決定一切：目標 95 MB 時，1 分鐘約有 12.7 Mbps（1080p 很清晰），3 分鐘約 4.2 Mbps，5 分鐘約 2.5 Mbps，10 分鐘只剩約 1.3 Mbps。先剪掉沒用的秒數——剪得越短，剩下的每一秒畫質越高。",
+        },
+        {
+          title: "在 ShrinkKit 裡設 92–95 MB 目標大小",
+          body: "選好影片，自訂目標填 92–95 MB，不要填滿 100。不同入口對 MB 的算法不同，檔案容器還有額外開銷，留出餘量才不會卡在 100.4 MB 被拒。位元率由 ShrinkKit 自動算，不用自己拿計算機。",
+        },
+        {
+          title: "解析度跟預算匹配",
+          body: "2–3 分鐘以內，1080p HEVC 依然銳利。3–5 分鐘時，口播或螢幕錄影類內容 1080p 還行，快速運動畫面用 720p 更乾淨。超過 5 分鐘選 720p——乾淨的 720p 永遠好過位元率餓死的馬賽克 1080p。",
+        },
+        {
+          title: "分割預覽確認，再上傳副本",
+          body: "送出前拖動預覽分隔線，檢查人臉和畫面文字。儲存壓縮副本，傳到入口或表單前去掉位置資訊，原片保留到確認上傳成功為止。",
+        },
+      ],
+      checklist: [
+        "目標設 92–95 MB，永遠別設滿 100 MB，餘量用來吸收算法差異。",
+        "先剪輯、後壓縮：長度越短，每秒分到的位元率越高。",
+        "長影片加快速運動就用 720p，別拿 1.3 Mbps 的預算硬撐 1080p。",
+      ],
+      faqs: [
+        {
+          q: "為什麼正好 100 MB 的檔案被拒了？",
+          a: "有的入口按 1 MB = 1,000,000 位元組算，有的按 1,048,576 算，檔案容器在影片串流之外還有開銷。目標設 92–95 MB，兩種算法都能穩穩過線。",
+        },
+        {
+          q: "100 MB 能裝多長的影片還保持清晰？",
+          a: "約 2–3 分鐘的清晰 1080p，5 分鐘左右的良好 720p（安靜場景 1080p 也可接受），10 分鐘只能 720p 且運動畫面會明顯發軟。帳是固定的：95 MB 攤到更多秒，每秒的位元就更少。",
+        },
+        {
+          q: "先降解析度還是先降影格率？",
+          a: "先降解析度。1080p 降到 720p 省下的位元率遠多於 60 fps 降到 30 fps，而且入口和觀眾先注意到的是馬賽克，不是影格率。除非是螢幕錄影，否則保持拍攝影格率。",
+        },
+      ],
+    },
   },
   ja: {
     'compress-4k-iphone-video': {
@@ -2244,6 +2384,49 @@ const OVERRIDES: Partial<Record<LocaleCode, Partial<Record<GuideSlug, LocalizedG
         {
           q: "HDRとSDRどちらで投稿すべき？",
           a: "プレビューでHDRの色が白っぽければSDR書き出しを。色が正常ならHDR保持で、対応画面では広い色域を活かせます。",
+        },
+      ],
+    },
+    "compress-video-under-100mb-iphone": {
+      badge: "アップロード制限 • 100 MB",
+      shortTitle: "動画を100 MB以下に",
+      title: "iPhoneで動画を100 MB以下に圧縮する方法",
+      excerpt: "目標はちょうど100ではなく92〜95 MB。ShrinkKitでその目標サイズを設定し、長さに合わせて解像度を選び（約3分まで1080p、それ以上は720p）、分割プレビューで確認すれば、アップロード先に一発で通ります。",
+      steps: [
+        {
+          title: "まず長さを確認する",
+          body: "100 MBはビットレートの予算そのもので、長さがすべてを決めます。目標95 MBなら、1分で約12.7 Mbps（1080pでも十分きれい）、3分で約4.2 Mbps、5分で約2.5 Mbps、10分では約1.3 Mbpsしかありません。不要な秒数を先に切るほど、残りの1秒あたりの画質が上がります。",
+        },
+        {
+          title: "ShrinkKitで92〜95 MBを目標サイズに設定",
+          body: "動画を選び、カスタム目標に100ではなく92〜95 MBを入力します。サイトごとにMBの数え方が違い、コンテナのオーバーヘッドも加わるため、この余裕が100.4 MBで弾かれる事態を防ぎます。ビットレートはShrinkKitが計算するので、手計算は不要です。",
+        },
+        {
+          title: "解像度を予算に合わせる",
+          body: "2〜3分以内なら1080p HEVCでもシャープです。3〜5分では、トークや画面録画なら1080pでも大丈夫ですが、動きの速い映像は720pの方がきれいです。5分を超えたら720pを選びましょう。ビットレート不足でブロックノイズだらけの1080pより、クリーンな720pが常に上です。",
+        },
+        {
+          title: "分割プレビューで確認してからアップロード",
+          body: "確定前にプレビューの仕切りを動かし、顔や画面上の文字をチェックします。圧縮コピーを保存し、ポータルやフォームへ送る前に位置情報を削除。アップロード完了が確認できるまでオリジナルは残しておきましょう。",
+        },
+      ],
+      checklist: [
+        "目標は92〜95 MB。ちょうど100 MBにはしない——余裕が数え方の違いを吸収します。",
+        "先にトリミング、次に圧縮。短いほど1秒あたりのビットレートが増えます。",
+        "長い動画＋速い動きなら720p。1.3 Mbpsの予算で1080pを無理に維持しない。",
+      ],
+      faqs: [
+        {
+          q: "ちょうど100 MBのファイルが弾かれたのはなぜ？",
+          a: "1 MBを1,000,000バイトと数えるサイトと1,048,576バイトと数えるサイトがあり、ファイルコンテナのオーバーヘッドも上乗せされます。92〜95 MBを目標にすれば、どちらの数え方でも余裕を持って通ります。",
+        },
+        {
+          q: "100 MBに何分の動画がきれいに入りますか？",
+          a: "シャープな1080pで約2〜3分、良好な720p（落ち着いた場面なら1080pも可）で約5分、10分では720pのみで動きのある場面は目に見えて柔らかくなります。計算は固定です。95 MBを多くの秒に分けるほど、1秒あたりのビットは減ります。",
+        },
+        {
+          q: "解像度とフレームレート、どちらを先に下げるべき？",
+          a: "解像度が先です。1080pから720pへの変更は60 fpsから30 fpsよりはるかに多くのビットレートを節約でき、見る人が先に気づくのはブロックノイズです。画面録画でない限り、撮影時のフレームレートは維持しましょう。",
         },
       ],
     },
@@ -2749,6 +2932,49 @@ const OVERRIDES: Partial<Record<LocaleCode, Partial<Record<GuideSlug, LocalizedG
         },
       ],
     },
+    "compress-video-under-100mb-iphone": {
+      badge: "업로드 제한 • 100 MB",
+      shortTitle: "동영상 100 MB 이하로",
+      title: "iPhone에서 동영상을 100 MB 이하로 압축하기",
+      excerpt: "목표는 딱 100이 아니라 92–95 MB입니다. ShrinkKit에 그 목표 크기를 설정하고 길이에 맞춰 해상도를 고른 뒤(약 3분까지 1080p, 그 이상은 720p) 분할 미리보기로 확인하면 업로드 포털을 한 번에 통과합니다.",
+      steps: [
+        {
+          title: "길이부터 확인하기",
+          body: "100 MB는 곧 비트레이트 예산이라 길이가 모든 것을 결정합니다. 목표 95 MB 기준으로 1분이면 약 12.7 Mbps(1080p도 선명), 3분이면 약 4.2 Mbps, 5분이면 약 2.5 Mbps, 10분이면 약 1.3 Mbps뿐입니다. 불필요한 초를 먼저 잘라낼수록 남은 영상의 초당 화질이 올라갑니다.",
+        },
+        {
+          title: "ShrinkKit에서 목표 크기를 92–95 MB로 설정",
+          body: "동영상을 고르고 사용자 지정 목표에 100이 아닌 92–95 MB를 입력하세요. 포털마다 MB 계산 방식이 다르고 컨테이너 오버헤드도 더해지므로, 이 여유가 100.4 MB로 거부되는 일을 막아 줍니다. 비트레이트는 ShrinkKit이 계산하니 직접 계산할 필요가 없습니다.",
+        },
+        {
+          title: "해상도를 예산에 맞추기",
+          body: "2–3분 이내라면 1080p HEVC도 선명합니다. 3–5분에서는 토킹헤드나 화면 녹화는 1080p도 괜찮지만 움직임이 빠른 영상은 720p가 더 깨끗합니다. 5분을 넘으면 720p를 고르세요. 비트레이트가 굶주린 블록투성이 1080p보다 깨끗한 720p가 언제나 낫습니다.",
+        },
+        {
+          title: "분할 미리보기로 확인 후 업로드",
+          body: "확정 전에 미리보기 구분선을 움직여 얼굴과 화면 속 글자를 확인하세요. 압축본을 저장하고, 포털이나 양식에 보낼 때는 위치 정보를 제거하며, 업로드가 수락될 때까지 원본은 보관하세요.",
+        },
+      ],
+      checklist: [
+        "목표는 92–95 MB, 딱 100 MB는 금지 — 여유가 계산 방식 차이를 흡수합니다.",
+        "먼저 자르고 그다음 압축: 짧을수록 초당 비트레이트가 늘어납니다.",
+        "긴 영상에 빠른 움직임이면 720p. 1.3 Mbps 예산으로 1080p를 버티지 마세요.",
+      ],
+      faqs: [
+        {
+          q: "딱 100 MB 파일이 왜 거부됐나요?",
+          a: "어떤 포털은 1 MB를 1,000,000바이트로, 어떤 곳은 1,048,576바이트로 세고, 파일 컨테이너 오버헤드도 영상 스트림 위에 더해집니다. 92–95 MB를 목표로 하면 두 계산 방식 모두 여유 있게 통과합니다.",
+        },
+        {
+          q: "100 MB에 몇 분짜리 영상이 선명하게 들어가나요?",
+          a: "선명한 1080p로 약 2–3분, 좋은 720p(잔잔한 장면이면 1080p도 가능)로 약 5분, 10분이면 720p만 가능하고 움직임에서 눈에 띄게 부드러워집니다. 계산은 고정돼 있습니다. 95 MB를 더 많은 초에 나누면 초당 비트가 줄어듭니다.",
+        },
+        {
+          q: "해상도와 프레임레이트 중 무엇을 먼저 낮춰야 하나요?",
+          a: "해상도가 먼저입니다. 1080p에서 720p로 내리면 60 fps에서 30 fps로 내리는 것보다 훨씬 많은 비트레이트를 아끼고, 시청자는 프레임레이트보다 블록 노이즈를 먼저 알아챕니다. 화면 녹화가 아니라면 촬영 프레임레이트를 유지하세요.",
+        },
+      ],
+    },
   },
   es: {
     'compress-4k-iphone-video': {
@@ -3248,6 +3474,49 @@ const OVERRIDES: Partial<Record<LocaleCode, Partial<Record<GuideSlug, LocalizedG
         {
           q: "¿Subo en HDR o en SDR?",
           a: "Si el HDR se ve lavado en la vista previa, exporta en SDR. Si el color aguanta, conservar el HDR mantiene la gama amplia en pantallas compatibles.",
+        },
+      ],
+    },
+    "compress-video-under-100mb-iphone": {
+      badge: "Límite de subida • 100 MB",
+      shortTitle: "Video bajo 100 MB",
+      title: "Comprimir un video a menos de 100 MB en iPhone",
+      excerpt: "Apunta a 92–95 MB, no a 100 exactos: fija ese tamaño objetivo en ShrinkKit, elige la resolución según la duración (1080p hasta unos 3 minutos, 720p después), revisa la vista previa dividida y el portal lo acepta a la primera.",
+      steps: [
+        {
+          title: "Mira primero la duración",
+          body: "100 MB es un presupuesto de bitrate y la duración lo decide todo: con un objetivo de 95 MB, 1 minuto recibe unos 12,7 Mbps (de sobra para 1080p nítido), 3 minutos unos 4,2 Mbps, 5 minutos unos 2,5 Mbps y 10 minutos solo unos 1,3 Mbps. Recorta primero los segundos muertos: cada segundo que quitas mejora la calidad del resto.",
+        },
+        {
+          title: "Fija un objetivo de 92–95 MB en ShrinkKit",
+          body: "Elige el video e introduce un objetivo personalizado de 92–95 MB en lugar de 100 exactos. Cada portal cuenta los megabytes de forma distinta y el contenedor añade algo más; ese margen evita el rechazo por 100,4 MB. ShrinkKit calcula el bitrate por ti, sin calculadora manual.",
+        },
+        {
+          title: "Ajusta la resolución al presupuesto",
+          body: "Hasta unos 2–3 minutos, 1080p HEVC se mantiene nítido. Entre 3 y 5 minutos, 1080p funciona para planos hablados o grabaciones de pantalla, pero el movimiento rápido se ve más limpio en 720p. Pasados 5 minutos elige 720p: un 720p limpio siempre gana a un 1080p pixelado y sin bitrate.",
+        },
+        {
+          title: "Verifica en la vista previa dividida y sube la copia",
+          body: "Arrastra el divisor de la vista previa sobre rostros y texto en pantalla antes de confirmar. Guarda la copia comprimida, elimina la ubicación si va a un portal o formulario y conserva el original hasta que la subida se confirme.",
+        },
+      ],
+      checklist: [
+        "Objetivo de 92–95 MB, nunca 100 exactos: el margen absorbe las diferencias de conteo.",
+        "Primero recorta, luego comprime: los clips cortos reciben más bitrate por segundo.",
+        "Clip largo con movimiento rápido significa 720p; no fuerces 1080p con 1,3 Mbps.",
+      ],
+      faqs: [
+        {
+          q: "¿Por qué rechazaron mi archivo de exactamente 100 MB?",
+          a: "Algunos portales cuentan 1 MB como 1.000.000 de bytes y otros como 1.048.576, y el contenedor suma su propio peso al flujo de video. Apuntar a 92–95 MB supera ambas formas de contar con margen.",
+        },
+        {
+          q: "¿Cuánto video cabe bien en 100 MB?",
+          a: "Unos 2–3 minutos en 1080p nítido, alrededor de 5 minutos en buen 720p (o 1080p aceptable en escenas tranquilas) y 10 minutos solo en 720p con suavidad visible en movimiento. La cuenta es fija: repartir 95 MB entre más segundos deja menos bits por segundo.",
+        },
+        {
+          q: "¿Bajo primero la resolución o los fps?",
+          a: "La resolución. Pasar de 1080p a 720p libera mucho más bitrate que bajar de 60 a 30 fps, y el pixelado se nota antes que la tasa de fotogramas. Mantén los fps originales salvo en grabaciones de pantalla.",
         },
       ],
     },
@@ -3753,6 +4022,49 @@ const OVERRIDES: Partial<Record<LocaleCode, Partial<Record<GuideSlug, LocalizedG
         },
       ],
     },
+    "compress-video-under-100mb-iphone": {
+      badge: "Upload-Limit • 100 MB",
+      shortTitle: "Video unter 100 MB",
+      title: "Video auf dem iPhone unter 100 MB komprimieren",
+      excerpt: "Ziele auf 92–95 MB statt exakt 100: Stelle diese Zielgröße in ShrinkKit ein, wähle die Auflösung nach Dauer (1080p bis etwa 3 Minuten, danach 720p), prüfe die geteilte Vorschau – und das Portal nimmt die Datei beim ersten Versuch an.",
+      steps: [
+        {
+          title: "Zuerst die Dauer prüfen",
+          body: "100 MB sind ein Bitraten-Budget, und die Dauer entscheidet alles: Bei 95 MB Zielgröße bekommt 1 Minute etwa 12,7 Mbps (reichlich für scharfes 1080p), 3 Minuten etwa 4,2 Mbps, 5 Minuten etwa 2,5 Mbps und 10 Minuten nur etwa 1,3 Mbps. Schneide zuerst tote Sekunden heraus – jede entfernte Sekunde erhöht die Qualität des Rests.",
+        },
+        {
+          title: "In ShrinkKit 92–95 MB als Zielgröße einstellen",
+          body: "Wähle das Video und trage als benutzerdefiniertes Ziel 92–95 MB statt exakt 100 ein. Portale zählen Megabyte unterschiedlich, und der Container legt noch etwas drauf; diese Reserve verhindert die Ablehnung bei 100,4 MB. ShrinkKit berechnet die Bitrate für dich – kein Taschenrechner nötig.",
+        },
+        {
+          title: "Auflösung ans Budget anpassen",
+          body: "Bis etwa 2–3 Minuten bleibt 1080p HEVC scharf. Bei 3–5 Minuten funktioniert 1080p für sprechende Personen oder Bildschirmaufnahmen, schnelle Bewegung sieht in 720p aber sauberer aus. Über 5 Minuten wähle 720p – sauberes 720p schlägt ein verpixeltes, bitratenarmes 1080p jedes Mal.",
+        },
+        {
+          title: "In der geteilten Vorschau prüfen, dann die Kopie hochladen",
+          body: "Ziehe den Vorschau-Trenner über Gesichter und Bildschirmtext, bevor du dich festlegst. Speichere die komprimierte Kopie, entferne Standortdaten für Portale oder Formulare und behalte das Original, bis der Upload bestätigt ist.",
+        },
+      ],
+      checklist: [
+        "Ziel 92–95 MB, nie exakt 100 MB – die Reserve fängt Zählunterschiede auf.",
+        "Erst schneiden, dann komprimieren: Kürzere Clips bekommen mehr Bitrate pro Sekunde.",
+        "Langer Clip mit schneller Bewegung heißt 720p; kein 1080p mit 1,3 Mbps erzwingen.",
+      ],
+      faqs: [
+        {
+          q: "Warum wurde meine Datei mit exakt 100 MB abgelehnt?",
+          a: "Manche Portale zählen 1 MB als 1.000.000 Byte, andere als 1.048.576, und der Container kommt zum Videostream noch hinzu. Mit 92–95 MB Zielgröße bestehst du beide Zählweisen mit Reserve.",
+        },
+        {
+          q: "Wie viel Video passt in guter Qualität in 100 MB?",
+          a: "Etwa 2–3 Minuten in scharfem 1080p, rund 5 Minuten in gutem 720p (oder akzeptablem 1080p bei ruhigen Szenen) und 10 Minuten nur in 720p mit sichtbarer Weichheit bei Bewegung. Die Rechnung ist fest: 95 MB auf mehr Sekunden verteilt heißt weniger Bit pro Sekunde.",
+        },
+        {
+          q: "Zuerst Auflösung oder Bildrate senken?",
+          a: "Die Auflösung. 1080p auf 720p zu senken spart weit mehr Bitrate als 60 auf 30 fps, und Verpixelung fällt früher auf als die Bildrate. Behalte die aufgenommene Bildrate, außer bei Bildschirmaufnahmen.",
+        },
+      ],
+    },
   },
   fr: {
     'compress-4k-iphone-video': {
@@ -3885,6 +4197,49 @@ const OVERRIDES: Partial<Record<LocaleCode, Partial<Record<GuideSlug, LocalizedG
         {
           q: "HDR ou SDR à téléverser ?",
           a: "Si le HDR paraît délavé dans l’aperçu, exportez en SDR. Si les couleurs tiennent, conserver le HDR garde la gamme étendue sur les écrans compatibles.",
+        },
+      ],
+    },
+    "compress-video-under-100mb-iphone": {
+      badge: "Limite d'envoi • 100 MB",
+      shortTitle: "Vidéo sous 100 MB",
+      title: "Compresser une vidéo sous 100 MB sur iPhone",
+      excerpt: "Visez 92–95 MB, pas 100 pile : définissez cette taille cible dans ShrinkKit, choisissez la résolution selon la durée (1080p jusqu'à environ 3 minutes, 720p ensuite), vérifiez l'aperçu partagé et le portail l'accepte du premier coup.",
+      steps: [
+        {
+          title: "Regardez d'abord la durée",
+          body: "100 MB, c'est un budget de débit, et la durée décide de tout : avec une cible de 95 MB, 1 minute reçoit environ 12,7 Mbps (amplement assez pour du 1080p net), 3 minutes environ 4,2 Mbps, 5 minutes environ 2,5 Mbps et 10 minutes seulement 1,3 Mbps environ. Coupez d'abord les secondes mortes : chaque seconde retirée améliore la qualité du reste.",
+        },
+        {
+          title: "Définissez une cible de 92–95 MB dans ShrinkKit",
+          body: "Choisissez la vidéo et saisissez une cible personnalisée de 92–95 MB au lieu de 100 pile. Les portails comptent les mégaoctets différemment et le conteneur ajoute un peu ; cette marge évite le refus à 100,4 MB. ShrinkKit calcule le débit pour vous, sans calculatrice.",
+        },
+        {
+          title: "Adaptez la résolution au budget",
+          body: "Jusqu'à environ 2–3 minutes, le 1080p HEVC reste net. Entre 3 et 5 minutes, le 1080p convient aux plans parlés ou aux captures d'écran, mais les mouvements rapides sont plus propres en 720p. Au-delà de 5 minutes, choisissez le 720p : un 720p propre bat toujours un 1080p pixelisé et affamé en débit.",
+        },
+        {
+          title: "Vérifiez dans l'aperçu partagé, puis envoyez la copie",
+          body: "Faites glisser le séparateur de l'aperçu sur les visages et le texte à l'écran avant de valider. Enregistrez la copie compressée, retirez la localisation si le fichier va sur un portail ou un formulaire, et gardez l'original jusqu'à confirmation de l'envoi.",
+        },
+      ],
+      checklist: [
+        "Cible de 92–95 MB, jamais 100 pile : la marge absorbe les différences de comptage.",
+        "D'abord couper, ensuite compresser : les clips courts reçoivent plus de débit par seconde.",
+        "Clip long et mouvements rapides = 720p ; ne forcez pas le 1080p avec 1,3 Mbps.",
+      ],
+      faqs: [
+        {
+          q: "Pourquoi mon fichier de exactement 100 MB a-t-il été refusé ?",
+          a: "Certains portails comptent 1 MB comme 1 000 000 d'octets, d'autres comme 1 048 576, et le conteneur ajoute son poids au flux vidéo. Viser 92–95 MB passe les deux modes de comptage avec de la marge.",
+        },
+        {
+          q: "Quelle durée de vidéo tient bien dans 100 MB ?",
+          a: "Environ 2–3 minutes en 1080p net, autour de 5 minutes en bon 720p (ou 1080p acceptable pour les scènes calmes) et 10 minutes uniquement en 720p avec un adoucissement visible en mouvement. Le calcul est fixe : répartir 95 MB sur plus de secondes laisse moins de bits par seconde.",
+        },
+        {
+          q: "Faut-il d'abord baisser la résolution ou les images par seconde ?",
+          a: "La résolution. Passer de 1080p à 720p libère bien plus de débit que passer de 60 à 30 i/s, et la pixellisation se remarque avant la cadence. Gardez la cadence d'origine, sauf pour les captures d'écran.",
         },
       ],
     },
@@ -4387,6 +4742,49 @@ const OVERRIDES: Partial<Record<LocaleCode, Partial<Record<GuideSlug, LocalizedG
         {
           q: "Envio em HDR ou SDR?",
           a: "Se o HDR ficar lavado na prévia, exporte em SDR. Se as cores se mantiverem, preservar o HDR mantém a gama ampla em telas compatíveis.",
+        },
+      ],
+    },
+    "compress-video-under-100mb-iphone": {
+      badge: "Limite de envio • 100 MB",
+      shortTitle: "Vídeo abaixo de 100 MB",
+      title: "Comprimir vídeo para menos de 100 MB no iPhone",
+      excerpt: "Mire em 92–95 MB, não em 100 exatos: defina esse tamanho-alvo no ShrinkKit, escolha a resolução pela duração (1080p até cerca de 3 minutos, 720p depois), confira a prévia dividida e o portal aceita de primeira.",
+      steps: [
+        {
+          title: "Veja primeiro a duração",
+          body: "100 MB é um orçamento de bitrate, e a duração decide tudo: com alvo de 95 MB, 1 minuto recebe cerca de 12,7 Mbps (de sobra para 1080p nítido), 3 minutos cerca de 4,2 Mbps, 5 minutos cerca de 2,5 Mbps e 10 minutos apenas cerca de 1,3 Mbps. Corte primeiro os segundos mortos — cada segundo removido melhora a qualidade do restante.",
+        },
+        {
+          title: "Defina um alvo de 92–95 MB no ShrinkKit",
+          body: "Escolha o vídeo e insira um alvo personalizado de 92–95 MB em vez de 100 exatos. Cada portal conta megabytes de um jeito e o contêiner adiciona um pouco mais; essa margem evita a recusa por 100,4 MB. O ShrinkKit calcula o bitrate para você, sem calculadora manual.",
+        },
+        {
+          title: "Ajuste a resolução ao orçamento",
+          body: "Até cerca de 2–3 minutos, o 1080p HEVC continua nítido. Entre 3 e 5 minutos, 1080p funciona para vídeos falados ou gravações de tela, mas movimento rápido fica mais limpo em 720p. Passou de 5 minutos, escolha 720p: um 720p limpo sempre vence um 1080p pixelizado e sem bitrate.",
+        },
+        {
+          title: "Confira na prévia dividida e envie a cópia",
+          body: "Arraste o divisor da prévia sobre rostos e texto na tela antes de confirmar. Salve a cópia comprimida, remova a localização se o arquivo for para um portal ou formulário e guarde o original até o envio ser confirmado.",
+        },
+      ],
+      checklist: [
+        "Alvo de 92–95 MB, nunca 100 exatos — a margem absorve as diferenças de contagem.",
+        "Primeiro corte, depois comprima: clipes curtos recebem mais bitrate por segundo.",
+        "Clipe longo com movimento rápido pede 720p; não force 1080p com 1,3 Mbps.",
+      ],
+      faqs: [
+        {
+          q: "Por que meu arquivo de exatamente 100 MB foi recusado?",
+          a: "Alguns portais contam 1 MB como 1.000.000 de bytes e outros como 1.048.576, e o contêiner soma seu peso ao fluxo de vídeo. Mirar em 92–95 MB passa nas duas formas de contar com folga.",
+        },
+        {
+          q: "Quanto vídeo cabe bem em 100 MB?",
+          a: "Cerca de 2–3 minutos em 1080p nítido, em torno de 5 minutos em bom 720p (ou 1080p aceitável em cenas calmas) e 10 minutos só em 720p, com suavidade visível no movimento. A conta é fixa: espalhar 95 MB por mais segundos deixa menos bits por segundo.",
+        },
+        {
+          q: "Reduzo primeiro a resolução ou o fps?",
+          a: "A resolução. Cair de 1080p para 720p libera muito mais bitrate do que baixar de 60 para 30 fps, e a pixelização aparece antes da taxa de quadros. Mantenha o fps original, exceto em gravações de tela.",
         },
       ],
     },
