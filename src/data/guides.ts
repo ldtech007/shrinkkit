@@ -60,6 +60,7 @@ export const GUIDE_SLUGS = [
   'offline-vs-cloud-video-compression',
   'compress-video-instagram-reels-iphone',
   'compress-video-under-100mb-iphone',
+  'compress-iphone-screen-recording',
 ] as const;
 
 export type GuideSlug = (typeof GUIDE_SLUGS)[number];
@@ -793,6 +794,59 @@ const EN_GUIDES: GuideItem[] = [
       },
     ],
   },
+  {
+    slug: "compress-iphone-screen-recording",
+    category: 'compression',
+    badge: "Screen Recording • iPhone",
+    shortTitle: "Screen Recording",
+    title: "Compress iPhone Screen Recording Without Blurry Text",
+    excerpt: "Screen recordings shrink well because most of the frame barely moves — but small UI text is the first thing to go fuzzy. Keep 1080p, set a target size in ShrinkKit, and check the split preview on the smallest text before you commit.",
+    readTime: '3 min read',
+    specPill: "Keep 1080p for text",
+    specs: [
+      { label: "Keep", value: "1080p if text matters" },
+      { label: "1080p Budget", value: "~15–30 MB per minute" },
+      { label: "720p Budget", value: "~8–15 MB per minute" },
+      { label: "Processing", value: "100% On-Device" },
+    ],
+    steps: [
+      {
+        title: "Trim the pauses before you compress",
+        body: "Screen recordings collect dead time: app loading, thinking pauses, the notification you swiped away. Trim the head and tail in Photos first. Every minute you cut is a minute that needs no bitrate at all, and a shorter clip also gets more bits per second at the same target size.",
+      },
+      {
+        title: "Pick the recording in ShrinkKit and set a target size",
+        body: "Choose a preset or a custom MB target. As a budget, 1080p screen content usually stays readable at about 15–30 MB per minute (roughly 2–4 Mbps), because static screens compress far better than camera footage. A 5-minute tutorial therefore fits in about 75–150 MB at 1080p, or 40–75 MB at 720p.",
+      },
+      {
+        title: "Protect the text: resolution first, preview on small print",
+        body: "Unlike camera video, a screen recording lives or dies by its smallest text — menu labels, code, chat bubbles. Keep 1080p when viewers must read along, and only drop to 720p for big-button walkthroughs. Drag the split preview divider over the smallest text in the clip; if it shimmers or breaks up, raise the target size instead of lowering resolution.",
+      },
+      {
+        title: "Save a copy and check it at full size",
+        body: "Export the compressed copy, then open it and zoom into a text-heavy frame before sharing. Strip location metadata if the recording is going to a support ticket or a public post, and keep the original until the recipient confirms they can read it.",
+      },
+    ],
+    checklist: [
+      "Trim pauses first — dead seconds cost the same bitrate as useful ones.",
+      "Text-heavy recording means 1080p; 720p only when nothing small must be read.",
+      "Judge the preview on the smallest text, not on the home screen.",
+    ],
+    faqs: [
+      {
+        q: "Why is my iPhone screen recording so large?",
+        a: "iOS records the full display at a generous bitrate so fast scrolling stays smooth, even though most frames barely change. That headroom is exactly what compression reclaims: static screens need far fewer bits per second than camera footage of the same length.",
+      },
+      {
+        q: "1080p or 720p for a screen recording?",
+        a: "1080p whenever viewers need to read menus, code, or messages — small text is where 720p falls apart first. 720p is fine for big-button app walkthroughs and game clips where nothing small must stay legible, and it roughly halves the file.",
+      },
+      {
+        q: "How small can a 5-minute screen recording get?",
+        a: "At a readable 1080p budget of about 15–30 MB per minute, roughly 75–150 MB. At 720p, about 40–75 MB. Mostly static slides or settings screens land at the low end; fast scrolling and video-in-video push toward the high end.",
+      },
+    ],
+  },
 ];
 
 const OVERRIDES: Partial<Record<LocaleCode, Partial<Record<GuideSlug, LocalizedGuideOverride>>>> = {
@@ -1337,6 +1391,49 @@ const OVERRIDES: Partial<Record<LocaleCode, Partial<Record<GuideSlug, LocalizedG
         {
           q: "先降分辨率还是先降帧率？",
           a: "先降分辨率。1080p 降到 720p 省下的码率远多于 60 fps 降到 30 fps，而且门户和观众先注意到的是马赛克，不是帧率。除非是录屏，否则保持拍摄帧率。",
+        },
+      ],
+    },
+    "compress-iphone-screen-recording": {
+      badge: "屏幕录制 • iPhone",
+      shortTitle: "录屏压缩",
+      title: "压缩 iPhone 录屏，文字不糊的方法",
+      excerpt: "录屏画面大部分时间几乎不动，所以很好压——但小字最先糊。保留 1080p，在 ShrinkKit 里设目标大小，提交前在分屏预览里盯着最小的字检查。",
+      steps: [
+        {
+          title: "先剪掉停顿，再压缩",
+          body: "录屏里全是无效时间：等 App 加载、思考停顿、划掉的通知。先在「照片」里剪掉头尾。每剪掉一分钟，就少一分钟的码率开销；同样的目标大小下，片子越短，每秒分到的比特越多。",
+        },
+        {
+          title: "在 ShrinkKit 里选录屏，设目标大小",
+          body: "选预设或自定义 MB 目标。预算上，1080p 录屏大约每分钟 15–30 MB（约 2–4 Mbps）就能保持可读，因为静态画面比实拍视频好压得多。5 分钟教程在 1080p 下约 75–150 MB，720p 约 40–75 MB。",
+        },
+        {
+          title: "保文字：分辨率优先，预览盯小字",
+          body: "录屏和实拍不同，生死全在最小的字上——菜单、代码、聊天气泡。观众要跟着读就保留 1080p，只有大按钮操作演示才降到 720p。把分屏预览的分隔线拖到画面里最小的字上；如果字在抖动或碎掉，就调高目标大小，而不是降分辨率。",
+        },
+        {
+          title: "存一份副本，放大检查再发",
+          body: "导出压缩副本后打开，放大到文字最密的一帧确认能读清再分享。发到工单或公开帖子时去掉位置信息，原片留到对方确认能读清再删。",
+        },
+      ],
+      checklist: [
+        "先剪停顿——无效秒数和有用秒数花一样的码率。",
+        "文字多的录屏用 1080p；没什么小字要读才用 720p。",
+        "预览要盯最小的字判断，不要看主屏幕。",
+      ],
+      faqs: [
+        {
+          q: "为什么 iPhone 录屏文件这么大？",
+          a: "iOS 按全屏高码率录制，保证快速滑动也流畅，哪怕大多数画面几乎没变。这部分余量正是压缩能回收的：静态画面每秒需要的比特远少于同等时长的实拍视频。",
+        },
+        {
+          q: "录屏选 1080p 还是 720p？",
+          a: "观众要读菜单、代码或消息就选 1080p——小字是 720p 最先崩的地方。大按钮操作演示、游戏片段这类没什么小字要看清的，用 720p 没问题，体积大约减半。",
+        },
+        {
+          q: "5 分钟录屏能压到多小？",
+          a: "按 1080p 每分钟约 15–30 MB 的可读预算，约 75–150 MB；720p 约 40–75 MB。基本静止的幻灯片或设置页面靠近下限，快速滑动和画中画视频会靠近上限。",
         },
       ],
     },
@@ -1885,6 +1982,49 @@ const OVERRIDES: Partial<Record<LocaleCode, Partial<Record<GuideSlug, LocalizedG
         },
       ],
     },
+    "compress-iphone-screen-recording": {
+      badge: "螢幕錄影 • iPhone",
+      shortTitle: "錄影壓縮",
+      title: "壓縮 iPhone 螢幕錄影，文字不糊的方法",
+      excerpt: "螢幕錄影的畫面大部分時間幾乎不動，所以很好壓——但小字最先糊。保留 1080p，在 ShrinkKit 裡設目標大小，送出前在分割預覽裡盯著最小的字檢查。",
+      steps: [
+        {
+          title: "先剪掉停頓，再壓縮",
+          body: "螢幕錄影裡全是無效時間：等 App 載入、思考停頓、滑掉的通知。先在「照片」裡剪掉頭尾。每剪掉一分鐘，就少一分鐘的位元率開銷；同樣的目標大小下，片子越短，每秒分到的位元越多。",
+        },
+        {
+          title: "在 ShrinkKit 裡選錄影，設目標大小",
+          body: "選預設或自訂 MB 目標。預算上，1080p 螢幕錄影大約每分鐘 15–30 MB（約 2–4 Mbps）就能保持可讀，因為靜態畫面比實拍影片好壓得多。5 分鐘教學在 1080p 下約 75–150 MB，720p 約 40–75 MB。",
+        },
+        {
+          title: "保文字：解析度優先，預覽盯小字",
+          body: "螢幕錄影和實拍不同，生死全在最小的字上——選單、程式碼、聊天泡泡。觀眾要跟著讀就保留 1080p，只有大按鈕操作示範才降到 720p。把分割預覽的分隔線拖到畫面裡最小的字上；如果字在抖動或碎掉，就調高目標大小，而不是降解析度。",
+        },
+        {
+          title: "存一份副本，放大檢查再發",
+          body: "匯出壓縮副本後打開，放大到文字最密的一幀確認能讀清再分享。發到客服單或公開貼文時去掉位置資訊，原片留到對方確認能讀清再刪。",
+        },
+      ],
+      checklist: [
+        "先剪停頓——無效秒數和有用秒數花一樣的位元率。",
+        "文字多的錄影用 1080p；沒什麼小字要讀才用 720p。",
+        "預覽要盯最小的字判斷，不要看主畫面。",
+      ],
+      faqs: [
+        {
+          q: "為什麼 iPhone 螢幕錄影檔案這麼大？",
+          a: "iOS 按全螢幕高位元率錄製，保證快速滑動也流暢，哪怕大多數畫面幾乎沒變。這部分餘量正是壓縮能回收的：靜態畫面每秒需要的位元遠少於同等長度的實拍影片。",
+        },
+        {
+          q: "螢幕錄影選 1080p 還是 720p？",
+          a: "觀眾要讀選單、程式碼或訊息就選 1080p——小字是 720p 最先崩的地方。大按鈕操作示範、遊戲片段這類沒什麼小字要看清的，用 720p 沒問題，體積大約減半。",
+        },
+        {
+          q: "5 分鐘螢幕錄影能壓到多小？",
+          a: "按 1080p 每分鐘約 15–30 MB 的可讀預算，約 75–150 MB；720p 約 40–75 MB。基本靜止的投影片或設定頁面靠近下限，快速滑動和子母畫面影片會靠近上限。",
+        },
+      ],
+    },
   },
   ja: {
     'compress-4k-iphone-video': {
@@ -2427,6 +2567,49 @@ const OVERRIDES: Partial<Record<LocaleCode, Partial<Record<GuideSlug, LocalizedG
         {
           q: "解像度とフレームレート、どちらを先に下げるべき？",
           a: "解像度が先です。1080pから720pへの変更は60 fpsから30 fpsよりはるかに多くのビットレートを節約でき、見る人が先に気づくのはブロックノイズです。画面録画でない限り、撮影時のフレームレートは維持しましょう。",
+        },
+      ],
+    },
+    "compress-iphone-screen-recording": {
+      badge: "画面収録 • iPhone",
+      shortTitle: "画面収録の圧縮",
+      title: "iPhoneの画面収録を文字がぼやけずに圧縮する方法",
+      excerpt: "画面収録はほとんどのフレームがほぼ静止しているのでよく縮みますが、小さなUI文字が真っ先にぼやけます。1080pを維持し、ShrinkKitで目標サイズを設定して、確定前に分割プレビューで一番小さい文字を確認しましょう。",
+      steps: [
+        {
+          title: "圧縮の前に間をカットする",
+          body: "画面収録には無駄な時間が溜まります。アプリの読み込み待ち、考え込む間、払いのけた通知。まず「写真」で前後をトリミングしましょう。1分切れば1分分のビットレートが不要になり、同じ目標サイズでも秒あたりのビットが増えます。",
+        },
+        {
+          title: "ShrinkKitで収録を選び、目標サイズを設定",
+          body: "プリセットかカスタムMB目標を選びます。目安として、1080pの画面収録は1分あたり約15〜30MB（約2〜4Mbps）で読める画質を保てます。静止画面は実写映像よりずっと圧縮が効くからです。5分のチュートリアルなら1080pで約75〜150MB、720pで約40〜75MBです。",
+        },
+        {
+          title: "文字を守る：解像度優先、プレビューは小さい文字で",
+          body: "実写と違い、画面収録の成否は一番小さい文字——メニュー、コード、吹き出し——で決まります。視聴者が読みながら見るなら1080pを維持し、大きなボタンの操作説明だけ720pに落としましょう。分割プレビューの境界線を一番小さい文字の上にドラッグし、ちらついたり崩れたりするなら解像度ではなく目標サイズを上げてください。",
+        },
+        {
+          title: "コピーを保存し、拡大して確認してから送る",
+          body: "圧縮コピーを書き出したら開いて、文字の多いフレームを拡大して読めるか確認してから共有しましょう。サポートチケットや公開投稿に出す場合は位置情報を外し、相手が読めると確認するまで元のファイルは残してください。",
+        },
+      ],
+      checklist: [
+        "まず間をカット——無駄な秒も有用な秒も同じビットレートを消費します。",
+        "文字の多い収録は1080p、小さい文字を読む必要がないときだけ720p。",
+        "プレビューはホーム画面ではなく一番小さい文字で判断を。",
+      ],
+      faqs: [
+        {
+          q: "iPhoneの画面収録はなぜこんなに大きい？",
+          a: "iOSは高速スクロールでも滑らかになるよう、画面全体を高ビットレートで録画します。ほとんどのフレームがほぼ変わらなくてもです。その余裕こそ圧縮で取り戻せる部分で、静止画面は同じ長さの実写映像より秒あたりのビットがずっと少なくて済みます。",
+        },
+        {
+          q: "画面収録は1080pと720pのどちら？",
+          a: "視聴者がメニューやコード、メッセージを読むなら1080pです。小さい文字が720pで真っ先に崩れる場所だからです。大きなボタンの操作説明やゲームクリップなど、小さい文字を読む必要がないものは720pで問題なく、サイズはおよそ半分になります。",
+        },
+        {
+          q: "5分の画面収録はどこまで小さくなる？",
+          a: "1080pで1分あたり約15〜30MBの読める予算なら、約75〜150MBです。720pなら約40〜75MB。ほぼ静止したスライドや設定画面は下限寄り、高速スクロールやワイプ動画は上限寄りになります。",
         },
       ],
     },
@@ -2975,6 +3158,49 @@ const OVERRIDES: Partial<Record<LocaleCode, Partial<Record<GuideSlug, LocalizedG
         },
       ],
     },
+    "compress-iphone-screen-recording": {
+      badge: "화면 녹화 • iPhone",
+      shortTitle: "화면 녹화 압축",
+      title: "글자가 흐려지지 않게 iPhone 화면 녹화 압축하기",
+      excerpt: "화면 녹화는 대부분의 프레임이 거의 움직이지 않아 잘 줄어들지만, 작은 UI 글자가 가장 먼저 흐려집니다. 1080p를 유지하고 ShrinkKit에서 목표 크기를 정한 뒤, 확정 전에 분할 미리보기에서 가장 작은 글자를 확인하세요.",
+      steps: [
+        {
+          title: "압축 전에 멈춤 구간부터 자르기",
+          body: "화면 녹화에는 빈 시간이 쌓입니다. 앱 로딩 대기, 생각하는 동안의 멈춤, 밀어낸 알림. 먼저 사진 앱에서 앞뒤를 다듬으세요. 1분을 자르면 1분치 비트레이트가 통째로 필요 없어지고, 같은 목표 크기에서도 초당 비트가 늘어납니다.",
+        },
+        {
+          title: "ShrinkKit에서 녹화를 고르고 목표 크기 설정",
+          body: "프리셋이나 사용자 지정 MB 목표를 고르세요. 기준으로 1080p 화면 녹화는 분당 약 15–30MB(약 2–4Mbps)면 읽을 수 있는 화질을 유지합니다. 정적인 화면은 실사 영상보다 훨씬 잘 압축되기 때문입니다. 5분짜리 튜토리얼이면 1080p에서 약 75–150MB, 720p에서 약 40–75MB입니다.",
+        },
+        {
+          title: "글자 지키기: 해상도 우선, 미리보기는 작은 글자로",
+          body: "실사와 달리 화면 녹화의 성패는 가장 작은 글자, 즉 메뉴, 코드, 말풍선에서 갈립니다. 시청자가 따라 읽어야 하면 1080p를 유지하고, 큰 버튼 위주의 설명만 720p로 내리세요. 분할 미리보기 경계선을 가장 작은 글자 위에 올려 보고, 글자가 흔들리거나 깨지면 해상도가 아니라 목표 크기를 올리세요.",
+        },
+        {
+          title: "사본을 저장하고 확대해 확인한 뒤 보내기",
+          body: "압축 사본을 내보낸 뒤 열어 글자가 빽빽한 프레임을 확대해 읽히는지 확인하고 공유하세요. 지원 티켓이나 공개 게시물에 올릴 때는 위치 정보를 제거하고, 상대가 읽을 수 있다고 확인할 때까지 원본은 남겨 두세요.",
+        },
+      ],
+      checklist: [
+        "멈춤 구간 먼저 자르기 — 빈 초도 유용한 초와 같은 비트레이트를 씁니다.",
+        "글자가 많은 녹화는 1080p, 작은 글자를 읽을 필요가 없을 때만 720p.",
+        "미리보기는 홈 화면이 아니라 가장 작은 글자로 판단하세요.",
+      ],
+      faqs: [
+        {
+          q: "iPhone 화면 녹화 파일은 왜 이렇게 큰가요?",
+          a: "iOS는 빠른 스크롤도 부드럽도록 화면 전체를 높은 비트레이트로 녹화합니다. 대부분의 프레임이 거의 변하지 않아도요. 그 여유가 바로 압축으로 되찾는 부분입니다. 정적인 화면은 같은 길이의 실사 영상보다 초당 비트가 훨씬 적게 듭니다.",
+        },
+        {
+          q: "화면 녹화는 1080p와 720p 중 무엇이 좋나요?",
+          a: "시청자가 메뉴, 코드, 메시지를 읽어야 하면 1080p입니다. 작은 글자가 720p에서 가장 먼저 무너지는 곳이기 때문입니다. 큰 버튼 위주의 설명이나 게임 클립처럼 작은 글자를 읽을 필요가 없으면 720p로 충분하고 크기는 대략 절반이 됩니다.",
+        },
+        {
+          q: "5분짜리 화면 녹화는 얼마나 작아질 수 있나요?",
+          a: "1080p 분당 약 15–30MB의 읽을 수 있는 예산이면 약 75–150MB, 720p면 약 40–75MB입니다. 거의 정적인 슬라이드나 설정 화면은 하한 쪽, 빠른 스크롤과 화면 속 영상은 상한 쪽에 가깝습니다.",
+        },
+      ],
+    },
   },
   es: {
     'compress-4k-iphone-video': {
@@ -3517,6 +3743,49 @@ const OVERRIDES: Partial<Record<LocaleCode, Partial<Record<GuideSlug, LocalizedG
         {
           q: "¿Bajo primero la resolución o los fps?",
           a: "La resolución. Pasar de 1080p a 720p libera mucho más bitrate que bajar de 60 a 30 fps, y el pixelado se nota antes que la tasa de fotogramas. Mantén los fps originales salvo en grabaciones de pantalla.",
+        },
+      ],
+    },
+    "compress-iphone-screen-recording": {
+      badge: "Grabación de pantalla • iPhone",
+      shortTitle: "Grabación de pantalla",
+      title: "Comprime una grabación de pantalla de iPhone sin texto borroso",
+      excerpt: "Las grabaciones de pantalla se reducen bien porque casi ningún fotograma se mueve, pero el texto pequeño de la interfaz es lo primero que se emborrona. Mantén 1080p, fija un tamaño objetivo en ShrinkKit y revisa el texto más pequeño en la vista previa dividida antes de confirmar.",
+      steps: [
+        {
+          title: "Recorta las pausas antes de comprimir",
+          body: "Las grabaciones acumulan tiempo muerto: la app cargando, pausas para pensar, la notificación que descartaste. Recorta primero el inicio y el final en Fotos. Cada minuto que cortas es un minuto que no necesita bitrate, y un clip más corto también recibe más bits por segundo con el mismo tamaño objetivo.",
+        },
+        {
+          title: "Elige la grabación en ShrinkKit y fija un tamaño objetivo",
+          body: "Elige un ajuste o un objetivo personalizado en MB. Como presupuesto, una pantalla en 1080p suele seguir legible con unos 15–30 MB por minuto (aprox. 2–4 Mbps), porque las pantallas estáticas se comprimen mucho mejor que el vídeo de cámara. Un tutorial de 5 minutos cabe así en unos 75–150 MB en 1080p, o 40–75 MB en 720p.",
+        },
+        {
+          title: "Protege el texto: resolución primero, vista previa en la letra pequeña",
+          body: "A diferencia del vídeo de cámara, una grabación de pantalla vive o muere por su texto más pequeño: menús, código, burbujas de chat. Mantén 1080p si el espectador debe leer, y baja a 720p solo en guías de botones grandes. Arrastra el divisor de la vista previa sobre el texto más pequeño; si tiembla o se rompe, sube el tamaño objetivo en vez de bajar la resolución.",
+        },
+        {
+          title: "Guarda una copia y revísala a tamaño completo",
+          body: "Exporta la copia comprimida, ábrela y amplía un fotograma con mucho texto antes de compartirla. Quita la ubicación si va a un ticket de soporte o a una publicación pública, y guarda el original hasta que el destinatario confirme que puede leerlo.",
+        },
+      ],
+      checklist: [
+        "Recorta las pausas primero: los segundos muertos cuestan el mismo bitrate que los útiles.",
+        "Grabación con mucho texto, 1080p; 720p solo cuando nada pequeño deba leerse.",
+        "Juzga la vista previa por el texto más pequeño, no por la pantalla de inicio.",
+      ],
+      faqs: [
+        {
+          q: "¿Por qué mi grabación de pantalla de iPhone es tan grande?",
+          a: "iOS graba toda la pantalla con un bitrate generoso para que el desplazamiento rápido se vea fluido, aunque casi ningún fotograma cambie. Ese margen es justo lo que recupera la compresión: las pantallas estáticas necesitan muchos menos bits por segundo que el vídeo de cámara de la misma duración.",
+        },
+        {
+          q: "¿1080p o 720p para una grabación de pantalla?",
+          a: "1080p siempre que el espectador deba leer menús, código o mensajes: el texto pequeño es donde el 720p se rompe primero. El 720p basta para guías de botones grandes y clips de juegos donde nada pequeño deba leerse, y reduce el archivo aproximadamente a la mitad.",
+        },
+        {
+          q: "¿Cuánto puede encoger una grabación de 5 minutos?",
+          a: "Con un presupuesto legible en 1080p de unos 15–30 MB por minuto, unos 75–150 MB. En 720p, unos 40–75 MB. Las diapositivas o pantallas de ajustes casi estáticas quedan en el extremo bajo; el desplazamiento rápido y el vídeo dentro de vídeo empujan hacia el alto.",
         },
       ],
     },
@@ -4065,6 +4334,49 @@ const OVERRIDES: Partial<Record<LocaleCode, Partial<Record<GuideSlug, LocalizedG
         },
       ],
     },
+    "compress-iphone-screen-recording": {
+      badge: "Bildschirmaufnahme • iPhone",
+      shortTitle: "Bildschirmaufnahme",
+      title: "iPhone-Bildschirmaufnahme komprimieren, ohne dass Text verschwimmt",
+      excerpt: "Bildschirmaufnahmen schrumpfen gut, weil sich fast kein Bild bewegt – aber kleiner UI-Text wird zuerst unscharf. Behalte 1080p, setze in ShrinkKit eine Zielgröße und prüfe vor dem Festlegen den kleinsten Text in der geteilten Vorschau.",
+      steps: [
+        {
+          title: "Pausen vor dem Komprimieren herausschneiden",
+          body: "Bildschirmaufnahmen sammeln tote Zeit: App lädt, Denkpausen, die weggewischte Mitteilung. Schneide Anfang und Ende zuerst in Fotos zu. Jede geschnittene Minute braucht gar keine Bitrate, und ein kürzerer Clip bekommt bei gleicher Zielgröße mehr Bits pro Sekunde.",
+        },
+        {
+          title: "Aufnahme in ShrinkKit wählen und Zielgröße setzen",
+          body: "Wähle eine Vorgabe oder ein eigenes MB-Ziel. Als Budget bleibt ein 1080p-Bildschirm meist mit etwa 15–30 MB pro Minute lesbar (rund 2–4 Mbps), weil statische Bildschirme weit besser komprimieren als Kamera-Video. Ein 5-minütiges Tutorial passt so in etwa 75–150 MB bei 1080p oder 40–75 MB bei 720p.",
+        },
+        {
+          title: "Text schützen: Auflösung zuerst, Vorschau am Kleingedruckten",
+          body: "Anders als Kamera-Video steht und fällt eine Bildschirmaufnahme mit ihrem kleinsten Text – Menüs, Code, Chatblasen. Behalte 1080p, wenn Zuschauer mitlesen müssen, und gehe nur bei Anleitungen mit großen Buttons auf 720p. Ziehe den Teiler der Vorschau über den kleinsten Text; flimmert oder zerfällt er, erhöhe die Zielgröße statt die Auflösung zu senken.",
+        },
+        {
+          title: "Kopie speichern und in voller Größe prüfen",
+          body: "Exportiere die komprimierte Kopie, öffne sie und zoome vor dem Teilen in ein textreiches Bild. Entferne den Standort, wenn die Aufnahme in ein Support-Ticket oder einen öffentlichen Beitrag geht, und behalte das Original, bis der Empfänger bestätigt, dass er es lesen kann.",
+        },
+      ],
+      checklist: [
+        "Pausen zuerst schneiden – tote Sekunden kosten dieselbe Bitrate wie nützliche.",
+        "Textreiche Aufnahme heißt 1080p; 720p nur, wenn nichts Kleines gelesen werden muss.",
+        "Beurteile die Vorschau am kleinsten Text, nicht am Home-Bildschirm.",
+      ],
+      faqs: [
+        {
+          q: "Warum ist meine iPhone-Bildschirmaufnahme so groß?",
+          a: "iOS zeichnet den ganzen Bildschirm mit großzügiger Bitrate auf, damit schnelles Scrollen flüssig bleibt, auch wenn sich fast kein Bild ändert. Genau diese Reserve holt die Komprimierung zurück: Statische Bildschirme brauchen weit weniger Bits pro Sekunde als Kamera-Video gleicher Länge.",
+        },
+        {
+          q: "1080p oder 720p für eine Bildschirmaufnahme?",
+          a: "1080p, sobald Zuschauer Menüs, Code oder Nachrichten lesen müssen – kleiner Text ist die Stelle, an der 720p zuerst zerfällt. 720p reicht für Anleitungen mit großen Buttons und Spielclips, bei denen nichts Kleines lesbar bleiben muss, und halbiert die Datei ungefähr.",
+        },
+        {
+          q: "Wie klein wird eine 5-minütige Bildschirmaufnahme?",
+          a: "Bei einem lesbaren 1080p-Budget von etwa 15–30 MB pro Minute rund 75–150 MB. Bei 720p etwa 40–75 MB. Fast statische Folien oder Einstellungsbildschirme landen am unteren Ende, schnelles Scrollen und Video-im-Video drücken ans obere.",
+        },
+      ],
+    },
   },
   fr: {
     'compress-4k-iphone-video': {
@@ -4240,6 +4552,49 @@ const OVERRIDES: Partial<Record<LocaleCode, Partial<Record<GuideSlug, LocalizedG
         {
           q: "Faut-il d'abord baisser la résolution ou les images par seconde ?",
           a: "La résolution. Passer de 1080p à 720p libère bien plus de débit que passer de 60 à 30 i/s, et la pixellisation se remarque avant la cadence. Gardez la cadence d'origine, sauf pour les captures d'écran.",
+        },
+      ],
+    },
+    "compress-iphone-screen-recording": {
+      badge: "Enregistrement d’écran • iPhone",
+      shortTitle: "Enregistrement d’écran",
+      title: "Compresser un enregistrement d’écran iPhone sans texte flou",
+      excerpt: "Les enregistrements d’écran rétrécissent bien car presque aucune image ne bouge, mais le petit texte d’interface devient flou en premier. Gardez le 1080p, fixez une taille cible dans ShrinkKit et vérifiez le plus petit texte dans l’aperçu partagé avant de valider.",
+      steps: [
+        {
+          title: "Coupez les pauses avant de compresser",
+          body: "Les enregistrements accumulent du temps mort : l’app qui charge, les pauses de réflexion, la notification balayée. Recoupez d’abord le début et la fin dans Photos. Chaque minute coupée est une minute qui n’a besoin d’aucun débit, et un clip plus court reçoit aussi plus de bits par seconde à taille cible égale.",
+        },
+        {
+          title: "Choisissez l’enregistrement dans ShrinkKit et fixez une taille cible",
+          body: "Choisissez un préréglage ou une cible personnalisée en Mo. En budget, un écran en 1080p reste en général lisible avec environ 15–30 Mo par minute (environ 2–4 Mbps), car les écrans statiques se compressent bien mieux que la vidéo de caméra. Un tutoriel de 5 minutes tient ainsi dans environ 75–150 Mo en 1080p, ou 40–75 Mo en 720p.",
+        },
+        {
+          title: "Protégez le texte : résolution d’abord, aperçu sur les petits caractères",
+          body: "Contrairement à la vidéo de caméra, un enregistrement d’écran vit ou meurt par son plus petit texte : menus, code, bulles de discussion. Gardez le 1080p si le spectateur doit lire, et ne descendez en 720p que pour les guides à gros boutons. Faites glisser le séparateur de l’aperçu sur le plus petit texte ; s’il tremble ou se casse, augmentez la taille cible au lieu de baisser la résolution.",
+        },
+        {
+          title: "Enregistrez une copie et vérifiez-la en pleine taille",
+          body: "Exportez la copie compressée, ouvrez-la et zoomez sur une image dense en texte avant de la partager. Retirez la localisation si l’enregistrement part dans un ticket d’assistance ou une publication publique, et gardez l’original jusqu’à ce que le destinataire confirme qu’il peut le lire.",
+        },
+      ],
+      checklist: [
+        "Coupez les pauses d’abord : les secondes mortes coûtent le même débit que les utiles.",
+        "Enregistrement riche en texte égale 1080p ; 720p seulement si rien de petit ne doit être lu.",
+        "Jugez l’aperçu sur le plus petit texte, pas sur l’écran d’accueil.",
+      ],
+      faqs: [
+        {
+          q: "Pourquoi mon enregistrement d’écran iPhone est-il si gros ?",
+          a: "iOS enregistre tout l’écran avec un débit généreux pour que le défilement rapide reste fluide, même si presque aucune image ne change. C’est exactement cette marge que la compression récupère : les écrans statiques demandent bien moins de bits par seconde qu’une vidéo de caméra de même durée.",
+        },
+        {
+          q: "1080p ou 720p pour un enregistrement d’écran ?",
+          a: "1080p dès que le spectateur doit lire des menus, du code ou des messages : le petit texte est là où le 720p casse en premier. Le 720p suffit pour les guides à gros boutons et les clips de jeu où rien de petit ne doit rester lisible, et il divise le fichier environ par deux.",
+        },
+        {
+          q: "Jusqu’où peut descendre un enregistrement de 5 minutes ?",
+          a: "Avec un budget lisible en 1080p d’environ 15–30 Mo par minute, environ 75–150 Mo. En 720p, environ 40–75 Mo. Les diapositives ou écrans de réglages presque statiques sont en bas de la fourchette ; le défilement rapide et la vidéo dans la vidéo poussent vers le haut.",
         },
       ],
     },
@@ -4785,6 +5140,49 @@ const OVERRIDES: Partial<Record<LocaleCode, Partial<Record<GuideSlug, LocalizedG
         {
           q: "Reduzo primeiro a resolução ou o fps?",
           a: "A resolução. Cair de 1080p para 720p libera muito mais bitrate do que baixar de 60 para 30 fps, e a pixelização aparece antes da taxa de quadros. Mantenha o fps original, exceto em gravações de tela.",
+        },
+      ],
+    },
+    "compress-iphone-screen-recording": {
+      badge: "Gravação de tela • iPhone",
+      shortTitle: "Gravação de tela",
+      title: "Comprima a gravação de tela do iPhone sem texto borrado",
+      excerpt: "Gravações de tela encolhem bem porque quase nenhum quadro se move, mas o texto pequeno da interface é o primeiro a borrar. Mantenha 1080p, defina um tamanho-alvo no ShrinkKit e confira o menor texto na prévia dividida antes de confirmar.",
+      steps: [
+        {
+          title: "Corte as pausas antes de comprimir",
+          body: "Gravações acumulam tempo morto: o app carregando, pausas para pensar, a notificação descartada. Corte primeiro o início e o fim no Fotos. Cada minuto cortado é um minuto que não precisa de bitrate algum, e um clipe mais curto também recebe mais bits por segundo no mesmo tamanho-alvo.",
+        },
+        {
+          title: "Escolha a gravação no ShrinkKit e defina um tamanho-alvo",
+          body: "Escolha um ajuste ou um alvo personalizado em MB. Como orçamento, uma tela em 1080p costuma continuar legível com cerca de 15–30 MB por minuto (aprox. 2–4 Mbps), porque telas estáticas comprimem muito melhor que vídeo de câmera. Um tutorial de 5 minutos cabe assim em cerca de 75–150 MB em 1080p, ou 40–75 MB em 720p.",
+        },
+        {
+          title: "Proteja o texto: resolução primeiro, prévia na letra miúda",
+          body: "Diferente do vídeo de câmera, uma gravação de tela vive ou morre pelo menor texto: menus, código, balões de conversa. Mantenha 1080p se o espectador precisa ler, e desça para 720p só em guias de botões grandes. Arraste o divisor da prévia sobre o menor texto; se ele tremer ou quebrar, aumente o tamanho-alvo em vez de baixar a resolução.",
+        },
+        {
+          title: "Salve uma cópia e confira em tamanho cheio",
+          body: "Exporte a cópia comprimida, abra e amplie um quadro com muito texto antes de compartilhar. Remova a localização se a gravação for para um chamado de suporte ou uma publicação pública, e guarde o original até o destinatário confirmar que consegue ler.",
+        },
+      ],
+      checklist: [
+        "Corte as pausas primeiro: segundos mortos custam o mesmo bitrate que os úteis.",
+        "Gravação com muito texto é 1080p; 720p só quando nada pequeno precisa ser lido.",
+        "Julgue a prévia pelo menor texto, não pela tela inicial.",
+      ],
+      faqs: [
+        {
+          q: "Por que minha gravação de tela do iPhone é tão grande?",
+          a: "O iOS grava a tela inteira com bitrate generoso para a rolagem rápida continuar fluida, mesmo que quase nenhum quadro mude. É exatamente essa margem que a compressão recupera: telas estáticas precisam de bem menos bits por segundo que vídeo de câmera da mesma duração.",
+        },
+        {
+          q: "1080p ou 720p para gravação de tela?",
+          a: "1080p sempre que o espectador precisar ler menus, código ou mensagens: o texto pequeno é onde o 720p quebra primeiro. O 720p basta para guias de botões grandes e clipes de jogo em que nada pequeno precisa continuar legível, e corta o arquivo aproximadamente pela metade.",
+        },
+        {
+          q: "Quanto pode encolher uma gravação de 5 minutos?",
+          a: "Com um orçamento legível em 1080p de cerca de 15–30 MB por minuto, cerca de 75–150 MB. Em 720p, cerca de 40–75 MB. Slides ou telas de ajustes quase estáticos ficam na ponta baixa; rolagem rápida e vídeo dentro de vídeo empurram para a alta.",
         },
       ],
     },
