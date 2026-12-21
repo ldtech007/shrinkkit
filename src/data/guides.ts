@@ -747,7 +747,7 @@ const EN_GUIDES: GuideItem[] = [
     badge: "Upload Limit • 100 MB",
     shortTitle: "Video Under 100 MB",
     title: "Compress Video Under 100 MB on iPhone",
-    excerpt: "Aim for 92–95 MB, not exactly 100: set that as the target size in ShrinkKit, pick resolution by duration (1080p up to about 3 minutes, 720p beyond), check the split preview, and the upload portal accepts it first try.",
+    excerpt: "Aim for 92–95 MB, not exactly 100: set that target in ShrinkKit, pick resolution by duration (1080p up to about 3 minutes, 720p beyond), check the preview.",
     readTime: '3 min read',
     specPill: "Target 92–95 MB",
     specs: [
@@ -799,8 +799,8 @@ const EN_GUIDES: GuideItem[] = [
     category: 'compression',
     badge: "Screen Recording • iPhone",
     shortTitle: "Screen Recording",
-    title: "Compress iPhone Screen Recording Without Blurry Text",
-    excerpt: "Screen recordings shrink well because most of the frame barely moves — but small UI text is the first thing to go fuzzy. Keep 1080p, set a target size in ShrinkKit, and check the split preview on the smallest text before you commit.",
+    title: "Compress iPhone Screen Recording, Text Sharp",
+    excerpt: "Screen recordings shrink well because most of the frame barely moves, but small UI text goes fuzzy first. Keep 1080p and set a target size in ShrinkKit.",
     readTime: '3 min read',
     specPill: "Keep 1080p for text",
     specs: [
@@ -3707,7 +3707,7 @@ const OVERRIDES: Partial<Record<LocaleCode, Partial<Record<GuideSlug, LocalizedG
       badge: "Límite de subida • 100 MB",
       shortTitle: "Video bajo 100 MB",
       title: "Comprimir un video a menos de 100 MB en iPhone",
-      excerpt: "Apunta a 92–95 MB, no a 100 exactos: fija ese tamaño objetivo en ShrinkKit, elige la resolución según la duración (1080p hasta unos 3 minutos, 720p después), revisa la vista previa dividida y el portal lo acepta a la primera.",
+      excerpt: "Apunta a 92–95 MB, no a 100 exactos: fija ese tamaño en ShrinkKit y elige resolución según la duración (1080p hasta unos 3 minutos, 720p después).",
       steps: [
         {
           title: "Mira primero la duración",
@@ -3749,8 +3749,8 @@ const OVERRIDES: Partial<Record<LocaleCode, Partial<Record<GuideSlug, LocalizedG
     "compress-iphone-screen-recording": {
       badge: "Grabación de pantalla • iPhone",
       shortTitle: "Grabación de pantalla",
-      title: "Comprime una grabación de pantalla de iPhone sin texto borroso",
-      excerpt: "Las grabaciones de pantalla se reducen bien porque casi ningún fotograma se mueve, pero el texto pequeño de la interfaz es lo primero que se emborrona. Mantén 1080p, fija un tamaño objetivo en ShrinkKit y revisa el texto más pequeño en la vista previa dividida antes de confirmar.",
+      title: "Comprimir grabación de iPhone sin texto borroso",
+      excerpt: "Las grabaciones de pantalla se reducen bien porque casi nada se mueve, pero el texto pequeño se emborrona primero. Mantén 1080p y fija un tamaño en ShrinkKit.",
       steps: [
         {
           title: "Recorta las pausas antes de comprimir",
@@ -4295,7 +4295,7 @@ const OVERRIDES: Partial<Record<LocaleCode, Partial<Record<GuideSlug, LocalizedG
       badge: "Upload-Limit • 100 MB",
       shortTitle: "Video unter 100 MB",
       title: "Video auf dem iPhone unter 100 MB komprimieren",
-      excerpt: "Ziele auf 92–95 MB statt exakt 100: Stelle diese Zielgröße in ShrinkKit ein, wähle die Auflösung nach Dauer (1080p bis etwa 3 Minuten, danach 720p), prüfe die geteilte Vorschau – und das Portal nimmt die Datei beim ersten Versuch an.",
+      excerpt: "Ziele auf 92–95 MB statt exakt 100: Zielgröße in ShrinkKit einstellen, Auflösung nach Dauer wählen (1080p bis etwa 3 Minuten, danach 720p), Vorschau prüfen.",
       steps: [
         {
           title: "Zuerst die Dauer prüfen",
@@ -4337,8 +4337,8 @@ const OVERRIDES: Partial<Record<LocaleCode, Partial<Record<GuideSlug, LocalizedG
     "compress-iphone-screen-recording": {
       badge: "Bildschirmaufnahme • iPhone",
       shortTitle: "Bildschirmaufnahme",
-      title: "iPhone-Bildschirmaufnahme komprimieren, ohne dass Text verschwimmt",
-      excerpt: "Bildschirmaufnahmen schrumpfen gut, weil sich fast kein Bild bewegt – aber kleiner UI-Text wird zuerst unscharf. Behalte 1080p, setze in ShrinkKit eine Zielgröße und prüfe vor dem Festlegen den kleinsten Text in der geteilten Vorschau.",
+      title: "Bildschirmaufnahme komprimieren, Text scharf",
+      excerpt: "Bildschirmaufnahmen schrumpfen gut, weil sich fast nichts bewegt – kleiner UI-Text wird aber zuerst unscharf. 1080p behalten, Zielgröße in ShrinkKit setzen.",
       steps: [
         {
           title: "Pausen vor dem Komprimieren herausschneiden",
@@ -4516,7 +4516,7 @@ const OVERRIDES: Partial<Record<LocaleCode, Partial<Record<GuideSlug, LocalizedG
       badge: "Limite d'envoi • 100 MB",
       shortTitle: "Vidéo sous 100 MB",
       title: "Compresser une vidéo sous 100 MB sur iPhone",
-      excerpt: "Visez 92–95 MB, pas 100 pile : définissez cette taille cible dans ShrinkKit, choisissez la résolution selon la durée (1080p jusqu'à environ 3 minutes, 720p ensuite), vérifiez l'aperçu partagé et le portail l'accepte du premier coup.",
+      excerpt: "Visez 92–95 MB, pas 100 pile : définissez cette taille dans ShrinkKit, choisissez la résolution selon la durée (1080p jusqu'à 3 minutes, 720p ensuite).",
       steps: [
         {
           title: "Regardez d'abord la durée",
@@ -4558,8 +4558,8 @@ const OVERRIDES: Partial<Record<LocaleCode, Partial<Record<GuideSlug, LocalizedG
     "compress-iphone-screen-recording": {
       badge: "Enregistrement d’écran • iPhone",
       shortTitle: "Enregistrement d’écran",
-      title: "Compresser un enregistrement d’écran iPhone sans texte flou",
-      excerpt: "Les enregistrements d’écran rétrécissent bien car presque aucune image ne bouge, mais le petit texte d’interface devient flou en premier. Gardez le 1080p, fixez une taille cible dans ShrinkKit et vérifiez le plus petit texte dans l’aperçu partagé avant de valider.",
+      title: "Enregistrement d'écran iPhone sans texte flou",
+      excerpt: "Les enregistrements d'écran rétrécissent bien car presque rien ne bouge, mais le petit texte devient flou d'abord. Gardez le 1080p, taille cible dans ShrinkKit.",
       steps: [
         {
           title: "Coupez les pauses avant de compresser",
@@ -5104,7 +5104,7 @@ const OVERRIDES: Partial<Record<LocaleCode, Partial<Record<GuideSlug, LocalizedG
       badge: "Limite de envio • 100 MB",
       shortTitle: "Vídeo abaixo de 100 MB",
       title: "Comprimir vídeo para menos de 100 MB no iPhone",
-      excerpt: "Mire em 92–95 MB, não em 100 exatos: defina esse tamanho-alvo no ShrinkKit, escolha a resolução pela duração (1080p até cerca de 3 minutos, 720p depois), confira a prévia dividida e o portal aceita de primeira.",
+      excerpt: "Mire em 92–95 MB, não em 100 exatos: defina esse tamanho no ShrinkKit e escolha a resolução pela duração (1080p até cerca de 3 minutos, 720p depois).",
       steps: [
         {
           title: "Veja primeiro a duração",
@@ -5146,8 +5146,8 @@ const OVERRIDES: Partial<Record<LocaleCode, Partial<Record<GuideSlug, LocalizedG
     "compress-iphone-screen-recording": {
       badge: "Gravação de tela • iPhone",
       shortTitle: "Gravação de tela",
-      title: "Comprima a gravação de tela do iPhone sem texto borrado",
-      excerpt: "Gravações de tela encolhem bem porque quase nenhum quadro se move, mas o texto pequeno da interface é o primeiro a borrar. Mantenha 1080p, defina um tamanho-alvo no ShrinkKit e confira o menor texto na prévia dividida antes de confirmar.",
+      title: "Comprima a gravação de tela sem texto borrado",
+      excerpt: "Gravações de tela encolhem bem porque quase nada se move, mas o texto pequeno borra primeiro. Mantenha 1080p e defina um tamanho-alvo no ShrinkKit.",
       steps: [
         {
           title: "Corte as pausas antes de comprimir",
