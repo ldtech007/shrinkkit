@@ -61,6 +61,7 @@ export const GUIDE_SLUGS = [
   'compress-video-instagram-reels-iphone',
   'compress-video-under-100mb-iphone',
   'compress-iphone-screen-recording',
+  'compress-video-for-x-twitter',
 ] as const;
 
 export type GuideSlug = (typeof GUIDE_SLUGS)[number];
@@ -847,6 +848,59 @@ const EN_GUIDES: GuideItem[] = [
       },
     ],
   },
+  {
+    slug: "compress-video-for-x-twitter",
+    category: 'sharing',
+    badge: "Social Limit • X",
+    shortTitle: "X 512 MB Video",
+    title: "Compress iPhone Video for X (Twitter) Under 512 MB",
+    excerpt: "Free X accounts cap video at 140 seconds and 512 MB. Trim to 2:20, set a target under the cap in ShrinkKit at 1080p H.264, and post without rejection.",
+    readTime: '3 min read',
+    specPill: "Target ≤ 480 MB",
+    specs: [
+      { label: "Free Cap", value: "140 s / 512 MB" },
+      { label: "Safe Target", value: "~480 MB or less" },
+      { label: "Upload", value: "1080p H.264 SDR" },
+      { label: "Processing", value: "100% On-Device" },
+    ],
+    steps: [
+      {
+        title: "Trim to 2:20 before anything else",
+        body: "On a free X account the cap is two gates at once: 140 seconds (2 minutes 20 seconds) and 512 MB. Compression shrinks bytes, not duration, so a 3-minute clip gets rejected no matter how small the file is. Trim it in Photos first, or split it into parts under 2:20 each.",
+      },
+      {
+        title: "Set a custom target size under 512 MB in ShrinkKit",
+        body: "Pick the clip in ShrinkKit and set a custom MB target — about 480 MB at most, so rounding never pushes you over the cap. You rarely need that much: 140 seconds at 150 MB is still about 8.6 Mbps, plenty for 1080p, and it uploads far faster. The usual culprit is 4K/60, which Apple estimates at roughly 400 MB per minute, so a full 2:20 clip lands near 930 MB.",
+      },
+      {
+        title: "Export 1080p H.264 SDR and check the split preview",
+        body: "X re-encodes every upload for playback, so uploading 4K mostly feeds bits into a re-encode that discards them. A clean 1080p H.264 file in SDR gives that encoder a better source and avoids washed-out HDR. Drag the split preview divider over faces, text, and fast motion; if those hold up, the post will too.",
+      },
+      {
+        title: "Strip location, post, and keep the original",
+        body: "An X post is public, so remove location metadata before sharing unless the place is the point of the post. Keep the original clip until the post is live and playing correctly, then decide whether the 4K master is worth its storage.",
+      },
+    ],
+    checklist: [
+      "Length first (≤2:20 on a free account), size second (≤512 MB, target ~480 MB or less).",
+      "1080p H.264 SDR beats a 4K HEVC HDR upload once X re-encodes it.",
+      "A 120–200 MB target uploads faster and still leaves 1080p plenty of bitrate.",
+    ],
+    faqs: [
+      {
+        q: "Why was my 2-minute iPhone video rejected by X?",
+        a: "Length was fine, size was not. At 4K/60 an iPhone records roughly 400 MB per minute by Apple's own estimate, so 2 minutes is about 800 MB — well over the 512 MB free-account cap. Compress to a target under the cap and it posts.",
+      },
+      {
+        q: "Should I upload 4K to X for better quality?",
+        a: "It rarely helps. X re-encodes every upload for playback, so most of the extra 4K bitrate is discarded in that step. A well-made 1080p H.264 file gives the re-encode a clean source at a fraction of the size and upload time.",
+      },
+      {
+        q: "What target size suits a 60-second clip?",
+        a: "About 60–100 MB, which works out to roughly 8–13 Mbps at 1080p — comfortable quality with a fast upload. The 512 MB cap allows far more, but filling it buys nothing after X re-encodes the video.",
+      },
+    ],
+  },
 ];
 
 const OVERRIDES: Partial<Record<LocaleCode, Partial<Record<GuideSlug, LocalizedGuideOverride>>>> = {
@@ -1434,6 +1488,49 @@ const OVERRIDES: Partial<Record<LocaleCode, Partial<Record<GuideSlug, LocalizedG
         {
           q: "5 分钟录屏能压到多小？",
           a: "按 1080p 每分钟约 15–30 MB 的可读预算，约 75–150 MB；720p 约 40–75 MB。基本静止的幻灯片或设置页面靠近下限，快速滑动和画中画视频会靠近上限。",
+        },
+      ],
+    },
+    "compress-video-for-x-twitter": {
+      badge: "社交限制 • X",
+      shortTitle: "X 512 MB 视频",
+      title: "压缩 iPhone 视频发 X，控制在 512 MB 以内",
+      excerpt: "X 免费账号视频上限 140 秒、512 MB。先剪到 2 分 20 秒内，再在 ShrinkKit 设 1080p H.264 目标大小，一次发成功。",
+      steps: [
+        {
+          title: "先剪到 2 分 20 秒以内",
+          body: "X 免费账号是双重上限：时长 140 秒（2 分 20 秒）、大小 512 MB。压缩只能减小体积、改不了时长，3 分钟的片子压得再小也会被拒。先在「照片」里剪短，或拆成每段 2 分 20 秒以内再发。",
+        },
+        {
+          title: "在 ShrinkKit 里设 512 MB 以下的目标大小",
+          body: "在 ShrinkKit 里选中视频，设自定义 MB 目标，最多约 480 MB，留出余量不怕四舍五入超限。其实很少需要这么大：140 秒压到 150 MB 仍有约 8.6 Mbps，1080p 绰绰有余，上传还快得多。超限元凶通常是 4K/60，Apple 自己的估算是每分钟约 400 MB，拍满 2 分 20 秒就是约 930 MB。",
+        },
+        {
+          title: "导出 1080p H.264 SDR，检查分屏预览",
+          body: "X 会把每个上传的视频重新编码再播放，传 4K 大多是把比特喂给一次会丢弃它们的转码。干净的 1080p H.264 SDR 文件反而给转码更好的源，也不会出现 HDR 发灰。把分屏预览分隔线拖到人脸、文字和快速运动处检查，这些没问题，发出去就没问题。",
+        },
+        {
+          title: "去掉位置信息再发，原片先留着",
+          body: "X 帖子是公开的，除非地点本身就是内容，否则分享前去掉位置信息。原片留到帖子发成功、播放正常之后，再决定那份 4K 母版还值不值得占空间。",
+        },
+      ],
+      checklist: [
+        "先看时长（免费账号 ≤2 分 20 秒），再看大小（≤512 MB，目标约 480 MB 或更小）。",
+        "经过 X 转码后，1080p H.264 SDR 比 4K HEVC HDR 上传更划算。",
+        "目标设 120–200 MB 上传更快，1080p 的码率依然充足。",
+      ],
+      faqs: [
+        {
+          q: "为什么我 2 分钟的 iPhone 视频被 X 拒绝了？",
+          a: "时长没问题，大小超了。按 Apple 自己的估算，iPhone 以 4K/60 录制约每分钟 400 MB，2 分钟就是约 800 MB，远超免费账号 512 MB 上限。压到上限以下的目标大小就能发。",
+        },
+        {
+          q: "传 4K 到 X 画质会更好吗？",
+          a: "通常不会。X 会把每个上传视频重新编码播放，多出来的 4K 码率大多在这一步被丢弃。做得好的 1080p H.264 文件给转码的源更干净，体积和上传时间却只有一小部分。",
+        },
+        {
+          q: "60 秒的片子目标大小设多少合适？",
+          a: "约 60–100 MB，换算成 1080p 约 8–13 Mbps，画质舒服、上传也快。512 MB 上限允许大得多，但 X 转码之后，填满上限并不会带来任何好处。",
         },
       ],
     },
@@ -2025,6 +2122,49 @@ const OVERRIDES: Partial<Record<LocaleCode, Partial<Record<GuideSlug, LocalizedG
         },
       ],
     },
+    "compress-video-for-x-twitter": {
+      badge: "社群限制 • X",
+      shortTitle: "X 512 MB 影片",
+      title: "壓縮 iPhone 影片發 X，控制在 512 MB 以內",
+      excerpt: "X 免費帳號影片上限 140 秒、512 MB。先剪到 2 分 20 秒內，再在 ShrinkKit 設 1080p H.264 目標大小，一次發成功。",
+      steps: [
+        {
+          title: "先剪到 2 分 20 秒以內",
+          body: "X 免費帳號是雙重上限：長度 140 秒（2 分 20 秒）、大小 512 MB。壓縮只能減小體積、改不了長度，3 分鐘的片子壓得再小也會被拒。先在「照片」裡剪短，或拆成每段 2 分 20 秒以內再發。",
+        },
+        {
+          title: "在 ShrinkKit 裡設 512 MB 以下的目標大小",
+          body: "在 ShrinkKit 裡選取影片，設自訂 MB 目標，最多約 480 MB，留出餘裕不怕四捨五入超限。其實很少需要這麼大：140 秒壓到 150 MB 仍有約 8.6 Mbps，1080p 綽綽有餘，上傳還快得多。超限元兇通常是 4K/60，Apple 自己的估算是每分鐘約 400 MB，拍滿 2 分 20 秒就是約 930 MB。",
+        },
+        {
+          title: "匯出 1080p H.264 SDR，檢查分割預覽",
+          body: "X 會把每個上傳的影片重新編碼再播放，傳 4K 大多是把位元餵給一次會丟棄它們的轉碼。乾淨的 1080p H.264 SDR 檔案反而給轉碼更好的來源，也不會出現 HDR 泛白。把分割預覽分隔線拖到人臉、文字和快速移動處檢查，這些沒問題，發出去就沒問題。",
+        },
+        {
+          title: "移除位置資訊再發，原片先留著",
+          body: "X 貼文是公開的，除非地點本身就是內容，否則分享前移除位置資訊。原片留到貼文發成功、播放正常之後，再決定那份 4K 母版還值不值得占空間。",
+        },
+      ],
+      checklist: [
+        "先看長度（免費帳號 ≤2 分 20 秒），再看大小（≤512 MB，目標約 480 MB 或更小）。",
+        "經過 X 轉碼後，1080p H.264 SDR 比 4K HEVC HDR 上傳更划算。",
+        "目標設 120–200 MB 上傳更快，1080p 的位元率依然充足。",
+      ],
+      faqs: [
+        {
+          q: "為什麼我 2 分鐘的 iPhone 影片被 X 拒絕了？",
+          a: "長度沒問題，大小超了。按 Apple 自己的估算，iPhone 以 4K/60 錄製約每分鐘 400 MB，2 分鐘就是約 800 MB，遠超免費帳號 512 MB 上限。壓到上限以下的目標大小就能發。",
+        },
+        {
+          q: "傳 4K 到 X 畫質會更好嗎？",
+          a: "通常不會。X 會把每個上傳影片重新編碼播放，多出來的 4K 位元率大多在這一步被丟棄。做得好的 1080p H.264 檔案給轉碼的來源更乾淨，體積和上傳時間卻只有一小部分。",
+        },
+        {
+          q: "60 秒的片子目標大小設多少合適？",
+          a: "約 60–100 MB，換算成 1080p 約 8–13 Mbps，畫質舒服、上傳也快。512 MB 上限允許大得多，但 X 轉碼之後，填滿上限並不會帶來任何好處。",
+        },
+      ],
+    },
   },
   ja: {
     'compress-4k-iphone-video': {
@@ -2610,6 +2750,49 @@ const OVERRIDES: Partial<Record<LocaleCode, Partial<Record<GuideSlug, LocalizedG
         {
           q: "5分の画面収録はどこまで小さくなる？",
           a: "1080pで1分あたり約15〜30MBの読める予算なら、約75〜150MBです。720pなら約40〜75MB。ほぼ静止したスライドや設定画面は下限寄り、高速スクロールやワイプ動画は上限寄りになります。",
+        },
+      ],
+    },
+    "compress-video-for-x-twitter": {
+      badge: "SNS制限 • X",
+      shortTitle: "X 512 MB 動画",
+      title: "iPhone動画をX用に512MB以下へ圧縮する方法",
+      excerpt: "Xの無料アカウントは動画140秒・512MBまで。2分20秒以内に切り、ShrinkKitで1080p H.264の目標サイズを設定すれば投稿できます。",
+      steps: [
+        {
+          title: "まず2分20秒以内に切る",
+          body: "Xの無料アカウントには長さ140秒（2分20秒）と512MBの二つの上限があります。圧縮で減るのは容量だけで長さは変わらないため、3分の動画はどれだけ小さくしても拒否されます。先に「写真」で短くするか、2分20秒以内のパートに分けてください。",
+        },
+        {
+          title: "ShrinkKitで512MB未満の目標サイズを設定",
+          body: "ShrinkKitで動画を選び、MB単位の目標サイズを設定します。丸めで上限を超えないよう最大でも約480MBが安全です。実際はそこまで要りません。140秒を150MBにしても約8.6Mbpsあり、1080pには十分でアップロードも速くなります。超過の主犯は4K/60で、Appleの見積もりでは1分約400MB、2分20秒で約930MBになります。",
+        },
+        {
+          title: "1080p H.264 SDRで書き出し、分割プレビューで確認",
+          body: "Xはアップロードされた動画をすべて再エンコードして再生します。4Kを送っても、そのビットの大半は再エンコードで捨てられます。きれいな1080p H.264 SDRファイルの方が良い入力になり、HDRの白っぽさも避けられます。分割プレビューの境界を顔・文字・速い動きの上にドラッグして確認してください。",
+        },
+        {
+          title: "位置情報を消して投稿し、原本は残す",
+          body: "Xの投稿は公開されます。場所自体が内容でない限り、共有前に位置情報を削除してください。原本は投稿が公開され正常に再生されるまで残し、その後で4Kマスターを残す価値があるか判断しましょう。",
+        },
+      ],
+      checklist: [
+        "まず長さ（無料アカウントは2分20秒以内）、次に容量（512MB以下、目標は約480MB以下）。",
+        "Xの再エンコード後は、4K HEVC HDRより1080p H.264 SDRの方が有利です。",
+        "目標120〜200MBならアップロードが速く、1080pのビットレートも十分です。",
+      ],
+      faqs: [
+        {
+          q: "2分のiPhone動画がXに拒否されたのはなぜですか？",
+          a: "長さではなく容量です。Appleの見積もりでは4K/60のiPhone録画は1分約400MBで、2分なら約800MBとなり、無料アカウントの512MB上限を大きく超えます。上限未満の目標サイズに圧縮すれば投稿できます。",
+        },
+        {
+          q: "4KでアップロードすればXの画質は良くなりますか？",
+          a: "たいてい良くなりません。Xはすべてのアップロードを再エンコードするため、余分な4Kビットレートの大半はその段階で捨てられます。よく作られた1080p H.264ファイルは、はるかに小さい容量と時間できれいな入力を渡せます。",
+        },
+        {
+          q: "60秒の動画にはどの目標サイズが適していますか？",
+          a: "約60〜100MBです。1080pで約8〜13Mbpsに相当し、画質もアップロード速度も快適です。512MBまで許容されますが、Xの再エンコード後に上限いっぱいまで使うメリットはありません。",
         },
       ],
     },
@@ -3201,6 +3384,49 @@ const OVERRIDES: Partial<Record<LocaleCode, Partial<Record<GuideSlug, LocalizedG
         },
       ],
     },
+    "compress-video-for-x-twitter": {
+      badge: "소셜 제한 • X",
+      shortTitle: "X 512 MB 영상",
+      title: "iPhone 영상을 X용 512MB 이하로 압축하기",
+      excerpt: "X 무료 계정은 영상 140초·512MB까지 가능합니다. 2분 20초 이내로 자르고 ShrinkKit에서 1080p H.264 목표 크기를 설정하세요.",
+      steps: [
+        {
+          title: "먼저 2분 20초 이내로 자르기",
+          body: "X 무료 계정에는 길이 140초(2분 20초)와 512MB라는 두 가지 상한이 있습니다. 압축은 용량만 줄일 뿐 길이는 바꾸지 못하므로, 3분짜리 영상은 아무리 작게 만들어도 거부됩니다. 먼저 사진 앱에서 줄이거나 2분 20초 이내의 구간으로 나누세요.",
+        },
+        {
+          title: "ShrinkKit에서 512MB 미만의 목표 크기 설정",
+          body: "ShrinkKit에서 영상을 고르고 MB 단위 목표 크기를 설정하세요. 반올림으로 상한을 넘지 않도록 최대 약 480MB가 안전합니다. 사실 그만큼도 필요 없습니다. 140초를 150MB로 줄여도 약 8.6Mbps가 남아 1080p에 충분하고 업로드도 훨씬 빠릅니다. 초과 원인은 대개 4K/60으로, Apple 추정치 기준 분당 약 400MB, 2분 20초면 약 930MB입니다.",
+        },
+        {
+          title: "1080p H.264 SDR로 내보내고 분할 미리보기 확인",
+          body: "X는 업로드된 모든 영상을 다시 인코딩해 재생합니다. 4K를 올려도 그 비트 대부분은 재인코딩에서 버려집니다. 깨끗한 1080p H.264 SDR 파일이 더 좋은 입력이 되고 HDR가 뿌옇게 되는 것도 피할 수 있습니다. 분할 미리보기 경계를 얼굴, 글자, 빠른 움직임 위로 드래그해 확인하세요.",
+        },
+        {
+          title: "위치 정보를 지우고 게시, 원본은 보관",
+          body: "X 게시물은 공개됩니다. 장소 자체가 내용이 아니라면 공유 전에 위치 정보를 제거하세요. 원본은 게시가 완료되고 정상 재생되는 것을 확인한 뒤, 4K 마스터를 남길 가치가 있는지 판단하세요.",
+        },
+      ],
+      checklist: [
+        "길이 먼저(무료 계정 2분 20초 이내), 그다음 용량(512MB 이하, 목표 약 480MB 이하).",
+        "X 재인코딩 후에는 4K HEVC HDR보다 1080p H.264 SDR가 유리합니다.",
+        "목표 120~200MB면 업로드가 빠르고 1080p 비트레이트도 충분합니다.",
+      ],
+      faqs: [
+        {
+          q: "2분짜리 iPhone 영상이 X에서 거부된 이유는 무엇인가요?",
+          a: "길이가 아니라 용량 때문입니다. Apple 추정치로 4K/60 iPhone 녹화는 분당 약 400MB라 2분이면 약 800MB로, 무료 계정 상한 512MB를 크게 넘습니다. 상한 미만의 목표 크기로 압축하면 게시됩니다.",
+        },
+        {
+          q: "4K로 올리면 X 화질이 좋아지나요?",
+          a: "대개 그렇지 않습니다. X는 모든 업로드를 다시 인코딩하므로 여분의 4K 비트레이트 대부분은 그 단계에서 버려집니다. 잘 만든 1080p H.264 파일은 훨씬 작은 용량과 시간으로 깨끗한 입력을 제공합니다.",
+        },
+        {
+          q: "60초 영상에는 어떤 목표 크기가 적당한가요?",
+          a: "약 60~100MB입니다. 1080p 기준 약 8~13Mbps로 화질과 업로드 속도 모두 쾌적합니다. 512MB까지 허용되지만 X 재인코딩 후에는 상한을 채울 이점이 없습니다.",
+        },
+      ],
+    },
   },
   es: {
     'compress-4k-iphone-video': {
@@ -3786,6 +4012,49 @@ const OVERRIDES: Partial<Record<LocaleCode, Partial<Record<GuideSlug, LocalizedG
         {
           q: "¿Cuánto puede encoger una grabación de 5 minutos?",
           a: "Con un presupuesto legible en 1080p de unos 15–30 MB por minuto, unos 75–150 MB. En 720p, unos 40–75 MB. Las diapositivas o pantallas de ajustes casi estáticas quedan en el extremo bajo; el desplazamiento rápido y el vídeo dentro de vídeo empujan hacia el alto.",
+        },
+      ],
+    },
+    "compress-video-for-x-twitter": {
+      badge: "Límite social • X",
+      shortTitle: "Vídeo X 512 MB",
+      title: "Comprime vídeo de iPhone para X bajo 512 MB",
+      excerpt: "X gratis admite 140 segundos y 512 MB de vídeo. Recorta a 2:20, fija en ShrinkKit un objetivo en 1080p H.264 y publica sin rechazo.",
+      steps: [
+        {
+          title: "Recorta primero a 2:20 o menos",
+          body: "En una cuenta gratuita de X hay dos topes a la vez: 140 segundos (2 minutos 20 segundos) y 512 MB. Comprimir reduce los bytes, no la duración, así que un clip de 3 minutos se rechaza por pequeño que sea el archivo. Recórtalo antes en Fotos o divídelo en partes de menos de 2:20.",
+        },
+        {
+          title: "Fija en ShrinkKit un tamaño objetivo bajo 512 MB",
+          body: "Elige el clip en ShrinkKit y fija un objetivo en MB: unos 480 MB como máximo, para que el redondeo nunca te pase del tope. Rara vez necesitas tanto: 140 segundos en 150 MB aún dan unos 8,6 Mbps, de sobra para 1080p, y sube mucho más rápido. El culpable habitual es el 4K/60, que Apple estima en unos 400 MB por minuto: un clip completo de 2:20 ronda los 930 MB.",
+        },
+        {
+          title: "Exporta en 1080p H.264 SDR y revisa la vista previa",
+          body: "X vuelve a codificar cada vídeo subido para reproducirlo, así que subir 4K alimenta sobre todo una recodificación que descarta esos bits. Un archivo 1080p H.264 en SDR limpio da mejor fuente a ese codificador y evita el HDR lavado. Arrastra el divisor de la vista previa sobre caras, texto y movimiento rápido; si eso aguanta, la publicación también.",
+        },
+        {
+          title: "Quita la ubicación, publica y guarda el original",
+          body: "Una publicación en X es pública: elimina los metadatos de ubicación antes de compartir, salvo que el lugar sea el tema. Guarda el clip original hasta que la publicación esté en línea y se reproduzca bien; luego decide si el máster 4K merece su espacio.",
+        },
+      ],
+      checklist: [
+        "Primero la duración (≤2:20 en cuenta gratuita), luego el tamaño (≤512 MB, objetivo ~480 MB o menos).",
+        "Tras la recodificación de X, 1080p H.264 SDR gana a subir 4K HEVC HDR.",
+        "Un objetivo de 120–200 MB sube más rápido y deja bitrate de sobra al 1080p.",
+      ],
+      faqs: [
+        {
+          q: "¿Por qué X rechazó mi vídeo de iPhone de 2 minutos?",
+          a: "La duración estaba bien; el tamaño no. En 4K/60 un iPhone graba unos 400 MB por minuto según la estimación de Apple, así que 2 minutos son unos 800 MB, muy por encima del tope de 512 MB de las cuentas gratuitas. Comprime a un objetivo bajo el tope y se publica.",
+        },
+        {
+          q: "¿Subir en 4K mejora la calidad en X?",
+          a: "Rara vez. X recodifica cada subida para reproducirla, así que la mayor parte del bitrate 4K extra se descarta en ese paso. Un buen archivo 1080p H.264 da una fuente limpia a la recodificación con una fracción del tamaño y del tiempo de subida.",
+        },
+        {
+          q: "¿Qué tamaño objetivo conviene a un clip de 60 segundos?",
+          a: "Unos 60–100 MB, es decir, unos 8–13 Mbps en 1080p: calidad cómoda y subida rápida. El tope de 512 MB permite mucho más, pero llenarlo no aporta nada después de que X recodifique el vídeo.",
         },
       ],
     },
@@ -4377,6 +4646,49 @@ const OVERRIDES: Partial<Record<LocaleCode, Partial<Record<GuideSlug, LocalizedG
         },
       ],
     },
+    "compress-video-for-x-twitter": {
+      badge: "Social-Limit • X",
+      shortTitle: "X 512 MB Video",
+      title: "iPhone-Video für X unter 512 MB komprimieren",
+      excerpt: "Kostenlose X-Konten erlauben 140 Sekunden und 512 MB Video. Auf 2:20 kürzen, in ShrinkKit ein Ziel in 1080p H.264 setzen, posten.",
+      steps: [
+        {
+          title: "Zuerst auf höchstens 2:20 kürzen",
+          body: "Bei einem kostenlosen X-Konto gelten zwei Grenzen zugleich: 140 Sekunden (2 Minuten 20 Sekunden) und 512 MB. Komprimieren verkleinert Bytes, nicht die Dauer – ein 3-Minuten-Clip wird abgelehnt, egal wie klein die Datei ist. Kürze ihn vorher in Fotos oder teile ihn in Abschnitte unter 2:20.",
+        },
+        {
+          title: "In ShrinkKit eine Zielgröße unter 512 MB setzen",
+          body: "Wähle den Clip in ShrinkKit und setze eine Zielgröße in MB – höchstens etwa 480 MB, damit Rundung dich nie über die Grenze bringt. So viel brauchst du selten: 140 Sekunden bei 150 MB sind immer noch etwa 8,6 Mbps, reichlich für 1080p, und der Upload geht viel schneller. Übeltäter ist meist 4K/60, von Apple auf rund 400 MB pro Minute geschätzt; ein voller 2:20-Clip landet bei etwa 930 MB.",
+        },
+        {
+          title: "1080p H.264 SDR exportieren, geteilte Vorschau prüfen",
+          body: "X kodiert jeden Upload für die Wiedergabe neu, 4K-Uploads füttern also vor allem eine Neukodierung, die diese Bits verwirft. Eine saubere 1080p-H.264-Datei in SDR gibt dem Encoder die bessere Quelle und vermeidet ausgewaschenes HDR. Ziehe den Teiler der Vorschau über Gesichter, Text und schnelle Bewegung; hält das stand, hält auch der Post.",
+        },
+        {
+          title: "Standort entfernen, posten, Original behalten",
+          body: "Ein X-Post ist öffentlich: Entferne die Standort-Metadaten vor dem Teilen, außer der Ort ist das Thema. Behalte den Originalclip, bis der Post online ist und korrekt abspielt, und entscheide dann, ob das 4K-Master seinen Speicher wert ist.",
+        },
+      ],
+      checklist: [
+        "Erst die Dauer (kostenlos ≤2:20), dann die Größe (≤512 MB, Ziel ~480 MB oder weniger).",
+        "Nach der X-Neukodierung schlägt 1080p H.264 SDR einen 4K-HEVC-HDR-Upload.",
+        "Ein Ziel von 120–200 MB lädt schneller hoch und lässt 1080p reichlich Bitrate.",
+      ],
+      faqs: [
+        {
+          q: "Warum hat X mein 2-Minuten-iPhone-Video abgelehnt?",
+          a: "Die Dauer war in Ordnung, die Größe nicht. Bei 4K/60 zeichnet ein iPhone nach Apples eigener Schätzung rund 400 MB pro Minute auf, 2 Minuten sind also etwa 800 MB – weit über der 512-MB-Grenze kostenloser Konten. Auf eine Zielgröße unter der Grenze komprimieren, dann geht der Post durch.",
+        },
+        {
+          q: "Bringt ein 4K-Upload bessere Qualität auf X?",
+          a: "Selten. X kodiert jeden Upload für die Wiedergabe neu, der größte Teil der zusätzlichen 4K-Bitrate wird dabei verworfen. Eine gut gemachte 1080p-H.264-Datei gibt der Neukodierung eine saubere Quelle bei einem Bruchteil von Größe und Uploadzeit.",
+        },
+        {
+          q: "Welche Zielgröße passt zu einem 60-Sekunden-Clip?",
+          a: "Etwa 60–100 MB, das sind rund 8–13 Mbps bei 1080p: angenehme Qualität bei schnellem Upload. Die 512-MB-Grenze erlaubt weit mehr, aber sie auszufüllen bringt nach der X-Neukodierung nichts.",
+        },
+      ],
+    },
   },
   fr: {
     'compress-4k-iphone-video': {
@@ -4595,6 +4907,49 @@ const OVERRIDES: Partial<Record<LocaleCode, Partial<Record<GuideSlug, LocalizedG
         {
           q: "Jusqu’où peut descendre un enregistrement de 5 minutes ?",
           a: "Avec un budget lisible en 1080p d’environ 15–30 Mo par minute, environ 75–150 Mo. En 720p, environ 40–75 Mo. Les diapositives ou écrans de réglages presque statiques sont en bas de la fourchette ; le défilement rapide et la vidéo dans la vidéo poussent vers le haut.",
+        },
+      ],
+    },
+    "compress-video-for-x-twitter": {
+      badge: "Limite sociale • X",
+      shortTitle: "Vidéo X 512 Mo",
+      title: "Compresser une vidéo iPhone pour X sous 512 Mo",
+      excerpt: "X gratuit limite la vidéo à 140 secondes et 512 Mo. Coupez à 2:20, fixez une cible 1080p H.264 dans ShrinkKit et publiez sans refus.",
+      steps: [
+        {
+          title: "Coupez d'abord à 2:20 maximum",
+          body: "Sur un compte X gratuit, deux limites s'appliquent à la fois : 140 secondes (2 minutes 20) et 512 Mo. Compresser réduit les octets, pas la durée : un clip de 3 minutes est refusé quelle que soit la taille du fichier. Coupez-le d'abord dans Photos ou divisez-le en parties de moins de 2:20.",
+        },
+        {
+          title: "Fixez dans ShrinkKit une taille cible sous 512 Mo",
+          body: "Choisissez le clip dans ShrinkKit et fixez une cible en Mo — environ 480 Mo au maximum, pour que l'arrondi ne vous fasse jamais dépasser la limite. Rarement besoin d'autant : 140 secondes en 150 Mo donnent encore environ 8,6 Mbps, largement assez pour du 1080p, avec un envoi bien plus rapide. Le coupable habituel est le 4K/60, estimé par Apple à environ 400 Mo par minute : un clip complet de 2:20 approche 930 Mo.",
+        },
+        {
+          title: "Exportez en 1080p H.264 SDR et vérifiez l'aperçu partagé",
+          body: "X réencode chaque vidéo envoyée pour la lecture : envoyer du 4K nourrit surtout un réencodage qui jette ces bits. Un fichier 1080p H.264 SDR propre donne une meilleure source à cet encodeur et évite le HDR délavé. Faites glisser le séparateur de l'aperçu sur les visages, le texte et les mouvements rapides ; si cela tient, la publication tiendra.",
+        },
+        {
+          title: "Retirez la localisation, publiez, gardez l'original",
+          body: "Une publication X est publique : retirez les métadonnées de localisation avant de partager, sauf si le lieu est le sujet. Gardez le clip original jusqu'à ce que la publication soit en ligne et lise correctement, puis décidez si le master 4K mérite sa place.",
+        },
+      ],
+      checklist: [
+        "La durée d'abord (≤2:20 en gratuit), la taille ensuite (≤512 Mo, cible ~480 Mo ou moins).",
+        "Après le réencodage de X, le 1080p H.264 SDR bat un envoi 4K HEVC HDR.",
+        "Une cible de 120–200 Mo s'envoie plus vite et laisse au 1080p un débit ample.",
+      ],
+      faqs: [
+        {
+          q: "Pourquoi X a-t-il refusé ma vidéo iPhone de 2 minutes ?",
+          a: "La durée convenait, pas la taille. En 4K/60, un iPhone enregistre environ 400 Mo par minute selon l'estimation d'Apple : 2 minutes font donc environ 800 Mo, bien au-delà de la limite de 512 Mo des comptes gratuits. Compressez sous la limite et la publication passe.",
+        },
+        {
+          q: "Envoyer en 4K améliore-t-il la qualité sur X ?",
+          a: "Rarement. X réencode chaque envoi pour la lecture, et l'essentiel du débit 4K supplémentaire est jeté à cette étape. Un bon fichier 1080p H.264 donne une source propre au réencodage pour une fraction de la taille et du temps d'envoi.",
+        },
+        {
+          q: "Quelle taille cible pour un clip de 60 secondes ?",
+          a: "Environ 60–100 Mo, soit à peu près 8–13 Mbps en 1080p : qualité confortable et envoi rapide. La limite de 512 Mo permet bien plus, mais la remplir n'apporte rien une fois que X a réencodé la vidéo.",
         },
       ],
     },
@@ -5183,6 +5538,49 @@ const OVERRIDES: Partial<Record<LocaleCode, Partial<Record<GuideSlug, LocalizedG
         {
           q: "Quanto pode encolher uma gravação de 5 minutos?",
           a: "Com um orçamento legível em 1080p de cerca de 15–30 MB por minuto, cerca de 75–150 MB. Em 720p, cerca de 40–75 MB. Slides ou telas de ajustes quase estáticos ficam na ponta baixa; rolagem rápida e vídeo dentro de vídeo empurram para a alta.",
+        },
+      ],
+    },
+    "compress-video-for-x-twitter": {
+      badge: "Limite social • X",
+      shortTitle: "Vídeo X 512 MB",
+      title: "Comprima vídeo do iPhone para o X abaixo de 512 MB",
+      excerpt: "O X gratuito limita vídeo a 140 segundos e 512 MB. Corte para 2:20, defina no ShrinkKit uma meta 1080p H.264 e poste sem recusa.",
+      steps: [
+        {
+          title: "Corte primeiro para no máximo 2:20",
+          body: "Numa conta gratuita do X valem dois limites ao mesmo tempo: 140 segundos (2 minutos e 20 segundos) e 512 MB. Comprimir reduz os bytes, não a duração, então um clipe de 3 minutos é recusado por menor que seja o arquivo. Corte antes no Fotos ou divida em partes abaixo de 2:20.",
+        },
+        {
+          title: "Defina no ShrinkKit um tamanho-alvo abaixo de 512 MB",
+          body: "Escolha o clipe no ShrinkKit e defina uma meta em MB — cerca de 480 MB no máximo, para o arredondamento nunca passar do limite. Raramente você precisa de tanto: 140 segundos em 150 MB ainda dão cerca de 8,6 Mbps, de sobra para 1080p, e o envio é bem mais rápido. O culpado comum é o 4K/60, que a Apple estima em cerca de 400 MB por minuto: um clipe cheio de 2:20 chega perto de 930 MB.",
+        },
+        {
+          title: "Exporte em 1080p H.264 SDR e confira a prévia dividida",
+          body: "O X recodifica todo vídeo enviado para reprodução, então enviar 4K alimenta sobretudo uma recodificação que descarta esses bits. Um arquivo 1080p H.264 SDR limpo dá uma fonte melhor a esse codificador e evita HDR lavado. Arraste o divisor da prévia sobre rostos, texto e movimento rápido; se isso aguenta, o post também aguenta.",
+        },
+        {
+          title: "Remova a localização, poste e guarde o original",
+          body: "Um post no X é público: remova os metadados de localização antes de compartilhar, a menos que o lugar seja o assunto. Guarde o clipe original até o post estar no ar e reproduzindo bem; depois decida se o master 4K merece o espaço.",
+        },
+      ],
+      checklist: [
+        "Primeiro a duração (≤2:20 no gratuito), depois o tamanho (≤512 MB, meta ~480 MB ou menos).",
+        "Depois da recodificação do X, 1080p H.264 SDR vence enviar 4K HEVC HDR.",
+        "Meta de 120–200 MB envia mais rápido e ainda deixa bitrate de sobra para 1080p.",
+      ],
+      faqs: [
+        {
+          q: "Por que o X recusou meu vídeo de iPhone de 2 minutos?",
+          a: "A duração estava certa; o tamanho, não. Em 4K/60 um iPhone grava cerca de 400 MB por minuto pela estimativa da Apple, então 2 minutos são cerca de 800 MB, bem acima do limite de 512 MB das contas gratuitas. Comprima para uma meta abaixo do limite e o post vai.",
+        },
+        {
+          q: "Enviar em 4K melhora a qualidade no X?",
+          a: "Raramente. O X recodifica cada envio para reprodução, e a maior parte do bitrate 4K extra é descartada nessa etapa. Um bom arquivo 1080p H.264 dá uma fonte limpa à recodificação com uma fração do tamanho e do tempo de envio.",
+        },
+        {
+          q: "Que tamanho-alvo serve para um clipe de 60 segundos?",
+          a: "Cerca de 60–100 MB, ou seja, uns 8–13 Mbps em 1080p: qualidade confortável e envio rápido. O limite de 512 MB permite bem mais, mas preenchê-lo não traz nada depois que o X recodifica o vídeo.",
         },
       ],
     },
