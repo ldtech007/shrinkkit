@@ -45,3 +45,4 @@ The site is available in 9 languages: English (https://shrinkkit.ldtiger.com/), 
 - Compress iPhone Video for Instagram Reels Without Blur: https://shrinkkit.ldtiger.com/guides/compress-video-instagram-reels-iphone/
 - Compress Video Under 100 MB on iPhone: https://shrinkkit.ldtiger.com/guides/compress-video-under-100mb-iphone/
 - Compress iPhone Screen Recording Without Blurry Text: https://shrinkkit.ldtiger.com/guides/compress-iphone-screen-recording/
+- Compress iPhone Video for X (Twitter) Under 512 MB: https://shrinkkit.ldtiger.com/guides/compress-video-for-x-twitter/
