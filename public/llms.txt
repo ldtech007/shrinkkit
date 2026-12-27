@@ -28,7 +28,7 @@ The site is available in 9 languages: English (https://shrinkkit.ldtiger.com/), 
 ## Guides
 
 - Compress 4K iPhone Video Without Losing Quality: https://shrinkkit.ldtiger.com/guides/compress-4k-iphone-video/
-- Compress Video for Discord (Under 10 MB): https://shrinkkit.ldtiger.com/guides/discord-10mb-video-compression/
+- Compress iPhone Video for Discord Under 20 MB: https://shrinkkit.ldtiger.com/guides/discord-10mb-video-compression/
 - Compress Video for Email & Gmail (Under 25 MB): https://shrinkkit.ldtiger.com/guides/email-25mb-video-compression/
 - Compress Video for WhatsApp & iMessage Without Blur: https://shrinkkit.ldtiger.com/guides/whatsapp-imessage-video-compression/
 - Preserve HDR & Dolby Vision When Compressing iPhone Videos: https://shrinkkit.ldtiger.com/guides/preserve-hdr-dolby-vision-video/
@@ -46,4 +46,5 @@ The site is available in 9 languages: English (https://shrinkkit.ldtiger.com/), 
 - Compress Video Under 100 MB on iPhone: https://shrinkkit.ldtiger.com/guides/compress-video-under-100mb-iphone/
 - Compress iPhone Screen Recording Without Blurry Text: https://shrinkkit.ldtiger.com/guides/compress-iphone-screen-recording/
 - Compress iPhone Video for X (Twitter) Under 512 MB: https://shrinkkit.ldtiger.com/guides/compress-video-for-x-twitter/
+- Compress iPhone Video for TikTok Without Blur: https://shrinkkit.ldtiger.com/guides/compress-video-for-tiktok-iphone/
 
