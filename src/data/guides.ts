@@ -62,6 +62,7 @@ export const GUIDE_SLUGS = [
   'compress-video-under-100mb-iphone',
   'compress-iphone-screen-recording',
   'compress-video-for-x-twitter',
+  'compress-video-for-tiktok-iphone',
 ] as const;
 
 export type GuideSlug = (typeof GUIDE_SLUGS)[number];
@@ -118,54 +119,69 @@ const EN_GUIDES: GuideItem[] = [
     ],
   },
   {
-    slug: 'discord-10mb-video-compression',
-    category: 'sharing',
-    badge: 'Social Limit • Discord',
-    shortTitle: 'Discord 10 MB Video',
-    title: 'Compress iPhone Video for Discord (Under 10 MB)',
-    excerpt:
-      'Hit Discord’s 10 MB free upload limit on the first try. No trial-and-error sliders — pick the 10 MB preset and send straight from the Share Sheet.',
-    readTime: '2 min read',
-    specPill: 'Target ≤ 10 MB',
-    specs: [
-      { label: 'Target Cap', value: '10 MB (Free Tier)' },
-      { label: 'Preset', value: 'Discord 10 MB' },
-      { label: 'Share Flow', value: 'iOS Share Sheet' },
-      { label: 'Codec', value: 'H.264 / HEVC' },
+    "slug": "discord-10mb-video-compression",
+    "category": "sharing",
+    "badge": "Social Limit • Discord",
+    "shortTitle": "Discord 20 MB Video",
+    "title": "Compress iPhone Video for Discord Under 20 MB",
+    "excerpt": "Discord's free upload limit rose from 10 MB to 20 MB in August 2026. Set a 19 MB custom target in ShrinkKit and send straight from the Share Sheet.",
+    "readTime": "2 min read",
+    "specPill": "Target ≤ 20 MB",
+    "specs": [
+      {
+        "label": "Free Cap",
+        "value": "20 MB (since Aug 2026)"
+      },
+      {
+        "label": "Safe Target",
+        "value": "~19 MB"
+      },
+      {
+        "label": "Share Flow",
+        "value": "iOS Share Sheet"
+      },
+      {
+        "label": "Codec",
+        "value": "H.264 / HEVC"
+      }
     ],
-    steps: [
+    "steps": [
       {
-        title: 'Open the video in ShrinkKit or via Share Sheet',
-        body: 'Tap Share on any video in Apple Photos and choose ShrinkKit, or select it inside the app.',
+        "title": "Know your actual cap first",
+        "body": "Since August 2026 the free limit is 20 MB per file, up from 10 MB (checked 2026-12-27). Nitro Basic allows 50 MB and Nitro up to 1 GB; a Boost Level 2 server gives everyone 50 MB and Level 3 gives 100 MB, in that server only. Discord says it experiments with limits, so if your app shows a different number, your app is right."
       },
       {
-        title: 'Tap the "Discord 10 MB" target size preset',
-        body: 'ShrinkKit calculates the optimal bitrate and resolution budget so the final file lands safely under 10 MB.',
+        "title": "Set a custom target of about 19 MB in ShrinkKit",
+        "body": "Open the video in ShrinkKit or via the iOS Share Sheet and set a custom MB target just under your cap — about 19 MB on a free account. An older 10 MB preset still passes, but it spends only half your budget and looks softer for no reason."
       },
       {
-        title: 'Optional: Strip GPS for public servers',
-        body: 'Toggle Strip Location for Sharing if you are posting to a public Discord channel.',
+        "title": "Export H.264 SDR and strip location for public servers",
+        "body": "H.264 in SDR plays cleanly for friends on older Windows PCs and web browsers. Toggle Strip Location for Sharing before posting anywhere public."
       },
       {
-        title: 'Export and upload directly to Discord',
-        body: 'Share the compressed file straight to Discord without Nitro.',
-      },
+        "title": "Upload the file itself under the cap",
+        "body": "Since August 2026 Discord checks the size before compression, on mobile too, so the file on your phone must already be under the limit. Export from ShrinkKit and share it straight to Discord."
+      }
     ],
-    checklist: [
-      'Leave a tiny margin below 10 MB (ShrinkKit targets ~9.5 MB automatically).',
-      'Use H.264 + SDR if friends view clips on older Windows or web browsers.',
-      'Toggle Strip Location on before posting in public servers.',
+    "checklist": [
+      "Target about 19 MB, not exactly 20 MB, so rounding never rejects you.",
+      "The limit is per file, not per message: two 19 MB clips can ride together.",
+      "Boosted-server headroom applies only inside that server."
     ],
-    faqs: [
+    "faqs": [
       {
-        q: 'Why does Discord reject my 10.1 MB video?',
-        a: 'Discord enforces a strict binary size limit for non-Nitro accounts. ShrinkKit’s 10 MB preset aims slightly under the cap so uploads succeed reliably.',
+        "q": "Is Discord's free limit 10 MB, 20 MB or 25 MB?",
+        "a": "20 MB, since August 2026. The 10 MB figure was the free limit until then, and 25 MB belonged to an earlier period; both still circulate in old guides. This page was rechecked on 2026-12-27."
       },
       {
-        q: 'Can I compress from inside Apple Photos without opening ShrinkKit first?',
-        a: 'Yes. Use ShrinkKit’s Share Sheet Extension directly from Photos or Files.',
+        "q": "Why was my 20.4 MB video rejected?",
+        "a": "The cap is enforced on the file as it exists on your device, before any compression Discord might do. Aim about 1 MB under your cap and the upload goes through reliably."
       },
-    ],
+      {
+        "q": "Can I compress from inside Apple Photos?",
+        "a": "Yes. Use ShrinkKit's Share Sheet Extension directly from Photos or Files, set the custom target there, and share the result to Discord."
+      }
+    ]
   },
   {
     slug: 'email-25mb-video-compression',
@@ -901,6 +917,71 @@ const EN_GUIDES: GuideItem[] = [
       },
     ],
   },
+  {
+    "slug": "compress-video-for-tiktok-iphone",
+    "category": "sharing",
+    "badge": "Social Upload • TikTok",
+    "shortTitle": "TikTok Video, No Blur",
+    "title": "Compress iPhone Video for TikTok Without Blur",
+    "excerpt": "TikTok re-encodes every upload. Export 1080×1920 H.264 SDR at about 8–10 Mbps in ShrinkKit, turn on HD uploads, and keep faces and text sharp.",
+    "readTime": "3 min read",
+    "specPill": "1080×1920 • 8–10 Mbps",
+    "specs": [
+      {
+        "label": "Resolution",
+        "value": "1080×1920 (9:16)"
+      },
+      {
+        "label": "Codec",
+        "value": "H.264 SDR"
+      },
+      {
+        "label": "Bitrate Guide",
+        "value": "~8–10 Mbps at 30fps"
+      },
+      {
+        "label": "Processing",
+        "value": "100% On-Device"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Start from the original, framed 1080×1920",
+        "body": "Use the camera original, not a copy downloaded from another app — that file was already compressed once, and TikTok will compress it again. Vertical 1080×1920 (9:16) fills the feed; uploading 4K mostly gives TikTok's re-encode more pixels to throw away."
+      },
+      {
+        "title": "Set the target size from the duration",
+        "body": "A practical starting point is about 8–10 Mbps at 1080p/30fps, which is roughly 1–1.25 MB per second: about 30–38 MB for 30 seconds, 60–75 MB for a minute. Set that as a custom MB target in ShrinkKit and export H.264 in SDR, so HDR tone mapping is done by you, not guessed by the platform."
+      },
+      {
+        "title": "Judge the split preview on faces, text and motion",
+        "body": "Drag the 3-second split preview over the hardest frames: faces, on-screen text, fast pans, confetti or water. If those break into blocks, raise the MB target — adding resolution back rarely fixes a bitrate problem."
+      },
+      {
+        "title": "Turn on high-quality uploads, then post",
+        "body": "On TikTok's post screen, open More options and enable Allow high-quality uploads (some versions call it Upload HD; the name moves between updates). Strip location metadata if the place is not the point, and keep the original until the post is live and playing correctly."
+      }
+    ],
+    "checklist": [
+      "1080×1920 H.264 SDR beats a 4K HDR upload once TikTok re-encodes it.",
+      "Budget about 1–1.25 MB per second at 30fps; fast motion may need more.",
+      "Never repost a downloaded copy when the original still exists."
+    ],
+    "faqs": [
+      {
+        "q": "Why does my TikTok look blurry after posting?",
+        "a": "TikTok re-encodes every upload into its own playback versions, so some softening is normal. Obvious blur usually comes from the high-quality upload toggle being off, too little bitrate for the motion, or posting a copy that another platform already compressed."
+      },
+      {
+        "q": "Should I upload 4K to TikTok for better quality?",
+        "a": "It rarely helps and uploads far slower. Most viewers stream at 1080p, and TikTok scales the file down with its own encoder. A clean 1080×1920 H.264 file lets you control that downscale and the bitrate."
+      },
+      {
+        "q": "Is 8–10 Mbps an official TikTok requirement?",
+        "a": "No. TikTok does not publish one complete organic-upload spec, so 8–10 Mbps at 1080p/30fps is a practical range, checked 2026-12-27, not an official number. Judge your own clip in the split preview and raise the target if text or motion breaks up."
+      }
+    ]
+  },
 ];
 
 const OVERRIDES: Partial<Record<LocaleCode, Partial<Record<GuideSlug, LocalizedGuideOverride>>>> = {
@@ -945,43 +1026,47 @@ const OVERRIDES: Partial<Record<LocaleCode, Partial<Record<GuideSlug, LocalizedG
       ],
     },
     'discord-10mb-video-compression': {
-      badge: '社交限制 • Discord',
-      shortTitle: 'Discord 10MB 压缩',
-      title: 'iPhone 视频如何一键压缩到 10MB 以内发给 Discord',
-      excerpt: '告别反复试错调码率，直接选用 Discord 10MB 预设并通过系统分享菜单直出。',
-      steps: [
+      "badge": "社交限制 • Discord",
+      "shortTitle": "Discord 20MB 压缩",
+      "title": "iPhone 视频压缩到 20MB 以内发 Discord",
+      "excerpt": "Discord 免费上传上限已于 2026 年 8 月从 10 MB 升到 20 MB。在 ShrinkKit 设 19 MB 自定义目标，从分享菜单直接发送。",
+      "steps": [
         {
-          title: '在 ShrinkKit 或通过共享表单打开视频',
-          body: '在「照片」中对任何视频点「共享」并选择 ShrinkKit，或在 App 内选取。',
+          "title": "先确认你自己的上限",
+          "body": "2026 年 8 月起免费上限是每文件 20 MB，此前是 10 MB（2026-12-27 核查）。Nitro Basic 是 50 MB，Nitro 最高 1 GB；Boost 2 级服务器人人 50 MB、3 级 100 MB，但只在该服务器内。Discord 表示它在试验不同上限，你的 App 显示什么数，就以什么数为准。"
         },
         {
-          title: '点选「Discord 10 MB」目标大小预设',
-          body: 'ShrinkKit 会计算最佳码率与分辨率预算，让最终文件稳稳落在 10 MB 以下。',
+          "title": "在 ShrinkKit 设约 19 MB 自定义目标",
+          "body": "在 ShrinkKit 或通过 iOS 分享菜单打开视频，把自定义 MB 目标设在上限下方一点——免费账号约 19 MB。旧的 10 MB 预设仍能通过，但只用掉一半预算，白白变糊。"
         },
         {
-          title: '可选：在公开服务器上移除 GPS',
-          body: '若要发布到公开 Discord 频道，请开启「共享时移除位置」。',
+          "title": "导出 H.264 SDR，公开服务器去掉位置",
+          "body": "H.264 SDR 在旧 Windows 电脑和网页浏览器上都能干净播放。发到公开场合前，开启「共享时移除位置」。"
         },
         {
-          title: '导出并直接上传到 Discord',
-          body: '把压缩后的文件直接共享到 Discord，不需要 Nitro。',
-        },
+          "title": "让文件本身就低于上限",
+          "body": "2026 年 8 月起 Discord 在压缩前就检查大小，手机端也一样，所以你手机上的文件必须已经低于上限。从 ShrinkKit 导出后直接分享到 Discord。"
+        }
       ],
-      checklist: [
-        '在 10 MB 以下留一点余量（ShrinkKit 会自动以约 9.5 MB 为目标）。',
-        '若朋友在旧 Windows 或网页浏览器上观看，请使用 H.264 + SDR。',
-        '在公开服务器发布前，先开启「移除位置」。',
+      "checklist": [
+        "目标约 19 MB，不要正好 20 MB，免得被舍入拒绝。",
+        "上限按每个文件算，不按每条消息：两个 19 MB 可以一起发。",
+        "Boost 服务器的额外额度只在该服务器内有效。"
       ],
-      faqs: [
+      "faqs": [
         {
-          q: '为什么 Discord 会拒绝我 10.1 MB 的视频？',
-          a: 'Discord 对非 Nitro 账号执行严格的二进制大小上限。ShrinkKit 的 10 MB 预设会略低于上限，让上传稳定成功。',
+          "q": "Discord 免费上限到底是 10、20 还是 25 MB？",
+          "a": "20 MB，2026 年 8 月起。此前的免费上限是 10 MB，25 MB 是更早时期的数字，两者都还在旧指南里流传。本页于 2026-12-27 复核。"
         },
         {
-          q: '可以不先打开 ShrinkKit，直接从「照片」压缩吗？',
-          a: '可以。直接从「照片」或「文件」使用 ShrinkKit 的共享表单扩展即可。',
+          "q": "为什么我 20.4 MB 的视频被拒绝？",
+          "a": "上限按你设备上文件本身的大小执行，在 Discord 可能做的任何压缩之前。比上限低约 1 MB，上传就能稳定通过。"
         },
-      ],
+        {
+          "q": "可以不打开 ShrinkKit、直接从「照片」压缩吗？",
+          "a": "可以。直接从「照片」或「文件」使用 ShrinkKit 的分享菜单扩展，在那里设自定义目标，再把结果分享到 Discord。"
+        }
+      ]
     },
     'email-25mb-video-compression': {
       badge: '邮件附件 • 25MB',
@@ -1534,6 +1619,49 @@ const OVERRIDES: Partial<Record<LocaleCode, Partial<Record<GuideSlug, LocalizedG
         },
       ],
     },
+    'compress-video-for-tiktok-iphone': {
+      "badge": "社交上传 • TikTok",
+      "shortTitle": "TikTok 视频不糊",
+      "title": "iPhone 视频发 TikTok 前如何压缩不糊",
+      "excerpt": "TikTok 会把每个上传视频重新编码。用 ShrinkKit 导出 1080×1920 H.264 SDR、约 8–10 Mbps，再打开高清上传，人脸和文字都清晰。",
+      "steps": [
+        {
+          "title": "从原片开始，画幅用 1080×1920",
+          "body": "用相机原片，不要用从别的 App 下载下来的副本——那个文件已经被压缩过一次，TikTok 还会再压一次。竖屏 1080×1920（9:16）正好铺满信息流；传 4K 多半只是给 TikTok 的转码更多像素去丢弃。"
+        },
+        {
+          "title": "按时长定目标大小",
+          "body": "实用的起点是 1080p/30fps 约 8–10 Mbps，也就是每秒约 1–1.25 MB：30 秒约 30–38 MB，一分钟约 60–75 MB。在 ShrinkKit 里把这个数设为自定义 MB 目标，导出 H.264 SDR，让 HDR 色调映射由你完成，而不是让平台去猜。"
+        },
+        {
+          "title": "用分屏预览看人脸、文字和运动",
+          "body": "把 3 秒分屏预览拖到最难的画面上：人脸、屏幕文字、快速摇镜、彩带或水面。如果这些地方出现色块，就调高 MB 目标——把分辨率加回去很少能解决码率不足的问题。"
+        },
+        {
+          "title": "打开高清上传再发布",
+          "body": "在 TikTok 发布页打开「更多选项」，启用「允许高清上传」（有些版本叫 Upload HD，名称随更新变化）。地点不是重点时去掉位置信息，原片保留到帖子上线且播放正常为止。"
+        }
+      ],
+      "checklist": [
+        "TikTok 转码之后，1080×1920 H.264 SDR 胜过 4K HDR 上传。",
+        "30fps 每秒预算约 1–1.25 MB，快速运动可能需要更多。",
+        "原片还在时，绝不要重发下载下来的副本。"
+      ],
+      "faqs": [
+        {
+          "q": "为什么发到 TikTok 后变糊了？",
+          "a": "TikTok 会把每个上传视频重新编码成自己的播放版本，轻微变软是正常的。明显糊通常来自高清上传开关没开、码率对运动量不够，或发的是已被别的平台压缩过的副本。"
+        },
+        {
+          "q": "传 4K 到 TikTok 画质会更好吗？",
+          "a": "很少有帮助，上传还慢得多。大多数观众看的是 1080p，TikTok 会用自己的编码器把文件缩下去。干净的 1080×1920 H.264 文件让你自己控制这次缩小和码率。"
+        },
+        {
+          "q": "8–10 Mbps 是 TikTok 官方要求吗？",
+          "a": "不是。TikTok 没有公布完整的普通上传规格，1080p/30fps 约 8–10 Mbps 是实用区间，2026-12-27 核查，并非官方数字。用分屏预览判断自己的片子，文字或运动碎了就调高目标。"
+        }
+      ]
+    },
   },
   'zh-tw': {
     'compress-4k-iphone-video': {
@@ -1576,43 +1704,47 @@ const OVERRIDES: Partial<Record<LocaleCode, Partial<Record<GuideSlug, LocalizedG
       ],
     },
     'discord-10mb-video-compression': {
-      badge: '社群限制 • Discord',
-      shortTitle: 'Discord 10MB 壓縮',
-      title: 'iPhone 影片如何一鍵壓縮到 10MB 以內傳送至 Discord',
-      excerpt: '精準命中 Discord 的 10 MB 免費上傳上限，不必反覆試誤拉滑桿——選好 Discord 10 MB 預設，從分享表單直接送出。',
-      steps: [
+      "badge": "社群限制 • Discord",
+      "shortTitle": "Discord 20MB 壓縮",
+      "title": "iPhone 影片壓縮到 20MB 以內發 Discord",
+      "excerpt": "Discord 免費上傳上限已於 2026 年 8 月從 10 MB 升到 20 MB。在 ShrinkKit 設 19 MB 自訂目標，從分享選單直接傳送。",
+      "steps": [
         {
-          title: '在 ShrinkKit 或透過分享表單開啟影片',
-          body: '在「照片」中對任何影片點「分享」並選擇 ShrinkKit，或在 App 內選取。',
+          "title": "先確認你自己的上限",
+          "body": "2026 年 8 月起免費上限是每檔案 20 MB，此前是 10 MB（2026-12-27 核查）。Nitro Basic 是 50 MB，Nitro 最高 1 GB；Boost 2 級伺服器人人 50 MB、3 級 100 MB，但只在該伺服器內。Discord 表示它在試驗不同上限，你的 App 顯示什麼數，就以什麼數為準。"
         },
         {
-          title: '點選「Discord 10 MB」目標大小預設',
-          body: 'ShrinkKit 會計算最佳位元率與解析度預算，讓最終檔案穩穩落在 10 MB 以下。',
+          "title": "在 ShrinkKit 設約 19 MB 自訂目標",
+          "body": "在 ShrinkKit 或透過 iOS 分享選單開啟影片，把自訂 MB 目標設在上限下方一點——免費帳號約 19 MB。舊的 10 MB 預設仍能通過，但只用掉一半預算，白白變糊。"
         },
         {
-          title: '可選：在公開伺服器上移除 GPS',
-          body: '若要發佈到公開 Discord 頻道，請開啟「分享時移除位置」。',
+          "title": "匯出 H.264 SDR，公開伺服器去掉位置",
+          "body": "H.264 SDR 在舊 Windows 電腦和網頁瀏覽器上都能乾淨播放。發到公開場合前，開啟「分享時移除位置」。"
         },
         {
-          title: '匯出並直接上傳到 Discord',
-          body: '把壓縮後的檔案直接分享到 Discord，不需要 Nitro。',
-        },
+          "title": "讓檔案本身就低於上限",
+          "body": "2026 年 8 月起 Discord 在壓縮前就檢查大小，手機端也一樣，所以你手機上的檔案必須已經低於上限。從 ShrinkKit 匯出後直接分享到 Discord。"
+        }
       ],
-      checklist: [
-        '在 10 MB 以下留一點餘裕（ShrinkKit 會自動以約 9.5 MB 為目標）。',
-        '若朋友在舊 Windows 或網頁瀏覽器上觀看，請使用 H.264 + SDR。',
-        '在公開伺服器發佈前，先開啟「移除位置」。',
+      "checklist": [
+        "目標約 19 MB，不要正好 20 MB，免得被捨入拒絕。",
+        "上限按每個檔案算，不按每則訊息：兩個 19 MB 可以一起發。",
+        "Boost 伺服器的額外額度只在該伺服器內有效。"
       ],
-      faqs: [
+      "faqs": [
         {
-          q: '為什麼 Discord 會拒絕我 10.1 MB 的影片？',
-          a: 'Discord 對非 Nitro 帳號執行嚴格的二進位大小上限。ShrinkKit 的 10 MB 預設會略低於上限，讓上傳穩定成功。',
+          "q": "Discord 免費上限到底是 10、20 還是 25 MB？",
+          "a": "20 MB，2026 年 8 月起。此前的免費上限是 10 MB，25 MB 是更早時期的數字，兩者都還在舊指南裡流傳。本頁於 2026-12-27 複核。"
         },
         {
-          q: '可以不先打開 ShrinkKit，直接從「照片」壓縮嗎？',
-          a: '可以。直接從「照片」或「檔案」使用 ShrinkKit 的分享表單擴充功能即可。',
+          "q": "為什麼我 20.4 MB 的影片被拒絕？",
+          "a": "上限按你裝置上檔案本身的大小執行，在 Discord 可能做的任何壓縮之前。比上限低約 1 MB，上傳就能穩定通過。"
         },
-      ],
+        {
+          "q": "可以不開啟 ShrinkKit、直接從「照片」壓縮嗎？",
+          "a": "可以。直接從「照片」或「檔案」使用 ShrinkKit 的分享選單擴充，在那裡設自訂目標，再把結果分享到 Discord。"
+        }
+      ]
     },
     'email-25mb-video-compression': {
       badge: '郵件附件 • 25MB',
@@ -2165,6 +2297,49 @@ const OVERRIDES: Partial<Record<LocaleCode, Partial<Record<GuideSlug, LocalizedG
         },
       ],
     },
+    'compress-video-for-tiktok-iphone': {
+      "badge": "社群上傳 • TikTok",
+      "shortTitle": "TikTok 影片不糊",
+      "title": "iPhone 影片發 TikTok 前如何壓縮不糊",
+      "excerpt": "TikTok 會把每個上傳影片重新編碼。用 ShrinkKit 匯出 1080×1920 H.264 SDR、約 8–10 Mbps，再開啟高畫質上傳，人臉和文字都清晰。",
+      "steps": [
+        {
+          "title": "從原片開始，畫幅用 1080×1920",
+          "body": "用相機原片，不要用從別的 App 下載下來的副本——那個檔案已經被壓縮過一次，TikTok 還會再壓一次。直式 1080×1920（9:16）正好鋪滿動態；傳 4K 多半只是給 TikTok 的轉碼更多像素去丟棄。"
+        },
+        {
+          "title": "按時長定目標大小",
+          "body": "實用的起點是 1080p/30fps 約 8–10 Mbps，也就是每秒約 1–1.25 MB：30 秒約 30–38 MB，一分鐘約 60–75 MB。在 ShrinkKit 裡把這個數設為自訂 MB 目標，匯出 H.264 SDR，讓 HDR 色調映射由你完成，而不是讓平台去猜。"
+        },
+        {
+          "title": "用分割預覽看人臉、文字和運動",
+          "body": "把 3 秒分割預覽拖到最難的畫面上：人臉、螢幕文字、快速搖鏡、彩帶或水面。如果這些地方出現色塊，就調高 MB 目標——把解析度加回去很少能解決位元率不足的問題。"
+        },
+        {
+          "title": "開啟高畫質上傳再發布",
+          "body": "在 TikTok 發布頁開啟「更多選項」，啟用「允許高畫質上傳」（有些版本叫 Upload HD，名稱隨更新變化）。地點不是重點時去掉位置資訊，原片保留到貼文上線且播放正常為止。"
+        }
+      ],
+      "checklist": [
+        "TikTok 轉碼之後，1080×1920 H.264 SDR 勝過 4K HDR 上傳。",
+        "30fps 每秒預算約 1–1.25 MB，快速運動可能需要更多。",
+        "原片還在時，絕不要重發下載下來的副本。"
+      ],
+      "faqs": [
+        {
+          "q": "為什麼發到 TikTok 後變糊了？",
+          "a": "TikTok 會把每個上傳影片重新編碼成自己的播放版本，輕微變軟是正常的。明顯糊通常來自高畫質上傳開關沒開、位元率對運動量不夠，或發的是已被別的平台壓縮過的副本。"
+        },
+        {
+          "q": "傳 4K 到 TikTok 畫質會更好嗎？",
+          "a": "很少有幫助，上傳還慢得多。大多數觀眾看的是 1080p，TikTok 會用自己的編碼器把檔案縮下去。乾淨的 1080×1920 H.264 檔案讓你自己控制這次縮小和位元率。"
+        },
+        {
+          "q": "8–10 Mbps 是 TikTok 官方要求嗎？",
+          "a": "不是。TikTok 沒有公布完整的一般上傳規格，1080p/30fps 約 8–10 Mbps 是實用區間，2026-12-27 核查，並非官方數字。用分割預覽判斷自己的片子，文字或運動碎了就調高目標。"
+        }
+      ]
+    },
   },
   ja: {
     'compress-4k-iphone-video': {
@@ -2207,43 +2382,47 @@ const OVERRIDES: Partial<Record<LocaleCode, Partial<Record<GuideSlug, LocalizedG
       ],
     },
     'discord-10mb-video-compression': {
-      badge: 'SNS制限 • Discord',
-      shortTitle: 'Discord 10MB 圧縮',
-      title: 'iPhone動画をDiscordの10MB制限以下に圧縮する方法',
-      excerpt: 'Discordの無料アップロード上限10MBに一発で収めます。スライダーの試行錯誤は不要。10MBプリセットを選んで、共有シートからそのまま送信できます。',
-      steps: [
+      "badge": "SNS制限 • Discord",
+      "shortTitle": "Discord 20MB圧縮",
+      "title": "iPhone動画をDiscordの20MB以下に圧縮",
+      "excerpt": "Discordの無料上限は2026年8月に10MBから20MBへ。ShrinkKitで19MBのカスタム目標を設定し、共有シートからそのまま送信。",
+      "steps": [
         {
-          title: 'ShrinkKitまたは共有シートから動画を開く',
-          body: '写真アプリで動画の「共有」をタップしてShrinkKitを選ぶか、アプリ内で選択します。',
+          "title": "まず自分の上限を確認",
+          "body": "2026年8月から無料上限は1ファイル20MBで、それ以前は10MBでした（2026-12-27確認）。Nitro Basicは50MB、Nitroは最大1GB。ブーストレベル2のサーバーでは全員50MB、レベル3では100MBですが、そのサーバー内だけです。Discordは上限を実験中と述べており、アプリの表示が正解です。"
         },
         {
-          title: '「Discord 10MB」プリセットをタップ',
-          body: 'ShrinkKitが最適なビットレートと解像度を計算し、最終ファイルが確実に10MB未満に収まるようにします。',
+          "title": "ShrinkKitで約19MBのカスタム目標を設定",
+          "body": "ShrinkKitまたはiOS共有シートで動画を開き、上限の少し下にカスタムMB目標を設定しましょう。無料アカウントなら約19MBです。古い10MBプリセットでも通りますが、予算の半分しか使わず無駄に軟らかくなります。"
         },
         {
-          title: '任意：公開サーバー用にGPSを削除',
-          body: '公開Discordチャンネルに投稿する場合は「共有時に位置情報を削除」をオンにしましょう。',
+          "title": "H.264 SDRで書き出し、公開サーバーでは位置を外す",
+          "body": "H.264 SDRは古いWindows PCやWebブラウザでもきれいに再生できます。公開の場に投稿する前に「共有時に位置情報を削除」をオンにしましょう。"
         },
         {
-          title: '書き出してDiscordへ直接アップロード',
-          body: '圧縮したファイルをNitroなしでそのままDiscordへ共有できます。',
-        },
+          "title": "ファイル自体を上限未満に",
+          "body": "2026年8月からDiscordは圧縮前にサイズを確認し、モバイルでも同じです。スマホ上のファイル自体が上限未満でなければなりません。ShrinkKitから書き出してDiscordへ直接共有しましょう。"
+        }
       ],
-      checklist: [
-        '10MBに少し余裕を持たせましょう（ShrinkKitは自動で約9.5MBを狙います）。',
-        '友達が古いWindowsやブラウザで見る場合はH.264 + SDRがおすすめです。',
-        '公開サーバーに投稿する前に「位置情報を削除」をオンにしましょう。',
+      "checklist": [
+        "目標はちょうど20MBではなく約19MB。丸めで弾かれないためです。",
+        "上限はメッセージごとではなくファイルごと。19MBを2つ同時でも可。",
+        "ブーストサーバーの余裕はそのサーバー内だけ有効です。"
       ],
-      faqs: [
+      "faqs": [
         {
-          q: '10.1MBの動画がDiscordに拒否されるのはなぜ？',
-          a: 'DiscordはNitroなしのアカウントに厳密なバイナリ上限を適用します。ShrinkKitの10MBプリセットは上限より少し小さめを狙うため、アップロードが安定して成功します。',
+          "q": "Discordの無料上限は10MB、20MB、25MBのどれ？",
+          "a": "2026年8月から20MBです。10MBはそれ以前の無料上限、25MBはさらに前の時期の数字で、どちらも古いガイドに残っています。本ページは2026-12-27に再確認しました。"
         },
         {
-          q: 'ShrinkKitを先に開かずに写真アプリから圧縮できますか？',
-          a: 'はい。写真アプリやファイルアプリから直接、ShrinkKitの共有シート拡張機能を使えます。',
+          "q": "20.4MBの動画が弾かれたのはなぜ？",
+          "a": "上限は、Discordが行うかもしれない圧縮の前に、端末上のファイル自体のサイズで判定されます。上限より約1MB下を狙えば安定して通ります。"
         },
-      ],
+        {
+          "q": "写真アプリから直接圧縮できますか？",
+          "a": "はい。写真やファイルからShrinkKitの共有シート拡張を使い、そこでカスタム目標を設定して結果をDiscordへ共有できます。"
+        }
+      ]
     },
     'email-25mb-video-compression': {
       badge: 'メール添付 • 25MB',
@@ -2796,6 +2975,49 @@ const OVERRIDES: Partial<Record<LocaleCode, Partial<Record<GuideSlug, LocalizedG
         },
       ],
     },
+    'compress-video-for-tiktok-iphone': {
+      "badge": "SNS投稿 • TikTok",
+      "shortTitle": "TikTok動画をぼかさない",
+      "title": "iPhone動画をTikTok向けにぼかさず圧縮",
+      "excerpt": "TikTokは投稿をすべて再エンコードします。ShrinkKitで1080×1920 H.264 SDR・約8〜10Mbpsで書き出し、高画質アップロードをオンに。",
+      "steps": [
+        {
+          "title": "元動画から、1080×1920で始める",
+          "body": "他アプリからダウンロードしたコピーではなくカメラの元動画を使いましょう。そのファイルは一度圧縮済みで、TikTokがさらに圧縮します。縦1080×1920（9:16）がフィードを埋めます。4K投稿は、TikTokの再エンコードに捨てるピクセルを増やすだけになりがちです。"
+        },
+        {
+          "title": "長さから目標サイズを決める",
+          "body": "実用的な出発点は1080p/30fpsで約8〜10Mbps、つまり1秒あたり約1〜1.25MBです。30秒で約30〜38MB、1分で約60〜75MB。ShrinkKitでその値をカスタムMB目標に設定し、H.264 SDRで書き出しましょう。HDRのトーンマッピングはプラットフォーム任せにせず自分で行います。"
+        },
+        {
+          "title": "顔・文字・動きで分割プレビューを判定",
+          "body": "3秒分割プレビューを一番厳しい場面へドラッグしましょう。顔、画面上の文字、速いパン、紙吹雪や水面。ブロック状に崩れるならMB目標を上げてください。解像度を戻してもビットレート不足はまず直りません。"
+        },
+        {
+          "title": "高画質アップロードをオンにして投稿",
+          "body": "TikTokの投稿画面で「その他のオプション」を開き、「高画質アップロードを許可」を有効にしましょう（バージョンによりUpload HDと表示、名称は更新で変わります）。場所が主題でなければ位置情報を外し、投稿が公開され正しく再生されるまで元動画を残しましょう。"
+        }
+      ],
+      "checklist": [
+        "TikTokの再エンコード後は、4K HDR投稿より1080×1920 H.264 SDR。",
+        "30fpsでは1秒あたり約1〜1.25MBを目安に。速い動きは多めに。",
+        "元動画があるのにダウンロードしたコピーを再投稿しない。"
+      ],
+      "faqs": [
+        {
+          "q": "投稿後にTikTokがぼやけるのはなぜ？",
+          "a": "TikTokはすべての投稿を自社の再生用に再エンコードするため、多少の軟化は普通です。明らかなぼやけは、高画質アップロードがオフ、動きに対してビットレート不足、または他プラットフォームで圧縮済みのコピーを投稿した場合に起きます。"
+        },
+        {
+          "q": "4Kで投稿すればTikTokの画質は良くなりますか？",
+          "a": "たいてい良くならず、アップロードもずっと遅くなります。視聴者の大半は1080pで見ており、TikTokは自社エンコーダーで縮小します。きれいな1080×1920 H.264なら、その縮小とビットレートを自分で管理できます。"
+        },
+        {
+          "q": "8〜10MbpsはTikTokの公式要件ですか？",
+          "a": "いいえ。TikTokは通常投稿の完全な仕様を公表していないため、1080p/30fpsで約8〜10Mbpsは2026-12-27確認の実用範囲であり、公式数値ではありません。分割プレビューで判断し、文字や動きが崩れるなら目標を上げましょう。"
+        }
+      ]
+    },
   },
   ko: {
     'compress-4k-iphone-video': {
@@ -2838,43 +3060,47 @@ const OVERRIDES: Partial<Record<LocaleCode, Partial<Record<GuideSlug, LocalizedG
       ],
     },
     'discord-10mb-video-compression': {
-      badge: '업로드 제한 • Discord',
-      shortTitle: 'Discord 10MB 압축',
-      title: '아이폰 동영상을 Discord 10MB 이하로 맞추는 방법',
-      excerpt: 'Discord 무료 업로드 한도 10MB를 한 번에 맞추세요. 슬라이더를 이리저리 시험할 필요 없이 10MB 프리셋을 고르고 공유 시트에서 바로 보내면 됩니다.',
-      steps: [
+      "badge": "업로드 제한 • Discord",
+      "shortTitle": "Discord 20MB 압축",
+      "title": "아이폰 영상을 Discord 20MB 이하로 맞추기",
+      "excerpt": "Discord 무료 한도는 2026년 8월 10MB에서 20MB로 올랐습니다. ShrinkKit에서 19MB 맞춤 목표를 설정하고 공유 시트에서 바로 보내세요.",
+      "steps": [
         {
-          title: 'ShrinkKit 또는 공유 시트에서 동영상 열기',
-          body: '사진 앱에서 아무 동영상이나 공유를 탭하고 ShrinkKit을 선택하거나, 앱 안에서 직접 고르세요.',
+          "title": "먼저 내 한도 확인하기",
+          "body": "2026년 8월부터 무료 한도는 파일당 20MB이며 그 전에는 10MB였습니다(2026-12-27 확인). Nitro Basic은 50MB, Nitro는 최대 1GB입니다. 부스트 레벨 2 서버는 모두 50MB, 레벨 3은 100MB이지만 그 서버 안에서만 적용됩니다. Discord는 한도를 실험 중이라고 하므로 앱 표시가 정답입니다."
         },
         {
-          title: '"Discord 10MB" 프리셋 탭하기',
-          body: 'ShrinkKit이 최적의 비트레이트와 해상도를 계산해 최종 파일이 10MB 아래로 안전하게 들어가게 합니다.',
+          "title": "ShrinkKit에서 약 19MB 맞춤 목표 설정",
+          "body": "ShrinkKit 또는 iOS 공유 시트에서 영상을 열고 한도 바로 아래로 맞춤 MB 목표를 설정하세요. 무료 계정은 약 19MB입니다. 오래된 10MB 프리셋도 통과하지만 예산의 절반만 써서 괜히 부드러워집니다."
         },
         {
-          title: '선택 사항: 공개 서버용으로 GPS 제거',
-          body: '공개 Discord 채널에 올릴 때는 "공유 시 위치 제거"를 켜세요.',
+          "title": "H.264 SDR로 내보내고 공개 서버에서는 위치 제거",
+          "body": "H.264 SDR은 오래된 Windows PC와 웹 브라우저에서도 깨끗하게 재생됩니다. 공개 장소에 게시하기 전에 공유 시 위치 제거를 켜세요."
         },
         {
-          title: '내보내고 Discord에 바로 업로드',
-          body: '압축된 파일을 Nitro 없이 Discord로 바로 공유할 수 있습니다.',
-        },
+          "title": "파일 자체를 한도 아래로",
+          "body": "2026년 8월부터 Discord는 압축 전에 크기를 확인하며 모바일도 마찬가지입니다. 휴대폰의 파일 자체가 한도 아래여야 합니다. ShrinkKit에서 내보내 Discord로 바로 공유하세요."
+        }
       ],
-      checklist: [
-        '10MB 아래로 약간의 여유를 두세요(ShrinkKit은 자동으로 약 9.5MB를 목표로 합니다).',
-        '친구들이 오래된 Windows나 브라우저로 본다면 H.264 + SDR을 쓰세요.',
-        '공개 서버에 올리기 전에 "위치 제거"를 켜세요.',
+      "checklist": [
+        "목표는 정확히 20MB가 아닌 약 19MB로. 반올림으로 거부되지 않게요.",
+        "한도는 메시지가 아닌 파일당입니다. 19MB 두 개를 함께 보낼 수 있습니다.",
+        "부스트 서버의 여유는 그 서버 안에서만 유효합니다."
       ],
-      faqs: [
+      "faqs": [
         {
-          q: '왜 Discord는 10.1MB 동영상을 거부하나요?',
-          a: 'Discord는 Nitro가 없는 계정에 엄격한 이진 크기 제한을 적용합니다. ShrinkKit의 10MB 프리셋은 한도보다 살짝 아래를 노려 업로드가 안정적으로 성공합니다.',
+          "q": "Discord 무료 한도는 10MB, 20MB, 25MB 중 무엇인가요?",
+          "a": "2026년 8월부터 20MB입니다. 10MB는 그 이전 무료 한도, 25MB는 더 이른 시기의 수치이며 둘 다 오래된 가이드에 남아 있습니다. 이 페이지는 2026-12-27에 다시 확인했습니다."
         },
         {
-          q: 'ShrinkKit을 먼저 열지 않고 사진 앱에서 바로 압축할 수 있나요?',
-          a: '네. 사진 앱이나 파일 앱에서 바로 ShrinkKit의 공유 시트 확장 기능을 쓸 수 있습니다.',
+          "q": "20.4MB 영상이 거부된 이유는?",
+          "a": "한도는 Discord가 할 수도 있는 압축 전에 기기의 파일 자체 크기로 판정됩니다. 한도보다 약 1MB 아래를 노리면 안정적으로 통과합니다."
         },
-      ],
+        {
+          "q": "사진 앱에서 바로 압축할 수 있나요?",
+          "a": "네. 사진이나 파일에서 ShrinkKit 공유 시트 확장을 사용해 맞춤 목표를 설정하고 결과를 Discord로 공유하세요."
+        }
+      ]
     },
     'email-25mb-video-compression': {
       badge: '이메일 첨부 • 25MB',
@@ -3427,6 +3653,49 @@ const OVERRIDES: Partial<Record<LocaleCode, Partial<Record<GuideSlug, LocalizedG
         },
       ],
     },
+    'compress-video-for-tiktok-iphone': {
+      "badge": "소셜 업로드 • TikTok",
+      "shortTitle": "TikTok 영상 흐림 없이",
+      "title": "아이폰 영상을 TikTok용으로 흐림 없이 압축",
+      "excerpt": "TikTok은 모든 업로드를 다시 인코딩합니다. ShrinkKit에서 1080×1920 H.264 SDR 약 8~10Mbps로 내보내고 고화질 업로드를 켜세요.",
+      "steps": [
+        {
+          "title": "원본에서 1080×1920으로 시작하기",
+          "body": "다른 앱에서 내려받은 복사본이 아닌 카메라 원본을 쓰세요. 그 파일은 이미 한 번 압축됐고 TikTok이 또 압축합니다. 세로 1080×1920(9:16)이 피드를 채웁니다. 4K 업로드는 대개 TikTok 재인코딩이 버릴 픽셀만 늘립니다."
+        },
+        {
+          "title": "길이로 목표 크기 정하기",
+          "body": "실용적인 출발점은 1080p/30fps 약 8~10Mbps, 즉 초당 약 1~1.25MB입니다. 30초면 약 30~38MB, 1분이면 약 60~75MB. ShrinkKit에서 그 값을 맞춤 MB 목표로 설정하고 H.264 SDR로 내보내세요. HDR 톤 매핑은 플랫폼에 맡기지 말고 직접 하세요."
+        },
+        {
+          "title": "얼굴·텍스트·움직임으로 분할 미리보기 판단",
+          "body": "3초 분할 미리보기를 가장 힘든 장면으로 드래그하세요. 얼굴, 화면 텍스트, 빠른 팬, 색종이나 수면. 블록으로 깨지면 MB 목표를 올리세요. 해상도를 되돌려도 비트레이트 부족은 거의 해결되지 않습니다."
+        },
+        {
+          "title": "고화질 업로드를 켜고 게시하기",
+          "body": "TikTok 게시 화면에서 추가 옵션을 열고 고화질 업로드 허용을 켜세요(버전에 따라 Upload HD로 표시되며 이름은 업데이트마다 바뀝니다). 장소가 주제가 아니면 위치 정보를 제거하고, 게시물이 공개되어 제대로 재생될 때까지 원본을 보관하세요."
+        }
+      ],
+      "checklist": [
+        "TikTok 재인코딩 후에는 4K HDR 업로드보다 1080×1920 H.264 SDR.",
+        "30fps에서는 초당 약 1~1.25MB를 예산으로. 빠른 움직임은 더 필요할 수 있습니다.",
+        "원본이 있는데 내려받은 복사본을 다시 게시하지 마세요."
+      ],
+      "faqs": [
+        {
+          "q": "게시 후 TikTok이 흐려지는 이유는?",
+          "a": "TikTok은 모든 업로드를 자체 재생용으로 다시 인코딩하므로 약간 부드러워지는 것은 정상입니다. 뚜렷한 흐림은 대개 고화질 업로드가 꺼져 있거나, 움직임에 비해 비트레이트가 부족하거나, 다른 플랫폼에서 이미 압축된 복사본을 게시했을 때 생깁니다."
+        },
+        {
+          "q": "4K로 올리면 TikTok 화질이 좋아지나요?",
+          "a": "대개 그렇지 않고 업로드도 훨씬 느립니다. 대부분 시청자는 1080p로 보며 TikTok은 자체 인코더로 줄입니다. 깨끗한 1080×1920 H.264 파일이면 그 축소와 비트레이트를 직접 관리할 수 있습니다."
+        },
+        {
+          "q": "8~10Mbps는 TikTok 공식 요구 사항인가요?",
+          "a": "아니요. TikTok은 일반 업로드의 완전한 사양을 공개하지 않으므로 1080p/30fps 약 8~10Mbps는 2026-12-27 확인한 실용 범위이며 공식 수치가 아닙니다. 분할 미리보기로 판단하고 텍스트나 움직임이 깨지면 목표를 올리세요."
+        }
+      ]
+    },
   },
   es: {
     'compress-4k-iphone-video': {
@@ -3469,43 +3738,47 @@ const OVERRIDES: Partial<Record<LocaleCode, Partial<Record<GuideSlug, LocalizedG
       ],
     },
     'discord-10mb-video-compression': {
-      badge: 'Límite social • Discord',
-      shortTitle: 'Vídeo de 10 MB para Discord',
-      title: 'Comprimir vídeo para Discord por debajo de 10 MB',
-      excerpt: 'Acierta a la primera con el límite gratuito de 10 MB de Discord. Sin probar controles a ciegas: elige el ajuste de 10 MB y envíalo desde el menú Compartir.',
-      steps: [
+      "badge": "Límite social • Discord",
+      "shortTitle": "Vídeo de 20 MB para Discord",
+      "title": "Comprimir vídeo para Discord por debajo de 20 MB",
+      "excerpt": "El límite gratuito de Discord subió de 10 MB a 20 MB en agosto de 2026. Fija un objetivo de 19 MB en ShrinkKit y envía desde Compartir.",
+      "steps": [
         {
-          title: 'Abre el vídeo en ShrinkKit o desde el menú Compartir',
-          body: 'Toca Compartir en cualquier vídeo de Fotos y elige ShrinkKit, o selecciónalo dentro de la app.',
+          "title": "Conoce primero tu límite real",
+          "body": "Desde agosto de 2026 el límite gratuito es 20 MB por archivo, antes 10 MB (comprobado el 2026-12-27). Nitro Basic permite 50 MB y Nitro hasta 1 GB; un servidor Boost nivel 2 da 50 MB a todos y el nivel 3, 100 MB, solo en ese servidor. Discord dice que experimenta con los límites: si tu app muestra otro número, manda tu app."
         },
         {
-          title: 'Toca el ajuste «Discord 10 MB»',
-          body: 'ShrinkKit calcula el bitrate y la resolución óptimos para que el archivo final quede con seguridad por debajo de 10 MB.',
+          "title": "Fija en ShrinkKit un objetivo de unos 19 MB",
+          "body": "Abre el vídeo en ShrinkKit o desde el menú Compartir de iOS y fija un objetivo personalizado justo bajo tu límite: unos 19 MB en una cuenta gratuita. Un ajuste antiguo de 10 MB sigue pasando, pero gasta solo la mitad de tu presupuesto y se ve más suave sin motivo."
         },
         {
-          title: 'Opcional: quita el GPS en servidores públicos',
-          body: 'Activa «Quitar ubicación al compartir» si vas a publicar en un canal público de Discord.',
+          "title": "Exporta H.264 SDR y quita la ubicación en público",
+          "body": "El H.264 en SDR se reproduce limpio en PC Windows antiguos y navegadores. Activa Quitar ubicación al compartir antes de publicar en cualquier sitio público."
         },
         {
-          title: 'Exporta y sube directamente a Discord',
-          body: 'Comparte el archivo comprimido directamente a Discord, sin necesidad de Nitro.',
-        },
+          "title": "Sube el archivo ya por debajo del límite",
+          "body": "Desde agosto de 2026 Discord comprueba el tamaño antes de comprimir, también en el móvil, así que el archivo en tu teléfono ya debe estar bajo el límite. Exporta desde ShrinkKit y compártelo directo a Discord."
+        }
       ],
-      checklist: [
-        'Deja un pequeño margen por debajo de 10 MB (ShrinkKit apunta a ~9,5 MB automáticamente).',
-        'Usa H.264 + SDR si tus amigos ven los clips en Windows antiguo o en el navegador.',
-        'Activa «Quitar ubicación» antes de publicar en servidores públicos.',
+      "checklist": [
+        "Apunta a unos 19 MB, no exactamente 20 MB, para que el redondeo no te rechace.",
+        "El límite es por archivo, no por mensaje: dos clips de 19 MB pueden ir juntos.",
+        "El margen de un servidor Boost solo vale dentro de ese servidor."
       ],
-      faqs: [
+      "faqs": [
         {
-          q: '¿Por qué Discord rechaza mi vídeo de 10,1 MB?',
-          a: 'Discord aplica un límite binario estricto en las cuentas sin Nitro. El ajuste de 10 MB de ShrinkKit apunta un poco por debajo del tope para que la subida no falle.',
+          "q": "¿El límite gratuito de Discord es 10, 20 o 25 MB?",
+          "a": "20 MB desde agosto de 2026. Los 10 MB fueron el límite gratuito hasta entonces y los 25 MB pertenecen a un periodo anterior; ambos siguen en guías viejas. Esta página se volvió a comprobar el 2026-12-27."
         },
         {
-          q: '¿Puedo comprimir desde Fotos sin abrir ShrinkKit primero?',
-          a: 'Sí. Usa la extensión de ShrinkKit en el menú Compartir directamente desde Fotos o Archivos.',
+          "q": "¿Por qué rechazaron mi vídeo de 20,4 MB?",
+          "a": "El límite se aplica al archivo tal como está en tu dispositivo, antes de cualquier compresión que Discord pudiera hacer. Apunta unos 1 MB por debajo y la subida pasa sin problema."
         },
-      ],
+        {
+          "q": "¿Puedo comprimir desde Fotos de Apple?",
+          "a": "Sí. Usa la extensión de ShrinkKit en el menú Compartir desde Fotos o Archivos, fija allí el objetivo personalizado y comparte el resultado a Discord."
+        }
+      ]
     },
     'email-25mb-video-compression': {
       badge: 'Límite de correo • 25 MB',
@@ -4058,6 +4331,49 @@ const OVERRIDES: Partial<Record<LocaleCode, Partial<Record<GuideSlug, LocalizedG
         },
       ],
     },
+    'compress-video-for-tiktok-iphone': {
+      "badge": "Subida social • TikTok",
+      "shortTitle": "Vídeo TikTok sin borrosidad",
+      "title": "Comprimir vídeo del iPhone para TikTok sin borrosidad",
+      "excerpt": "TikTok recodifica cada subida. Exporta en ShrinkKit a 1080×1920 H.264 SDR, unos 8–10 Mbps, y activa la subida en HD.",
+      "steps": [
+        {
+          "title": "Empieza desde el original, en 1080×1920",
+          "body": "Usa el original de la cámara, no una copia descargada de otra app: ese archivo ya se comprimió una vez y TikTok lo comprimirá otra. El vertical 1080×1920 (9:16) llena el feed; subir 4K suele dar a la recodificación de TikTok más píxeles que tirar."
+        },
+        {
+          "title": "Fija el tamaño objetivo según la duración",
+          "body": "Un punto de partida práctico es unos 8–10 Mbps en 1080p/30fps, es decir, alrededor de 1–1,25 MB por segundo: unos 30–38 MB para 30 segundos y 60–75 MB para un minuto. Ponlo como objetivo personalizado en MB en ShrinkKit y exporta H.264 en SDR, para hacer tú el mapeo tonal HDR en vez de dejarlo a la plataforma."
+        },
+        {
+          "title": "Juzga la vista previa en caras, texto y movimiento",
+          "body": "Desliza la vista previa dividida de 3 segundos sobre los fotogramas más difíciles: caras, texto en pantalla, paneos rápidos, confeti o agua. Si se rompen en bloques, sube el objetivo en MB; recuperar resolución rara vez arregla un problema de bitrate."
+        },
+        {
+          "title": "Activa la subida en alta calidad y publica",
+          "body": "En la pantalla de publicación de TikTok, abre Más opciones y activa Permitir subidas en alta calidad (algunas versiones lo llaman Upload HD; el nombre cambia con las actualizaciones). Quita la ubicación si el lugar no es el tema y guarda el original hasta que la publicación esté en línea y se reproduzca bien."
+        }
+      ],
+      "checklist": [
+        "Tras la recodificación de TikTok, 1080×1920 H.264 SDR gana a subir 4K HDR.",
+        "Presupuesta unos 1–1,25 MB por segundo a 30fps; el movimiento rápido puede pedir más.",
+        "Nunca republicas una copia descargada si aún existe el original."
+      ],
+      "faqs": [
+        {
+          "q": "¿Por qué mi TikTok se ve borroso tras publicar?",
+          "a": "TikTok recodifica cada subida a sus propias versiones de reproducción, así que algo de suavizado es normal. La borrosidad clara suele venir de tener desactivada la subida en alta calidad, de poco bitrate para el movimiento o de publicar una copia que otra plataforma ya comprimió."
+        },
+        {
+          "q": "¿Subir en 4K mejora la calidad en TikTok?",
+          "a": "Rara vez, y la subida es mucho más lenta. La mayoría ve en 1080p y TikTok reduce el archivo con su propio codificador. Un archivo 1080×1920 H.264 limpio te deja controlar esa reducción y el bitrate."
+        },
+        {
+          "q": "¿Es 8–10 Mbps un requisito oficial de TikTok?",
+          "a": "No. TikTok no publica una especificación completa de subida orgánica, así que 8–10 Mbps en 1080p/30fps es un rango práctico, comprobado el 2026-12-27, no una cifra oficial. Juzga tu clip en la vista previa y sube el objetivo si el texto o el movimiento se rompen."
+        }
+      ]
+    },
   },
   de: {
     'compress-4k-iphone-video': {
@@ -4100,43 +4416,47 @@ const OVERRIDES: Partial<Record<LocaleCode, Partial<Record<GuideSlug, LocalizedG
       ],
     },
     'discord-10mb-video-compression': {
-      badge: 'Upload-Limit • Discord',
-      shortTitle: 'Discord-Video unter 10 MB',
-      title: 'Video für Discord unter 10 MB komprimieren',
-      excerpt: 'Triff das kostenlose 10-MB-Limit von Discord auf Anhieb. Kein Rätselraten mit Reglern – wähle einfach das 10-MB-Preset und sende direkt aus dem Teilen-Menü.',
-      steps: [
+      "badge": "Upload-Limit • Discord",
+      "shortTitle": "Discord-Video unter 20 MB",
+      "title": "Video für Discord unter 20 MB komprimieren",
+      "excerpt": "Discords kostenloses Limit stieg im August 2026 von 10 MB auf 20 MB. Setze in ShrinkKit ein 19-MB-Ziel und sende aus dem Teilen-Menü.",
+      "steps": [
         {
-          title: 'Öffne das Video in ShrinkKit oder über das Teilen-Menü',
-          body: 'Tippe in der Fotos-App bei einem Video auf „Teilen“ und wähle ShrinkKit – oder direkt in der App.',
+          "title": "Zuerst deine echte Grenze kennen",
+          "body": "Seit August 2026 beträgt das kostenlose Limit 20 MB pro Datei, vorher 10 MB (geprüft am 2026-12-27). Nitro Basic erlaubt 50 MB, Nitro bis 1 GB; ein Boost-Level-2-Server gibt allen 50 MB, Level 3 100 MB, nur in diesem Server. Discord sagt, es experimentiere mit Limits – zeigt deine App eine andere Zahl, gilt deine App."
         },
         {
-          title: 'Tippe auf das Preset „Discord 10 MB“',
-          body: 'ShrinkKit berechnet die optimale Bitrate und Auflösung, damit die Datei sicher unter 10 MB bleibt.',
+          "title": "In ShrinkKit ein Ziel von etwa 19 MB setzen",
+          "body": "Öffne das Video in ShrinkKit oder über das iOS-Teilen-Menü und setze eine eigene MB-Zielgröße knapp unter deiner Grenze – kostenlos etwa 19 MB. Ein altes 10-MB-Preset geht noch durch, nutzt aber nur die Hälfte deines Budgets und wirkt grundlos weicher."
         },
         {
-          title: 'Optional: GPS für öffentliche Server entfernen',
-          body: 'Aktiviere „Standort beim Teilen entfernen“, wenn du in einem öffentlichen Discord-Kanal postest.',
+          "title": "H.264 SDR exportieren, Standort öffentlich entfernen",
+          "body": "H.264 in SDR spielt auf alten Windows-PCs und in Browsern sauber ab. Aktiviere Standort beim Teilen entfernen, bevor du irgendwo öffentlich postest."
         },
         {
-          title: 'Exportieren und direkt in Discord hochladen',
-          body: 'Teile die komprimierte Datei direkt in Discord – ganz ohne Nitro.',
-        },
+          "title": "Die Datei selbst unter der Grenze hochladen",
+          "body": "Seit August 2026 prüft Discord die Größe vor der Komprimierung, auch mobil. Die Datei auf deinem Handy muss also schon unter der Grenze sein. Exportiere aus ShrinkKit und teile direkt an Discord."
+        }
       ],
-      checklist: [
-        'Etwas Puffer unter 10 MB lassen (ShrinkKit zielt automatisch auf ~9,5 MB).',
-        'H.264 + SDR nutzen, wenn Freunde die Clips auf älterem Windows oder im Browser ansehen.',
-        'Vor dem Posten in öffentlichen Servern „Standort entfernen“ aktivieren.',
+      "checklist": [
+        "Ziele auf etwa 19 MB statt exakt 20 MB, damit Rundung dich nicht ablehnt.",
+        "Das Limit gilt pro Datei, nicht pro Nachricht: zwei 19-MB-Clips dürfen zusammen.",
+        "Boost-Server-Spielraum gilt nur innerhalb dieses Servers."
       ],
-      faqs: [
+      "faqs": [
         {
-          q: 'Warum lehnt Discord mein 10,1 MB großes Video ab?',
-          a: 'Discord setzt für Konten ohne Nitro ein striktes binäres Limit durch. Das 10-MB-Preset von ShrinkKit zielt knapp darunter, damit Uploads zuverlässig klappen.',
+          "q": "Ist Discords kostenloses Limit 10, 20 oder 25 MB?",
+          "a": "20 MB seit August 2026. 10 MB war bis dahin das kostenlose Limit, 25 MB gehört zu einer früheren Phase; beides steht noch in alten Anleitungen. Diese Seite wurde am 2026-12-27 erneut geprüft."
         },
         {
-          q: 'Kann ich direkt aus der Fotos-App komprimieren, ohne ShrinkKit vorher zu öffnen?',
-          a: 'Ja. Nutze die Teilen-Erweiterung von ShrinkKit direkt aus Fotos oder Dateien.',
+          "q": "Warum wurde mein 20,4-MB-Video abgelehnt?",
+          "a": "Die Grenze wird an der Datei auf deinem Gerät geprüft, vor jeder Komprimierung, die Discord vornehmen könnte. Bleibe etwa 1 MB darunter, dann geht der Upload zuverlässig durch."
         },
-      ],
+        {
+          "q": "Kann ich aus Apple Fotos heraus komprimieren?",
+          "a": "Ja. Nutze ShrinkKits Teilen-Erweiterung direkt aus Fotos oder Dateien, setze dort die Zielgröße und teile das Ergebnis an Discord."
+        }
+      ]
     },
     'email-25mb-video-compression': {
       badge: 'E-Mail-Limit • 25 MB',
@@ -4689,6 +5009,49 @@ const OVERRIDES: Partial<Record<LocaleCode, Partial<Record<GuideSlug, LocalizedG
         },
       ],
     },
+    'compress-video-for-tiktok-iphone': {
+      "badge": "Social Upload • TikTok",
+      "shortTitle": "TikTok-Video ohne Unschärfe",
+      "title": "iPhone-Video für TikTok ohne Unschärfe komprimieren",
+      "excerpt": "TikTok kodiert jeden Upload neu. Exportiere in ShrinkKit 1080×1920 H.264 SDR mit etwa 8–10 Mbps und aktiviere HD-Uploads.",
+      "steps": [
+        {
+          "title": "Vom Original aus, in 1080×1920",
+          "body": "Nutze das Kamera-Original, keine aus einer anderen App heruntergeladene Kopie – diese Datei wurde schon einmal komprimiert, und TikTok komprimiert sie erneut. Hochkant 1080×1920 (9:16) füllt den Feed; 4K-Uploads geben der Neukodierung von TikTok meist nur mehr Pixel zum Wegwerfen."
+        },
+        {
+          "title": "Zielgröße aus der Dauer ableiten",
+          "body": "Ein praktischer Start sind etwa 8–10 Mbps bei 1080p/30fps, also rund 1–1,25 MB pro Sekunde: etwa 30–38 MB für 30 Sekunden, 60–75 MB für eine Minute. Setze das in ShrinkKit als eigene MB-Zielgröße und exportiere H.264 in SDR, damit du das HDR-Tonemapping machst statt die Plattform raten zu lassen."
+        },
+        {
+          "title": "Geteilte Vorschau an Gesichtern, Text und Bewegung prüfen",
+          "body": "Ziehe die 3-Sekunden-Vorschau über die schwierigsten Bilder: Gesichter, Text im Bild, schnelle Schwenks, Konfetti oder Wasser. Zerfallen sie in Blöcke, erhöhe die MB-Zielgröße – Auflösung zurückzuholen behebt ein Bitratenproblem selten."
+        },
+        {
+          "title": "Hochqualitäts-Uploads aktivieren, dann posten",
+          "body": "Öffne auf TikToks Post-Bildschirm Weitere Optionen und aktiviere Hochqualitäts-Uploads erlauben (manche Versionen nennen es Upload HD; der Name wandert mit Updates). Entferne den Standort, wenn der Ort nicht das Thema ist, und behalte das Original, bis der Post online ist und korrekt abspielt."
+        }
+      ],
+      "checklist": [
+        "Nach TikToks Neukodierung schlägt 1080×1920 H.264 SDR einen 4K-HDR-Upload.",
+        "Plane bei 30fps etwa 1–1,25 MB pro Sekunde ein; schnelle Bewegung braucht mehr.",
+        "Poste nie eine heruntergeladene Kopie erneut, solange das Original existiert."
+      ],
+      "faqs": [
+        {
+          "q": "Warum wirkt mein TikTok nach dem Posten unscharf?",
+          "a": "TikTok kodiert jeden Upload in eigene Wiedergabeversionen neu, etwas Weichheit ist normal. Deutliche Unschärfe kommt meist von deaktivierten Hochqualitäts-Uploads, zu wenig Bitrate für die Bewegung oder einer Kopie, die eine andere Plattform schon komprimiert hat."
+        },
+        {
+          "q": "Bringt ein 4K-Upload bessere Qualität auf TikTok?",
+          "a": "Selten, und der Upload dauert weit länger. Die meisten sehen 1080p, und TikTok verkleinert die Datei mit eigenem Encoder. Eine saubere 1080×1920-H.264-Datei lässt dich diese Verkleinerung und die Bitrate selbst steuern."
+        },
+        {
+          "q": "Sind 8–10 Mbps eine offizielle TikTok-Vorgabe?",
+          "a": "Nein. TikTok veröffentlicht keine vollständige Spezifikation für normale Uploads; 8–10 Mbps bei 1080p/30fps ist ein praktischer Bereich, geprüft am 2026-12-27, keine offizielle Zahl. Beurteile deinen Clip in der Vorschau und erhöhe das Ziel, wenn Text oder Bewegung zerfällt."
+        }
+      ]
+    },
   },
   fr: {
     'compress-4k-iphone-video': {
@@ -4698,10 +5061,47 @@ const OVERRIDES: Partial<Record<LocaleCode, Partial<Record<GuideSlug, LocalizedG
       excerpt: 'Réduisez vos enregistrements 4K/60 i/s de l\'iPhone de 70 à 85 % grâce au HEVC de VideoToolbox, en gardant netteté, date d\'origine, GPS et albums.',
     },
     'discord-10mb-video-compression': {
-      badge: 'Limite sociale • Discord',
-      shortTitle: 'Vidéo Discord de 10 Mo',
-      title: 'Compresser une vidéo pour Discord sous les 10 Mo',
-      excerpt: 'Respectez la limite gratuite de 10 Mo de Discord du premier coup : choisissez le préréglage 10 Mo et envoyez directement depuis le menu Partager.',
+      "badge": "Limite sociale • Discord",
+      "shortTitle": "Vidéo Discord de 20 Mo",
+      "title": "Compresser une vidéo pour Discord sous les 20 Mo",
+      "excerpt": "La limite gratuite Discord est passée de 10 Mo à 20 Mo en août 2026. Fixez une cible de 19 Mo dans ShrinkKit et envoyez via Partager.",
+      "steps": [
+        {
+          "title": "Connaissez d'abord votre vraie limite",
+          "body": "Depuis août 2026, la limite gratuite est de 20 Mo par fichier, contre 10 Mo avant (vérifié le 2026-12-27). Nitro Basic permet 50 Mo et Nitro jusqu'à 1 Go ; un serveur Boost niveau 2 donne 50 Mo à tous et le niveau 3, 100 Mo, dans ce serveur seulement. Discord dit expérimenter les limites : si votre app affiche un autre chiffre, c'est elle qui a raison."
+        },
+        {
+          "title": "Fixez dans ShrinkKit une cible d'environ 19 Mo",
+          "body": "Ouvrez la vidéo dans ShrinkKit ou via le menu Partager iOS et fixez une cible Mo personnalisée juste sous votre limite, environ 19 Mo en compte gratuit. Un ancien préréglage 10 Mo passe toujours, mais il ne dépense que la moitié de votre budget et paraît plus doux sans raison."
+        },
+        {
+          "title": "Exportez en H.264 SDR et retirez la localisation en public",
+          "body": "Le H.264 SDR se lit proprement sur les anciens PC Windows et les navigateurs. Activez Retirer la localisation au partage avant de publier dans un lieu public."
+        },
+        {
+          "title": "Envoyez le fichier déjà sous la limite",
+          "body": "Depuis août 2026, Discord vérifie la taille avant compression, sur mobile aussi : le fichier sur votre téléphone doit donc déjà être sous la limite. Exportez depuis ShrinkKit et partagez directement vers Discord."
+        }
+      ],
+      "checklist": [
+        "Visez environ 19 Mo, pas exactement 20 Mo, pour que l'arrondi ne vous rejette pas.",
+        "La limite est par fichier, pas par message : deux clips de 19 Mo peuvent partir ensemble.",
+        "La marge d'un serveur Boost ne vaut que dans ce serveur."
+      ],
+      "faqs": [
+        {
+          "q": "La limite gratuite Discord est-elle 10, 20 ou 25 Mo ?",
+          "a": "20 Mo depuis août 2026. Les 10 Mo étaient la limite gratuite jusque-là et les 25 Mo appartiennent à une période antérieure ; les deux traînent encore dans de vieux guides. Cette page a été revérifiée le 2026-12-27."
+        },
+        {
+          "q": "Pourquoi ma vidéo de 20,4 Mo a-t-elle été rejetée ?",
+          "a": "La limite s'applique au fichier tel qu'il est sur votre appareil, avant toute compression que Discord pourrait faire. Visez environ 1 Mo en dessous et l'envoi passe de façon fiable."
+        },
+        {
+          "q": "Puis-je compresser depuis Photos d'Apple ?",
+          "a": "Oui. Utilisez l'extension de partage ShrinkKit directement depuis Photos ou Fichiers, fixez-y la cible personnalisée et partagez le résultat vers Discord."
+        }
+      ]
     },
     'email-25mb-video-compression': {
       badge: 'Limite e-mail • 25 Mo',
@@ -4953,6 +5353,49 @@ const OVERRIDES: Partial<Record<LocaleCode, Partial<Record<GuideSlug, LocalizedG
         },
       ],
     },
+    'compress-video-for-tiktok-iphone': {
+      "badge": "Envoi social • TikTok",
+      "shortTitle": "Vidéo TikTok sans flou",
+      "title": "Compresser une vidéo iPhone pour TikTok sans flou",
+      "excerpt": "TikTok réencode chaque envoi. Exportez dans ShrinkKit en 1080×1920 H.264 SDR, environ 8–10 Mbps, et activez les envois HD.",
+      "steps": [
+        {
+          "title": "Partez de l'original, en 1080×1920",
+          "body": "Utilisez l'original de l'appareil photo, pas une copie téléchargée d'une autre app : ce fichier a déjà été compressé une fois et TikTok le compressera encore. Le vertical 1080×1920 (9:16) remplit le fil ; envoyer du 4K donne surtout au réencodage de TikTok plus de pixels à jeter."
+        },
+        {
+          "title": "Fixez la taille cible selon la durée",
+          "body": "Un point de départ pratique : environ 8–10 Mbps en 1080p/30 i/s, soit à peu près 1–1,25 Mo par seconde, environ 30–38 Mo pour 30 secondes et 60–75 Mo pour une minute. Mettez ce chiffre en cible Mo personnalisée dans ShrinkKit et exportez en H.264 SDR, pour faire vous-même la conversion tonale HDR au lieu de laisser la plateforme deviner."
+        },
+        {
+          "title": "Jugez l'aperçu partagé sur visages, texte et mouvement",
+          "body": "Faites glisser l'aperçu partagé de 3 secondes sur les images les plus difficiles : visages, texte à l'écran, panoramiques rapides, confettis ou eau. Si elles se brisent en blocs, augmentez la cible en Mo ; remettre de la résolution règle rarement un problème de débit."
+        },
+        {
+          "title": "Activez les envois haute qualité, puis publiez",
+          "body": "Sur l'écran de publication TikTok, ouvrez Plus d'options et activez Autoriser les envois haute qualité (certaines versions disent Upload HD ; le nom change selon les mises à jour). Retirez la localisation si le lieu n'est pas le sujet et gardez l'original jusqu'à ce que la publication soit en ligne et lise correctement."
+        }
+      ],
+      "checklist": [
+        "Après le réencodage TikTok, le 1080×1920 H.264 SDR bat un envoi 4K HDR.",
+        "Comptez environ 1–1,25 Mo par seconde à 30 i/s ; le mouvement rapide peut demander plus.",
+        "Ne republiez jamais une copie téléchargée si l'original existe encore."
+      ],
+      "faqs": [
+        {
+          "q": "Pourquoi mon TikTok est-il flou après publication ?",
+          "a": "TikTok réencode chaque envoi dans ses propres versions de lecture, un léger adoucissement est donc normal. Le flou net vient le plus souvent des envois haute qualité désactivés, d'un débit trop faible pour le mouvement ou d'une copie déjà compressée par une autre plateforme."
+        },
+        {
+          "q": "Envoyer en 4K améliore-t-il la qualité sur TikTok ?",
+          "a": "Rarement, et l'envoi est bien plus lent. La plupart des spectateurs regardent en 1080p et TikTok réduit le fichier avec son propre encodeur. Un fichier 1080×1920 H.264 propre vous laisse contrôler cette réduction et le débit."
+        },
+        {
+          "q": "8–10 Mbps est-il une exigence officielle de TikTok ?",
+          "a": "Non. TikTok ne publie pas de spécification complète pour les envois ordinaires : 8–10 Mbps en 1080p/30 i/s est une fourchette pratique, vérifiée le 2026-12-27, pas un chiffre officiel. Jugez votre clip dans l'aperçu et augmentez la cible si le texte ou le mouvement se brise."
+        }
+      ]
+    },
   },
   'pt-br': {
     'compress-4k-iphone-video': {
@@ -4995,43 +5438,47 @@ const OVERRIDES: Partial<Record<LocaleCode, Partial<Record<GuideSlug, LocalizedG
       ],
     },
     'discord-10mb-video-compression': {
-      badge: 'Limite social • Discord',
-      shortTitle: 'Vídeo de 10 MB para Discord',
-      title: 'Comprimir vídeo para Discord (até 10 MB)',
-      excerpt: 'Acerte o limite gratuito de 10 MB do Discord de primeira. Sem ficar testando controles: escolha o ajuste de 10 MB e envie direto pelo menu Compartilhar.',
-      steps: [
+      "badge": "Limite social • Discord",
+      "shortTitle": "Vídeo de 20 MB para Discord",
+      "title": "Comprimir vídeo para Discord (até 20 MB)",
+      "excerpt": "O limite gratuito do Discord subiu de 10 MB para 20 MB em agosto de 2026. Defina alvo de 19 MB no ShrinkKit e envie pelo Compartilhar.",
+      "steps": [
         {
-          title: 'Abra o vídeo no ShrinkKit ou pelo menu Compartilhar',
-          body: 'Toque em Compartilhar em qualquer vídeo do Fotos e escolha ShrinkKit, ou selecione dentro do app.',
+          "title": "Conheça primeiro seu limite real",
+          "body": "Desde agosto de 2026 o limite gratuito é 20 MB por arquivo, antes 10 MB (conferido em 2026-12-27). Nitro Basic permite 50 MB e Nitro até 1 GB; servidor Boost nível 2 dá 50 MB a todos e nível 3, 100 MB, só naquele servidor. O Discord diz que experimenta limites: se seu app mostra outro número, vale o app."
         },
         {
-          title: 'Toque no ajuste "Discord 10 MB"',
-          body: 'O ShrinkKit calcula o bitrate e a resolução ideais para o arquivo final ficar com segurança abaixo de 10 MB.',
+          "title": "Defina no ShrinkKit um alvo de cerca de 19 MB",
+          "body": "Abra o vídeo no ShrinkKit ou pelo menu Compartilhar do iOS e defina um alvo personalizado em MB logo abaixo do seu limite: cerca de 19 MB em conta gratuita. Um ajuste antigo de 10 MB ainda passa, mas gasta só metade do seu orçamento e fica mais suave sem motivo."
         },
         {
-          title: 'Opcional: remova o GPS em servidores públicos',
-          body: 'Ative "Remover localização ao compartilhar" se for postar em um canal público do Discord.',
+          "title": "Exporte H.264 SDR e remova localização em público",
+          "body": "H.264 em SDR reproduz limpo em PCs Windows antigos e navegadores. Ative Remover localização ao compartilhar antes de publicar em qualquer lugar público."
         },
         {
-          title: 'Exporte e envie direto para o Discord',
-          body: 'Compartilhe o arquivo comprimido direto para o Discord, sem precisar de Nitro.',
-        },
+          "title": "Envie o arquivo já abaixo do limite",
+          "body": "Desde agosto de 2026 o Discord confere o tamanho antes de comprimir, também no celular, então o arquivo no seu telefone já precisa estar abaixo do limite. Exporte do ShrinkKit e compartilhe direto para o Discord."
+        }
       ],
-      checklist: [
-        'Deixe uma folguinha abaixo de 10 MB (o ShrinkKit mira em ~9,5 MB automaticamente).',
-        'Use H.264 + SDR se seus amigos assistem aos clipes em Windows antigo ou no navegador.',
-        'Ative "Remover localização" antes de postar em servidores públicos.',
+      "checklist": [
+        "Mire cerca de 19 MB, não exatamente 20 MB, para o arredondamento não rejeitar você.",
+        "O limite é por arquivo, não por mensagem: dois clipes de 19 MB podem ir juntos.",
+        "A folga de servidor Boost só vale dentro daquele servidor."
       ],
-      faqs: [
+      "faqs": [
         {
-          q: 'Por que o Discord rejeita meu vídeo de 10,1 MB?',
-          a: 'O Discord aplica um limite binário rígido para contas sem Nitro. O ajuste de 10 MB do ShrinkKit mira um pouco abaixo do teto para o envio não falhar.',
+          "q": "O limite gratuito do Discord é 10, 20 ou 25 MB?",
+          "a": "20 MB desde agosto de 2026. Os 10 MB foram o limite gratuito até então e os 25 MB pertencem a um período anterior; ambos ainda circulam em guias velhos. Esta página foi reconferida em 2026-12-27."
         },
         {
-          q: 'Posso comprimir direto do Fotos sem abrir o ShrinkKit antes?',
-          a: 'Sim. Use a extensão de compartilhamento do ShrinkKit direto do Fotos ou do Arquivos.',
+          "q": "Por que meu vídeo de 20,4 MB foi rejeitado?",
+          "a": "O limite é aplicado ao arquivo como ele está no seu aparelho, antes de qualquer compressão que o Discord pudesse fazer. Mire cerca de 1 MB abaixo e o envio passa com segurança."
         },
-      ],
+        {
+          "q": "Posso comprimir de dentro do Fotos da Apple?",
+          "a": "Sim. Use a extensão de compartilhamento do ShrinkKit direto do Fotos ou Arquivos, defina ali o alvo personalizado e compartilhe o resultado para o Discord."
+        }
+      ]
     },
     'email-25mb-video-compression': {
       badge: 'Limite de e-mail • 25 MB',
@@ -5583,6 +6030,49 @@ const OVERRIDES: Partial<Record<LocaleCode, Partial<Record<GuideSlug, LocalizedG
           a: "Cerca de 60–100 MB, ou seja, uns 8–13 Mbps em 1080p: qualidade confortável e envio rápido. O limite de 512 MB permite bem mais, mas preenchê-lo não traz nada depois que o X recodifica o vídeo.",
         },
       ],
+    },
+    'compress-video-for-tiktok-iphone': {
+      "badge": "Envio social • TikTok",
+      "shortTitle": "Vídeo TikTok sem borrão",
+      "title": "Comprimir vídeo do iPhone para TikTok sem borrão",
+      "excerpt": "O TikTok recodifica cada envio. Exporte no ShrinkKit em 1080×1920 H.264 SDR, cerca de 8–10 Mbps, e ative os envios em HD.",
+      "steps": [
+        {
+          "title": "Comece do original, em 1080×1920",
+          "body": "Use o original da câmera, não uma cópia baixada de outro app: esse arquivo já foi comprimido uma vez e o TikTok vai comprimir de novo. O vertical 1080×1920 (9:16) preenche o feed; enviar 4K costuma só dar à recodificação do TikTok mais pixels para jogar fora."
+        },
+        {
+          "title": "Defina o tamanho-alvo pela duração",
+          "body": "Um ponto de partida prático é cerca de 8–10 Mbps em 1080p/30fps, ou seja, ao redor de 1–1,25 MB por segundo: uns 30–38 MB para 30 segundos e 60–75 MB para um minuto. Coloque isso como alvo personalizado em MB no ShrinkKit e exporte H.264 em SDR, para você fazer o mapeamento tonal HDR em vez de deixar a plataforma adivinhar."
+        },
+        {
+          "title": "Julgue a prévia dividida em rostos, texto e movimento",
+          "body": "Arraste a prévia dividida de 3 segundos sobre os quadros mais difíceis: rostos, texto na tela, panorâmicas rápidas, confete ou água. Se quebrarem em blocos, aumente o alvo em MB; devolver resolução raramente resolve problema de bitrate."
+        },
+        {
+          "title": "Ative envios em alta qualidade e publique",
+          "body": "Na tela de publicação do TikTok, abra Mais opções e ative Permitir envios em alta qualidade (algumas versões chamam de Upload HD; o nome muda entre atualizações). Remova a localização se o lugar não for o tema e guarde o original até a publicação estar no ar e reproduzindo direito."
+        }
+      ],
+      "checklist": [
+        "Depois da recodificação do TikTok, 1080×1920 H.264 SDR ganha de enviar 4K HDR.",
+        "Orce cerca de 1–1,25 MB por segundo a 30fps; movimento rápido pode pedir mais.",
+        "Nunca republice uma cópia baixada se o original ainda existe."
+      ],
+      "faqs": [
+        {
+          "q": "Por que meu TikTok fica borrado depois de publicar?",
+          "a": "O TikTok recodifica cada envio nas próprias versões de reprodução, então um leve amolecimento é normal. Borrão claro costuma vir de envios em alta qualidade desligados, bitrate baixo para o movimento ou uma cópia que outra plataforma já comprimiu."
+        },
+        {
+          "q": "Enviar em 4K melhora a qualidade no TikTok?",
+          "a": "Raramente, e o envio é bem mais lento. A maioria assiste em 1080p e o TikTok reduz o arquivo com o próprio codificador. Um arquivo 1080×1920 H.264 limpo deixa você controlar essa redução e o bitrate."
+        },
+        {
+          "q": "8–10 Mbps é exigência oficial do TikTok?",
+          "a": "Não. O TikTok não publica uma especificação completa de envio comum, então 8–10 Mbps em 1080p/30fps é uma faixa prática, conferida em 2026-12-27, não um número oficial. Julgue seu clipe na prévia e aumente o alvo se texto ou movimento quebrar."
+        }
+      ]
     },
   },
 };
