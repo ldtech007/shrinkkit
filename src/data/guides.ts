@@ -63,6 +63,7 @@ export const GUIDE_SLUGS = [
   'compress-iphone-screen-recording',
   'compress-video-for-x-twitter',
   'compress-video-for-tiktok-iphone',
+  'compress-video-for-telegram-iphone',
 ] as const;
 
 export type GuideSlug = (typeof GUIDE_SLUGS)[number];
@@ -229,46 +230,66 @@ const EN_GUIDES: GuideItem[] = [
     ],
   },
   {
-    slug: 'whatsapp-imessage-video-compression',
-    category: 'sharing',
-    badge: 'Messaging • WhatsApp',
-    shortTitle: 'WhatsApp & iMessage',
-    title: 'Compress Videos for WhatsApp & iMessage',
-    excerpt:
-      'Messaging apps aggressively crush oversized videos. Pre-compressing cleanly in ShrinkKit preserves sharper motion and faster sends on cellular data.',
-    readTime: '3 min read',
-    specPill: '1080p / Custom MB',
-    specs: [
-      { label: 'Resolution', value: '1080p / 720p' },
-      { label: 'Target Size', value: 'Custom MB or Smart' },
-      { label: 'HDR Handling', value: 'SDR Tone-Mapping' },
-      { label: 'Speed', value: 'Hardware Accelerated' },
-    ],
-    steps: [
-      {
-        title: 'Pick your video before opening WhatsApp',
-        body: 'Pre-compressing avoids WhatsApp’s harsh automatic downscaling.',
-      },
-      {
-        title: 'Choose Smart Compress or a 15–30 MB custom target',
-        body: 'Keep 1080p resolution with clean VideoToolbox bitrates.',
-      },
-      {
-        title: 'Convert HDR to SDR if sharing cross-platform',
-        body: 'Prevents washed-out colors on older Android phones.',
-      },
-    ],
-    checklist: [
-      'Use SDR tone-mapping when sending iPhone Dolby Vision clips to Android chats.',
-      'Keep clips under 16–30 MB for fast uploads on 4G/5G.',
-    ],
-    faqs: [
-      {
-        q: 'Why do iPhone videos look washed out when sent over WhatsApp?',
-        a: 'Some messaging apps strip 10-bit HDR metadata without tone-mapping. ShrinkKit’s HDR-to-SDR composition keeps skin tones and highlights natural.',
-      },
-    ],
-  },
+  "slug": "whatsapp-imessage-video-compression",
+  "category": "sharing",
+  "badge": "Messaging • WhatsApp",
+  "shortTitle": "WhatsApp & iMessage",
+  "title": "Compress iPhone Video for WhatsApp & iMessage",
+  "excerpt": "WhatsApp caps chat video at 64 MB (100 MB on fast connections) and re-encodes to 720p or 480p. Pre-compress in ShrinkKit, or send as a document up to 2 GB.",
+  "readTime": "3 min read",
+  "specPill": "Chat ≤ 64 MB • Doc ≤ 2 GB",
+  "specs": [
+    {
+      "label": "Chat Video Cap",
+      "value": "64 MB (100 MB fast)"
+    },
+    {
+      "label": "HD Quality",
+      "value": "720p"
+    },
+    {
+      "label": "As Document",
+      "value": "Up to 2 GB, unchanged"
+    },
+    {
+      "label": "Processing",
+      "value": "100% On-Device"
+    }
+  ],
+  "steps": [
+    {
+      "title": "Know WhatsApp's actual caps first",
+      "body": "WhatsApp's help pages put chat video at 64 MB on all platforms, or 100 MB at up to 720p on a faster connection and 64 MB at 480p on a slower one (checked 2026-12-29). The old 16 MB figure still circulating in guides is out of date. Status video is capped at 90 seconds."
+    },
+    {
+      "title": "Pre-compress to about 60 MB, 720p H.264 SDR",
+      "body": "Set a custom target just under 64 MB in ShrinkKit so the clip passes even on a slow connection, export 720p H.264, and convert HDR to SDR so colors do not wash out on Android. Check faces and text in the 3-second split preview before sending."
+    },
+    {
+      "title": "Or send it as a document for full quality",
+      "body": "Attach, then Document, then pick the video: WhatsApp sends the file unchanged, up to 2 GB. The recipient downloads it before watching, so use this for originals that matter and the 60 MB route for everyday chat. The same pre-compressed file also sends faster over iMessage on cellular data."
+    }
+  ],
+  "checklist": [
+    "Chat video: 64 MB cap, 100 MB on fast connections; HD means 720p.",
+    "Document route: up to 2 GB, no re-encode, download before watching.",
+    "SDR tone-mapping stops Dolby Vision clips looking washed out on Android."
+  ],
+  "faqs": [
+    {
+      "q": "Is the WhatsApp video limit 16 MB, 64 MB or 100 MB?",
+      "a": "64 MB for chat video on all platforms, rising to 100 MB at 720p on faster connections, per WhatsApp's help pages checked 2026-12-29. 16 MB was the old limit and is out of date."
+    },
+    {
+      "q": "How do I send HD video on WhatsApp?",
+      "a": "Tap the quality icon before sending and choose HD quality, or make it the default under Settings, Storage and data, Media upload quality. HD on WhatsApp means 720p; standard is 480p, and your connection still affects the result."
+    },
+    {
+      "q": "Why do iPhone videos look washed out on WhatsApp?",
+      "a": "Some messaging apps strip 10-bit HDR metadata without tone-mapping. ShrinkKit's HDR-to-SDR composition keeps skin tones and highlights natural, and sending as a document avoids re-encoding entirely."
+    }
+  ]
+},
   {
     slug: 'preserve-hdr-dolby-vision-video',
     category: 'formats',
@@ -982,6 +1003,71 @@ const EN_GUIDES: GuideItem[] = [
       }
     ]
   },
+  {
+  "slug": "compress-video-for-telegram-iphone",
+  "category": "sharing",
+  "badge": "Messaging • Telegram",
+  "shortTitle": "Telegram Video, No Blur",
+  "title": "Send iPhone Video on Telegram Without Compression",
+  "excerpt": "Telegram re-encodes videos sent as media. Compress once in ShrinkKit, then send as a file so it arrives unchanged — up to 2 GB free, 4 GB with Premium.",
+  "readTime": "3 min read",
+  "specPill": "Send as File • ≤ 2 GB",
+  "specs": [
+    {
+      "label": "Free Cap",
+      "value": "2 GB per file"
+    },
+    {
+      "label": "Premium Cap",
+      "value": "4 GB per file"
+    },
+    {
+      "label": "Sent as Media",
+      "value": "Re-encoded by Telegram"
+    },
+    {
+      "label": "Sent as File",
+      "value": "Bytes unchanged"
+    }
+  ],
+  "steps": [
+    {
+      "title": "Know the two ways Telegram sends video",
+      "body": "Sent as media from the gallery, a video plays inline in the chat but Telegram re-encodes it to a resolution and bitrate it chooses. Sent as a file, the exact bytes arrive unchanged, up to 2 GB per file on a free account or 4 GB with Premium (checked 2026-12-29) — the trade-off is the recipient downloads it before watching."
+    },
+    {
+      "title": "Compress once, to a size you pick",
+      "body": "A 4K original sent as a file keeps every pixel and every megabyte. In ShrinkKit set a custom MB target first — for example about 100–200 MB for a few minutes of 1080p — export H.264 in SDR, and check faces and text in the 3-second split preview. You choose the quality once, instead of Telegram choosing it for you."
+    },
+    {
+      "title": "Attach it as a file, not as media",
+      "body": "In the chat tap the attachment button and choose File (some versions say Send as File), then pick the compressed clip. Check the size shown matches your export before sending — if it shrank, you picked the media route."
+    },
+    {
+      "title": "Strip location before group or channel posts",
+      "body": "A file sent unchanged also keeps its metadata. Toggle Strip Location for Sharing in ShrinkKit before posting to a public group or channel, and keep the original until the recipient confirms it plays."
+    }
+  ],
+  "checklist": [
+    "Media = inline playback, Telegram re-encodes. File = unchanged, download first.",
+    "Free cap is 2 GB per file, Premium 4 GB; the limit is size, not duration.",
+    "Compress to your own MB target first so 'unchanged' does not mean 'huge'."
+  ],
+  "faqs": [
+    {
+      "q": "Why does my Telegram video look blurry?",
+      "a": "Because it was sent as media, so Telegram re-encoded it. Send the same clip as a file and the recipient gets exactly what you sent, up to 2 GB free or 4 GB with Premium. This page was checked on 2026-12-29."
+    },
+    {
+      "q": "Does sending as a file keep HDR and 4K?",
+      "a": "Yes, the file is transmitted unchanged, so resolution and HDR survive. For wide sharing, an H.264 SDR export is still safer: it plays inline everywhere once downloaded, while HDR can look washed out on older screens."
+    },
+    {
+      "q": "My video is over 2 GB. What now?",
+      "a": "Compress it under the cap with a custom MB target in ShrinkKit, split it into parts, or use a Premium account's 4 GB limit. Lowering bitrate usually beats lowering resolution for keeping text readable."
+    }
+  ]
+},
 ];
 
 const OVERRIDES: Partial<Record<LocaleCode, Partial<Record<GuideSlug, LocalizedGuideOverride>>>> = {
@@ -1103,35 +1189,44 @@ const OVERRIDES: Partial<Record<LocaleCode, Partial<Record<GuideSlug, LocalizedG
       ],
     },
     'whatsapp-imessage-video-compression': {
-      badge: '即时通讯 • WhatsApp',
-      shortTitle: 'WhatsApp 与 iMessage 压缩',
-      title: '避免社交软件二次糊化：WhatsApp 与 iMessage 视频压缩指南',
-      excerpt: '提前在本地高质量压缩并转换 SDR，大幅提升发送速度与清晰度。',
-      steps: [
-        {
-          title: '在打开 WhatsApp 之前先挑好视频',
-          body: '先压缩可以避开 WhatsApp 粗暴的自动降分辨率。',
-        },
-        {
-          title: '选择智能压缩或 15–30 MB 自定义目标',
-          body: '以干净的 VideoToolbox 码率保留 1080p 分辨率。',
-        },
-        {
-          title: '跨平台共享时把 HDR 转成 SDR',
-          body: '避免在旧 Android 手机上颜色发白。',
-        },
+      "badge": "即时通讯 • WhatsApp",
+      "shortTitle": "WhatsApp 与 iMessage 压缩",
+      "title": "为 WhatsApp 与 iMessage 压缩 iPhone 视频",
+      "excerpt": "WhatsApp 聊天视频上限 64 MB（快连接 100 MB），并重编码为 720p 或 480p。先在 ShrinkKit 压好，或以文档方式发，最高 2 GB 原样到达。",
+      "steps": [
+            {
+                  "title": "先知道 WhatsApp 的真实上限",
+                  "body": "WhatsApp 帮助页写明：聊天视频所有平台上限 64 MB；连接快时 100 MB、最高 720p，连接慢时 64 MB、480p（2026-12-29 核查）。网上流传的旧 16 MB 已过时。状态视频上限 90 秒。"
+            },
+            {
+                  "title": "预压到约 60 MB、720p H.264 SDR",
+                  "body": "在 ShrinkKit 设定略低于 64 MB 的自定义目标，慢连接也能过；导出 720p H.264，HDR 转 SDR 避免在 Android 上发白。发送前用 3 秒分屏预览看脸和文字。"
+            },
+            {
+                  "title": "要原画质就以文档方式发",
+                  "body": "附件→文档→选视频：WhatsApp 原样发送，最高 2 GB。对方要先下载才能看，所以重要原片用文档，日常聊天用约 60 MB 路线。同一压好的文件用 iMessage 在蜂窝数据下也发得更快。"
+            }
       ],
-      checklist: [
-        '把 iPhone 的 Dolby Vision 片段发到 Android 聊天时，请使用 SDR 色调映射。',
-        '把片段控制在 16–30 MB 以下，4G/5G 上传更快。',
+      "checklist": [
+            "聊天视频上限 64 MB，快连接 100 MB；HD 指 720p。",
+            "文档路线最高 2 GB、不重编码、先下载后看。",
+            "SDR 色调映射避免杜比视界片段在 Android 上发白。"
       ],
-      faqs: [
-        {
-          q: '为什么 iPhone 视频用 WhatsApp 发送后颜色会发白？',
-          a: '有些通讯软件会在不做色调映射的情况下剥离 10 位 HDR 元数据。ShrinkKit 的 HDR 转 SDR 合成能让肤色与高光保持自然。',
-        },
-      ],
-    },
+      "faqs": [
+            {
+                  "q": "WhatsApp 视频上限是 16 MB、64 MB 还是 100 MB？",
+                  "a": "聊天视频所有平台 64 MB，连接快时升到 100 MB、720p，据 2026-12-29 核查的 WhatsApp 帮助页。16 MB 是旧上限，已过时。"
+            },
+            {
+                  "q": "怎么在 WhatsApp 发 HD 视频？",
+                  "a": "发送前点画质图标选 HD，或在设置→存储和数据→媒体上传质量里设为默认。WhatsApp 的 HD 指 720p，标准是 480p，连接情况仍会影响结果。"
+            },
+            {
+                  "q": "为什么 iPhone 视频用 WhatsApp 发后发白？",
+                  "a": "有些通讯软件剥离 10 位 HDR 元数据却不做色调映射。ShrinkKit 的 HDR 转 SDR 能保住肤色与高光，以文档方式发则完全避开重编码。"
+            }
+      ]
+},
     'preserve-hdr-dolby-vision-video': {
       badge: '色彩与 HDR • 10-bit',
       shortTitle: '保留 10-bit HDR 与杜比视界',
@@ -1662,6 +1757,49 @@ const OVERRIDES: Partial<Record<LocaleCode, Partial<Record<GuideSlug, LocalizedG
         }
       ]
     },
+    'compress-video-for-telegram-iphone': {
+      "badge": "即时通讯 • Telegram",
+      "shortTitle": "Telegram 发视频不糊",
+      "title": "Telegram 发 iPhone 视频不被压缩的方法",
+      "excerpt": "以媒体方式发，Telegram 会重新编码。先在 ShrinkKit 压一次，再以文件方式发送即可原样到达：免费单文件 2 GB，Premium 4 GB。",
+      "steps": [
+            {
+                  "title": "先分清 Telegram 的两种发法",
+                  "body": "从相册以媒体方式发，视频能在聊天里直接播放，但 Telegram 会按它选的分辨率和码率重新编码。以文件方式发，字节原样到达，免费账号单文件上限 2 GB，Premium 4 GB（2026-12-29 核查）；代价是对方要先下载才能看。"
+            },
+            {
+                  "title": "先压一次，大小自己定",
+                  "body": "4K 原片以文件方式发，像素和体积都原样保留。先在 ShrinkKit 设定自定义 MB 目标，例如几分钟 1080p 压到约 100–200 MB，导出 H.264 SDR，用 3 秒分屏预览看脸和文字。画质由你定一次，而不是交给 Telegram。"
+            },
+            {
+                  "title": "以文件方式附件，不要选媒体",
+                  "body": "在聊天里点附件按钮选「文件」（有些版本叫「以文件发送」），再选压好的片段。发送前核对显示的大小与导出一致；变小了说明选错了媒体路线。"
+            },
+            {
+                  "title": "发群或频道前先去掉位置",
+                  "body": "原样发送的文件也保留元数据。发到公开群或频道前，在 ShrinkKit 打开「分享时去除位置」，原片留到对方确认能播再删。"
+            }
+      ],
+      "checklist": [
+            "媒体＝聊天内播放、Telegram 重编码；文件＝原样到达、先下载后看。",
+            "免费单文件上限 2 GB，Premium 4 GB；限制的是大小不是时长。",
+            "先压到自己的 MB 目标，「原样」才不等于「巨大」。"
+      ],
+      "faqs": [
+            {
+                  "q": "为什么 Telegram 发的视频变糊？",
+                  "a": "因为以媒体方式发送，Telegram 重新编码了。同一片段以文件方式发，对方收到的就是你发的原样，免费上限 2 GB、Premium 4 GB。本页 2026-12-29 核查。"
+            },
+            {
+                  "q": "以文件方式发能保留 HDR 和 4K 吗？",
+                  "a": "能，文件原样传输，分辨率和 HDR 都在。广泛分享时 H.264 SDR 仍更稳妥：下载后到处能播，HDR 在旧屏幕上可能发灰。"
+            },
+            {
+                  "q": "视频超过 2 GB 怎么办？",
+                  "a": "在 ShrinkKit 用自定义 MB 目标压到上限以内，或分段发送，或用 Premium 的 4 GB 上限。保文字清晰通常降码率比降分辨率好。"
+            }
+      ]
+},
   },
   'zh-tw': {
     'compress-4k-iphone-video': {
@@ -1781,35 +1919,44 @@ const OVERRIDES: Partial<Record<LocaleCode, Partial<Record<GuideSlug, LocalizedG
       ],
     },
     'whatsapp-imessage-video-compression': {
-      badge: '即時通訊 • WhatsApp',
-      shortTitle: 'WhatsApp 與 iMessage 壓縮',
-      title: '壓縮 WhatsApp 與 iMessage 影片，避免被二次糊化',
-      excerpt: '通訊軟體會粗暴地二次壓縮過大的影片。先在 ShrinkKit 裡乾淨地壓好，能保留更銳利的動態，行動網路下傳送也更快。',
-      steps: [
-        {
-          title: '在打開 WhatsApp 之前先挑好影片',
-          body: '先壓縮可以避開 WhatsApp 粗暴的自動降解析。',
-        },
-        {
-          title: '選擇智慧壓縮或 15–30 MB 自訂目標',
-          body: '以乾淨的 VideoToolbox 位元率保留 1080p 解析度。',
-        },
-        {
-          title: '跨平台分享時把 HDR 轉成 SDR',
-          body: '避免在舊 Android 手機上顏色發白。',
-        },
+      "badge": "即時通訊 • WhatsApp",
+      "shortTitle": "WhatsApp 與 iMessage 壓縮",
+      "title": "為 WhatsApp 與 iMessage 壓縮 iPhone 影片",
+      "excerpt": "WhatsApp 聊天影片上限 64 MB（快連線 100 MB），並重編碼為 720p 或 480p。先在 ShrinkKit 壓好，或以文件方式傳，最高 2 GB 原樣到達。",
+      "steps": [
+            {
+                  "title": "先知道 WhatsApp 的真實上限",
+                  "body": "WhatsApp 說明頁寫明：聊天影片所有平台上限 64 MB；連線快時 100 MB、最高 720p，連線慢時 64 MB、480p（2026-12-29 核查）。網上流傳的舊 16 MB 已過時。狀態影片上限 90 秒。"
+            },
+            {
+                  "title": "預壓到約 60 MB、720p H.264 SDR",
+                  "body": "在 ShrinkKit 設定略低於 64 MB 的自訂目標，慢連線也能過；匯出 720p H.264，HDR 轉 SDR 避免在 Android 上發白。傳送前用 3 秒分屏預覽看臉和文字。"
+            },
+            {
+                  "title": "要原畫質就以文件方式傳",
+                  "body": "附件→文件→選影片：WhatsApp 原樣傳送，最高 2 GB。對方要先下載才能看，所以重要原片用文件，日常聊天用約 60 MB 路線。同一壓好的檔案用 iMessage 在行動數據下也傳得更快。"
+            }
       ],
-      checklist: [
-        '把 iPhone 的 Dolby Vision 片段傳到 Android 聊天時，請使用 SDR 色調對映。',
-        '把片段控制在 16–30 MB 以下，4G/5G 上傳更快。',
+      "checklist": [
+            "聊天影片上限 64 MB，快連線 100 MB；HD 指 720p。",
+            "文件路線最高 2 GB、不重編碼、先下載後看。",
+            "SDR 色調映射避免杜比視界片段在 Android 上發白。"
       ],
-      faqs: [
-        {
-          q: '為什麼 iPhone 影片用 WhatsApp 傳送後顏色會發白？',
-          a: '有些通訊軟體會在不做色調對映的情況下剝除 10 位元 HDR 中繼資料。ShrinkKit 的 HDR 轉 SDR 合成能讓膚色與高光保持自然。',
-        },
-      ],
-    },
+      "faqs": [
+            {
+                  "q": "WhatsApp 影片上限是 16 MB、64 MB 還是 100 MB？",
+                  "a": "聊天影片所有平台 64 MB，連線快時升到 100 MB、720p，據 2026-12-29 核查的 WhatsApp 說明頁。16 MB 是舊上限，已過時。"
+            },
+            {
+                  "q": "怎麼在 WhatsApp 傳 HD 影片？",
+                  "a": "傳送前點畫質圖示選 HD，或在設定→儲存空間與資料→媒體上傳品質裡設為預設。WhatsApp 的 HD 指 720p，標準是 480p，連線情況仍會影響結果。"
+            },
+            {
+                  "q": "為什麼 iPhone 影片用 WhatsApp 傳後發白？",
+                  "a": "有些通訊軟體剝離 10 位元 HDR 中繼資料卻不做色調映射。ShrinkKit 的 HDR 轉 SDR 能保住膚色與高光，以文件方式傳則完全避開重編碼。"
+            }
+      ]
+},
     'preserve-hdr-dolby-vision-video': {
       badge: '色彩與 HDR • 10-bit',
       shortTitle: '保留 10-bit HDR 與杜比視界',
@@ -2340,6 +2487,49 @@ const OVERRIDES: Partial<Record<LocaleCode, Partial<Record<GuideSlug, LocalizedG
         }
       ]
     },
+    'compress-video-for-telegram-iphone': {
+      "badge": "即時通訊 • Telegram",
+      "shortTitle": "Telegram 傳影片不糊",
+      "title": "Telegram 傳 iPhone 影片不被壓縮的方法",
+      "excerpt": "以媒體方式傳，Telegram 會重新編碼。先在 ShrinkKit 壓一次，再以檔案方式傳送即可原樣到達：免費單檔 2 GB，Premium 4 GB。",
+      "steps": [
+            {
+                  "title": "先分清 Telegram 的兩種傳法",
+                  "body": "從相簿以媒體方式傳，影片能在聊天裡直接播放，但 Telegram 會按它選的解析度和位元率重新編碼。以檔案方式傳，位元組原樣到達，免費帳號單檔上限 2 GB，Premium 4 GB（2026-12-29 核查）；代價是對方要先下載才能看。"
+            },
+            {
+                  "title": "先壓一次，大小自己定",
+                  "body": "4K 原片以檔案方式傳，像素和體積都原樣保留。先在 ShrinkKit 設定自訂 MB 目標，例如幾分鐘 1080p 壓到約 100–200 MB，匯出 H.264 SDR，用 3 秒分屏預覽看臉和文字。畫質由你定一次，而不是交給 Telegram。"
+            },
+            {
+                  "title": "以檔案方式附件，不要選媒體",
+                  "body": "在聊天裡點附件按鈕選「檔案」（有些版本叫「以檔案傳送」），再選壓好的片段。傳送前核對顯示的大小與匯出一致；變小了表示選錯媒體路線。"
+            },
+            {
+                  "title": "傳群組或頻道前先去掉位置",
+                  "body": "原樣傳送的檔案也保留中繼資料。傳到公開群組或頻道前，在 ShrinkKit 打開「分享時去除位置」，原片留到對方確認能播再刪。"
+            }
+      ],
+      "checklist": [
+            "媒體＝聊天內播放、Telegram 重編碼；檔案＝原樣到達、先下載後看。",
+            "免費單檔上限 2 GB，Premium 4 GB；限制的是大小不是時長。",
+            "先壓到自己的 MB 目標，「原樣」才不等於「巨大」。"
+      ],
+      "faqs": [
+            {
+                  "q": "為什麼 Telegram 傳的影片變糊？",
+                  "a": "因為以媒體方式傳送，Telegram 重新編碼了。同一片段以檔案方式傳，對方收到的就是你傳的原樣，免費上限 2 GB、Premium 4 GB。本頁 2026-12-29 核查。"
+            },
+            {
+                  "q": "以檔案方式傳能保留 HDR 和 4K 嗎？",
+                  "a": "能，檔案原樣傳輸，解析度和 HDR 都在。廣泛分享時 H.264 SDR 仍更穩妥：下載後到處能播，HDR 在舊螢幕上可能發灰。"
+            },
+            {
+                  "q": "影片超過 2 GB 怎麼辦？",
+                  "a": "在 ShrinkKit 用自訂 MB 目標壓到上限以內，或分段傳送，或用 Premium 的 4 GB 上限。保文字清晰通常降位元率比降解析度好。"
+            }
+      ]
+},
   },
   ja: {
     'compress-4k-iphone-video': {
@@ -2459,35 +2649,44 @@ const OVERRIDES: Partial<Record<LocaleCode, Partial<Record<GuideSlug, LocalizedG
       ],
     },
     'whatsapp-imessage-video-compression': {
-      badge: 'メッセージ • WhatsApp',
-      shortTitle: 'WhatsApp・iMessage向け圧縮',
-      title: 'WhatsApp・iMessage向けに動画を圧縮する方法',
-      excerpt: 'メッセージアプリは大きな動画を強引に圧縮してしまいます。先にShrinkKitできれいに圧縮しておけば、動きはシャープなまま、モバイル回線でも速く送れます。',
-      steps: [
-        {
-          title: 'WhatsAppを開く前に動画を選ぶ',
-          body: '先に圧縮しておくことで、WhatsAppの強引な自動ダウンスケールを回避できます。',
-        },
-        {
-          title: 'スマート圧縮か15〜30MBのカスタム指定を選ぶ',
-          body: 'VideoToolboxのクリーンなビットレートで1080p解像度を維持します。',
-        },
-        {
-          title: '他プラットフォームへ送る場合はHDRをSDRに変換',
-          body: '古いAndroidスマホで色が白っぽくなるのを防ぎます。',
-        },
+      "badge": "メッセージ • WhatsApp",
+      "shortTitle": "WhatsAppとiMessage圧縮",
+      "title": "WhatsAppとiMessage用にiPhone動画を圧縮",
+      "excerpt": "WhatsAppのチャット動画上限は64 MB（高速接続で100 MB）、720pまたは480pに再エンコードされます。ShrinkKitで事前圧縮するか、ドキュメントで最大2 GBそのまま送れます。",
+      "steps": [
+            {
+                  "title": "まずWhatsAppの実際の上限を知る",
+                  "body": "WhatsAppのヘルプでは、チャット動画は全プラットフォーム64 MBまで、高速接続では100 MB・最大720p、低速では64 MB・480pです（2026-12-29確認）。古い16 MBという数字は期限切れです。ステータス動画は90秒まで。"
+            },
+            {
+                  "title": "約60 MB、720p H.264 SDRに事前圧縮",
+                  "body": "ShrinkKitで64 MBを少し下回るカスタム目標を設定すれば低速接続でも通ります。720p H.264で書き出し、HDRはSDRに変換してAndroidでの色あせを防ぎ、送信前に3秒分割プレビューで顔と文字を確認しましょう。"
+            },
+            {
+                  "title": "原画質ならドキュメントとして送る",
+                  "body": "添付→ドキュメント→動画を選択：WhatsAppは最大2 GBまでそのまま送ります。相手はダウンロードしてから見るので、大事な元動画はドキュメント、日常のチャットは約60 MB経路が向きます。同じ圧縮ファイルはiMessageでもモバイル回線で速く送れます。"
+            }
       ],
-      checklist: [
-        'iPhoneのDolby VisionクリップをAndroidのチャットへ送るときは、HDR→SDR変換を使いましょう。',
-        '4G/5Gで速く送るなら、クリップは16〜30MB以下に収めるのが目安です。',
+      "checklist": [
+            "チャット動画上限64 MB、高速接続で100 MB。HDは720pのこと。",
+            "ドキュメント経路は最大2 GB、再エンコードなし、先にダウンロード。",
+            "SDRトーンマッピングでDolby Visionの色あせを防ぎます。"
       ],
-      faqs: [
-        {
-          q: 'WhatsAppで送るとiPhone動画の色が白っぽくなるのはなぜ？',
-          a: '一部のメッセージアプリは10ビットHDRメタデータをトーンマッピングなしで破棄します。ShrinkKitのHDR→SDR合成なら、肌色もハイライトも自然なままです。',
-        },
-      ],
-    },
+      "faqs": [
+            {
+                  "q": "WhatsApp動画の上限は16 MB、64 MB、100 MBのどれ？",
+                  "a": "チャット動画は全プラットフォーム64 MB、高速接続では100 MB・720pまで（2026-12-29確認のWhatsAppヘルプ）。16 MBは古い上限で期限切れです。"
+            },
+            {
+                  "q": "WhatsAppでHD動画を送るには？",
+                  "a": "送信前に画質アイコンを押してHDを選ぶか、設定→ストレージとデータ→メディアのアップロード画質で既定にします。WhatsAppのHDは720p、標準は480pで、接続状況も結果に影響します。"
+            },
+            {
+                  "q": "iPhone動画がWhatsAppで色あせて見えるのはなぜ？",
+                  "a": "一部のメッセージアプリは10ビットHDRメタデータをトーンマッピングなしで剥がします。ShrinkKitのHDR→SDR変換は肌色とハイライトを自然に保ち、ドキュメント送信なら再エンコード自体を避けられます。"
+            }
+      ]
+},
     'preserve-hdr-dolby-vision-video': {
       badge: 'HDR・色再現 • 10-bit',
       shortTitle: '10-bit HDRを保持',
@@ -3018,6 +3217,49 @@ const OVERRIDES: Partial<Record<LocaleCode, Partial<Record<GuideSlug, LocalizedG
         }
       ]
     },
+    'compress-video-for-telegram-iphone': {
+      "badge": "メッセージ • Telegram",
+      "shortTitle": "Telegram 動画を劣化なしで",
+      "title": "TelegramでiPhone動画を圧縮なしで送る方法",
+      "excerpt": "メディアとして送るとTelegramが再エンコードします。ShrinkKitで一度圧縮し、ファイルとして送ればそのまま届きます。無料2 GB、Premium 4 GBまで。",
+      "steps": [
+            {
+                  "title": "Telegramの2つの送り方を知る",
+                  "body": "ギャラリーからメディアとして送るとチャット内で再生できますが、Telegramが選んだ解像度とビットレートで再エンコードされます。ファイルとして送ればバイト列がそのまま届き、上限は無料アカウントで1ファイル2 GB、Premiumで4 GBです（2026-12-29確認）。代わりに相手はダウンロードしてから見ます。"
+            },
+            {
+                  "title": "一度だけ、自分で決めたサイズに圧縮",
+                  "body": "4Kの元動画をファイルで送れば画素も容量もそのままです。先にShrinkKitでカスタムMB目標を設定し、例えば数分の1080pを約100–200 MBに、H.264 SDRで書き出して、3秒分割プレビューで顔と文字を確認しましょう。画質はTelegramではなくあなたが決めます。"
+            },
+            {
+                  "title": "メディアではなくファイルとして添付",
+                  "body": "チャットで添付ボタンを押し「ファイル」（バージョンにより「ファイルとして送信」）を選んで、圧縮したクリップを選びます。送信前に表示サイズが書き出しと一致するか確認を。小さくなっていたらメディア経路を選んでいます。"
+            },
+            {
+                  "title": "グループやチャンネル投稿前に位置情報を削除",
+                  "body": "そのまま送るファイルはメタデータも保持します。公開グループやチャンネルへ投稿する前にShrinkKitで「共有時に位置情報を削除」をオンにし、相手の再生確認まで元動画を残しましょう。"
+            }
+      ],
+      "checklist": [
+            "メディア＝チャット内再生・Telegramが再エンコード。ファイル＝そのまま・先にダウンロード。",
+            "無料上限は1ファイル2 GB、Premiumは4 GB。制限は長さではなくサイズです。",
+            "先に自分のMB目標へ圧縮すれば「そのまま」が「巨大」になりません。"
+      ],
+      "faqs": [
+            {
+                  "q": "Telegramの動画がぼやけるのはなぜ？",
+                  "a": "メディアとして送られ、Telegramが再エンコードしたためです。同じクリップをファイルとして送れば、無料2 GB・Premium 4 GBまで送ったそのままが届きます。本ページは2026-12-29確認。"
+            },
+            {
+                  "q": "ファイル送信でHDRと4Kは残りますか？",
+                  "a": "はい、ファイルはそのまま転送されるので解像度もHDRも残ります。広く共有するならH.264 SDRが無難です。ダウンロード後にどこでも再生でき、HDRは古い画面で色あせて見えることがあります。"
+            },
+            {
+                  "q": "動画が2 GBを超えたら？",
+                  "a": "ShrinkKitのカスタムMB目標で上限以下に圧縮するか、分割するか、Premiumの4 GB上限を使いましょう。文字の読みやすさには解像度よりビットレートを下げる方が効きます。"
+            }
+      ]
+},
   },
   ko: {
     'compress-4k-iphone-video': {
@@ -3137,35 +3379,44 @@ const OVERRIDES: Partial<Record<LocaleCode, Partial<Record<GuideSlug, LocalizedG
       ],
     },
     'whatsapp-imessage-video-compression': {
-      badge: '메시징 • WhatsApp',
-      shortTitle: 'WhatsApp·iMessage 압축',
-      title: 'WhatsApp·iMessage용 동영상 압축하는 방법',
-      excerpt: '메시징 앱은 큰 동영상을 가차 없이 뭉개 버립니다. ShrinkKit에서 먼저 깔끔하게 압축하면 움직임은 더 선명하게, 전송은 모바일 데이터에서도 더 빠르게 됩니다.',
-      steps: [
-        {
-          title: 'WhatsApp을 열기 전에 동영상 고르기',
-          body: '미리 압축하면 WhatsApp의 가혹한 자동 축소를 피할 수 있습니다.',
-        },
-        {
-          title: '스마트 압축 또는 15~30MB 맞춤 목표 선택',
-          body: 'VideoToolbox의 깨끗한 비트레이트로 1080p 해상도를 유지하세요.',
-        },
-        {
-          title: '플랫폼 간 공유 시 HDR을 SDR로 변환',
-          body: '오래된 Android 휴대폰에서 색이 바래 보이는 현상을 막아 줍니다.',
-        },
+      "badge": "메시징 • WhatsApp",
+      "shortTitle": "WhatsApp·iMessage 압축",
+      "title": "WhatsApp과 iMessage용 iPhone 동영상 압축",
+      "excerpt": "WhatsApp 채팅 동영상 한도는 64 MB(빠른 연결 100 MB)이며 720p나 480p로 다시 인코딩됩니다. ShrinkKit에서 미리 압축하거나 문서로 최대 2 GB 그대로 보내세요.",
+      "steps": [
+            {
+                  "title": "먼저 WhatsApp의 실제 한도 알기",
+                  "body": "WhatsApp 도움말 기준 채팅 동영상은 모든 플랫폼 64 MB까지, 빠른 연결에서는 100 MB·최대 720p, 느린 연결에서는 64 MB·480p입니다(2026-12-29 확인). 오래된 16 MB 수치는 지났습니다. 상태 동영상은 90초까지입니다."
+            },
+            {
+                  "title": "약 60 MB, 720p H.264 SDR로 미리 압축",
+                  "body": "ShrinkKit에서 64 MB보다 조금 낮은 사용자 지정 목표를 정하면 느린 연결에서도 통과합니다. 720p H.264로 내보내고 HDR은 SDR로 바꿔 Android에서 뿌옇게 되는 것을 막으며, 보내기 전 3초 분할 미리보기로 얼굴과 글자를 확인하세요."
+            },
+            {
+                  "title": "원화질이면 문서로 보내기",
+                  "body": "첨부→문서→동영상 선택: WhatsApp이 최대 2 GB까지 그대로 보냅니다. 받는 사람이 다운로드한 뒤 봐야 하므로 중요한 원본은 문서, 일상 채팅은 약 60 MB 경로가 맞습니다. 같은 압축 파일은 iMessage에서도 셀룰러에서 더 빨리 갑니다."
+            }
       ],
-      checklist: [
-        '아이폰 Dolby Vision 클립을 Android 채팅으로 보낼 때는 HDR→SDR 변환을 쓰세요.',
-        '4G/5G에서 빠르게 올리려면 클립을 16~30MB 아래로 유지하세요.',
+      "checklist": [
+            "채팅 동영상 한도 64 MB, 빠른 연결 100 MB. HD는 720p입니다.",
+            "문서 경로는 최대 2 GB, 재인코딩 없음, 먼저 다운로드.",
+            "SDR 톤 매핑으로 Dolby Vision이 Android에서 뿌옇게 되는 것을 막습니다."
       ],
-      faqs: [
-        {
-          q: 'WhatsApp으로 보내면 아이폰 동영상 색이 왜 바래 보이나요?',
-          a: '일부 메시징 앱은 톤 매핑 없이 10비트 HDR 메타데이터를 버립니다. ShrinkKit의 HDR→SDR 합성은 피부 톤과 하이라이트를 자연스럽게 유지합니다.',
-        },
-      ],
-    },
+      "faqs": [
+            {
+                  "q": "WhatsApp 동영상 한도는 16 MB, 64 MB, 100 MB 중 무엇인가요?",
+                  "a": "채팅 동영상은 모든 플랫폼 64 MB, 빠른 연결에서는 100 MB·720p까지입니다(2026-12-29 확인한 WhatsApp 도움말). 16 MB는 옛 한도로 지났습니다."
+            },
+            {
+                  "q": "WhatsApp에서 HD 동영상을 보내려면?",
+                  "a": "보내기 전 화질 아이콘을 눌러 HD를 고르거나, 설정→저장공간 및 데이터→미디어 업로드 화질에서 기본값으로 정하세요. WhatsApp의 HD는 720p, 표준은 480p이며 연결 상태도 결과에 영향을 줍니다."
+            },
+            {
+                  "q": "iPhone 동영상이 WhatsApp에서 뿌옇게 보이는 이유는?",
+                  "a": "일부 메시징 앱은 톤 매핑 없이 10비트 HDR 메타데이터를 떼어 냅니다. ShrinkKit의 HDR→SDR 변환은 피부톤과 하이라이트를 자연스럽게 유지하고, 문서로 보내면 재인코딩 자체를 피할 수 있습니다."
+            }
+      ]
+},
     'preserve-hdr-dolby-vision-video': {
       badge: 'HDR 색상 • 10-bit',
       shortTitle: '10-bit HDR 유지',
@@ -3696,6 +3947,49 @@ const OVERRIDES: Partial<Record<LocaleCode, Partial<Record<GuideSlug, LocalizedG
         }
       ]
     },
+    'compress-video-for-telegram-iphone': {
+      "badge": "메시징 • Telegram",
+      "shortTitle": "Telegram 동영상 무압축 전송",
+      "title": "Telegram으로 iPhone 동영상 압축 없이 보내는 법",
+      "excerpt": "미디어로 보내면 Telegram이 다시 인코딩합니다. ShrinkKit에서 한 번 압축한 뒤 파일로 보내면 그대로 도착합니다. 무료 2 GB, Premium 4 GB까지.",
+      "steps": [
+            {
+                  "title": "Telegram의 두 가지 전송 방식 알기",
+                  "body": "갤러리에서 미디어로 보내면 채팅 안에서 바로 재생되지만 Telegram이 고른 해상도와 비트레이트로 다시 인코딩됩니다. 파일로 보내면 바이트가 그대로 도착하며, 한도는 무료 계정 파일당 2 GB, Premium 4 GB입니다(2026-12-29 확인). 대신 받는 사람이 다운로드한 뒤 봐야 합니다."
+            },
+            {
+                  "title": "한 번만, 원하는 크기로 압축하기",
+                  "body": "4K 원본을 파일로 보내면 화소도 용량도 그대로입니다. 먼저 ShrinkKit에서 사용자 지정 MB 목표를 정해, 예를 들어 몇 분짜리 1080p를 약 100–200 MB로 H.264 SDR 내보내고 3초 분할 미리보기로 얼굴과 글자를 확인하세요. 화질은 Telegram이 아니라 당신이 정합니다."
+            },
+            {
+                  "title": "미디어가 아닌 파일로 첨부하기",
+                  "body": "채팅에서 첨부 버튼을 눌러 '파일'(버전에 따라 '파일로 보내기')을 고르고 압축한 클립을 선택하세요. 보내기 전 표시된 크기가 내보낸 파일과 같은지 확인하세요. 작아졌다면 미디어 경로를 고른 것입니다."
+            },
+            {
+                  "title": "그룹·채널 게시 전 위치 정보 지우기",
+                  "body": "그대로 전송되는 파일은 메타데이터도 유지합니다. 공개 그룹이나 채널에 올리기 전 ShrinkKit에서 '공유 시 위치 제거'를 켜고, 상대가 재생을 확인할 때까지 원본을 남겨 두세요."
+            }
+      ],
+      "checklist": [
+            "미디어 = 채팅 내 재생, Telegram 재인코딩. 파일 = 그대로 도착, 먼저 다운로드.",
+            "무료 한도는 파일당 2 GB, Premium 4 GB. 제한은 길이가 아니라 크기입니다.",
+            "먼저 내 MB 목표로 압축하면 '그대로'가 '거대함'이 되지 않습니다."
+      ],
+      "faqs": [
+            {
+                  "q": "Telegram 동영상이 흐릿해지는 이유는?",
+                  "a": "미디어로 보내 Telegram이 다시 인코딩했기 때문입니다. 같은 클립을 파일로 보내면 무료 2 GB, Premium 4 GB까지 보낸 그대로 도착합니다. 이 페이지는 2026-12-29에 확인했습니다."
+            },
+            {
+                  "q": "파일로 보내면 HDR과 4K가 유지되나요?",
+                  "a": "네, 파일이 그대로 전송되므로 해상도와 HDR이 유지됩니다. 널리 공유할 때는 H.264 SDR이 더 안전합니다. 다운로드 후 어디서나 재생되고, HDR은 오래된 화면에서 뿌옇게 보일 수 있습니다."
+            },
+            {
+                  "q": "동영상이 2 GB를 넘으면요?",
+                  "a": "ShrinkKit 사용자 지정 MB 목표로 한도 아래로 압축하거나, 나눠 보내거나, Premium의 4 GB 한도를 쓰세요. 글자 가독성에는 해상도보다 비트레이트를 낮추는 편이 낫습니다."
+            }
+      ]
+},
   },
   es: {
     'compress-4k-iphone-video': {
@@ -3815,35 +4109,44 @@ const OVERRIDES: Partial<Record<LocaleCode, Partial<Record<GuideSlug, LocalizedG
       ],
     },
     'whatsapp-imessage-video-compression': {
-      badge: 'Mensajería • WhatsApp',
-      shortTitle: 'WhatsApp e iMessage',
-      title: 'Comprimir vídeos para WhatsApp e iMessage',
-      excerpt: 'Las apps de mensajería destrozan los vídeos grandes al comprimirlos. Si comprimes antes en ShrinkKit, el movimiento se ve más nítido y el envío va más rápido.',
-      steps: [
-        {
-          title: 'Elige el vídeo antes de abrir WhatsApp',
-          body: 'Comprimirlo antes evita la agresiva reducción automática de WhatsApp.',
-        },
-        {
-          title: 'Elige Compresión inteligente o un objetivo de 15–30 MB',
-          body: 'Mantén la resolución 1080p con bitrates limpios de VideoToolbox.',
-        },
-        {
-          title: 'Convierte HDR a SDR si compartes entre plataformas',
-          body: 'Evita los colores lavados en móviles Android antiguos.',
-        },
+      "badge": "Mensajería • WhatsApp",
+      "shortTitle": "Comprimir para WhatsApp",
+      "title": "Comprimir vídeo de iPhone para WhatsApp e iMessage",
+      "excerpt": "WhatsApp limita el chat a 64 MB (100 MB rápido) y recodifica a 720p o 480p. Precomprime en ShrinkKit o envía como documento hasta 2 GB.",
+      "steps": [
+            {
+                  "title": "Conoce primero los límites reales de WhatsApp",
+                  "body": "La ayuda de WhatsApp pone el vídeo de chat en 64 MB en todas las plataformas, o 100 MB hasta 720p con conexión rápida y 64 MB a 480p con conexión lenta (comprobado el 2026-12-29). La cifra antigua de 16 MB ya no vale. El vídeo de estado dura como máximo 90 segundos."
+            },
+            {
+                  "title": "Precomprime a unos 60 MB, 720p H.264 SDR",
+                  "body": "Fija en ShrinkKit un objetivo personalizado justo bajo 64 MB para pasar incluso con conexión lenta, exporta 720p H.264 y convierte HDR a SDR para que no se lave en Android. Revisa caras y texto en la vista previa dividida de 3 segundos."
+            },
+            {
+                  "title": "O envíalo como documento para calidad total",
+                  "body": "Adjuntar, luego Documento, y elige el vídeo: WhatsApp lo envía intacto, hasta 2 GB. El destinatario lo descarga antes de verlo, así que usa documento para originales importantes y la ruta de unos 60 MB para el chat diario. El mismo archivo también va más rápido por iMessage con datos móviles."
+            }
       ],
-      checklist: [
-        'Usa la conversión HDR a SDR al enviar clips Dolby Vision del iPhone a chats de Android.',
-        'Mantén los clips por debajo de 16–30 MB para subir rápido con 4G/5G.',
+      "checklist": [
+            "Vídeo de chat: límite 64 MB, 100 MB con conexión rápida; HD significa 720p.",
+            "Ruta documento: hasta 2 GB, sin recodificar, descarga antes de ver.",
+            "El mapeo de tonos SDR evita que Dolby Vision se lave en Android."
       ],
-      faqs: [
-        {
-          q: '¿Por qué los vídeos del iPhone se ven lavados en WhatsApp?',
-          a: 'Algunas apps eliminan los metadatos HDR de 10 bits sin mapeo de tonos. La conversión HDR a SDR de ShrinkKit mantiene naturales los tonos de piel y las luces.',
-        },
-      ],
-    },
+      "faqs": [
+            {
+                  "q": "¿El límite de WhatsApp es 16 MB, 64 MB o 100 MB?",
+                  "a": "64 MB para vídeo de chat en todas las plataformas, subiendo a 100 MB a 720p con conexiones rápidas, según la ayuda de WhatsApp comprobada el 2026-12-29. 16 MB era el límite antiguo."
+            },
+            {
+                  "q": "¿Cómo envío vídeo HD en WhatsApp?",
+                  "a": "Toca el icono de calidad antes de enviar y elige HD, o déjalo por defecto en Ajustes, Almacenamiento y datos, Calidad de subida de medios. HD en WhatsApp es 720p; estándar, 480p, y la conexión sigue influyendo."
+            },
+            {
+                  "q": "¿Por qué el vídeo de iPhone se lava en WhatsApp?",
+                  "a": "Algunas apps quitan los metadatos HDR de 10 bits sin mapeo de tonos. La conversión HDR a SDR de ShrinkKit mantiene naturales piel y luces, y enviar como documento evita recodificar."
+            }
+      ]
+},
     'preserve-hdr-dolby-vision-video': {
       badge: 'Color y HDR • 10 bits',
       shortTitle: 'Conservar HDR de 10 bits',
@@ -4374,6 +4677,49 @@ const OVERRIDES: Partial<Record<LocaleCode, Partial<Record<GuideSlug, LocalizedG
         }
       ]
     },
+    'compress-video-for-telegram-iphone': {
+      "badge": "Mensajería • Telegram",
+      "shortTitle": "Vídeo en Telegram sin blur",
+      "title": "Enviar vídeo de iPhone por Telegram sin compresión",
+      "excerpt": "Telegram recodifica el vídeo multimedia. Comprime en ShrinkKit y envíalo como archivo: llega intacto, hasta 2 GB gratis y 4 GB con Premium.",
+      "steps": [
+            {
+                  "title": "Conoce las dos formas de enviar en Telegram",
+                  "body": "Como multimedia desde la galería, el vídeo se reproduce en el chat pero Telegram lo recodifica con la resolución y el bitrate que elige. Como archivo, los bytes llegan intactos, hasta 2 GB por archivo gratis o 4 GB con Premium (comprobado el 2026-12-29); a cambio, el destinatario lo descarga antes de verlo."
+            },
+            {
+                  "title": "Comprime una vez, al tamaño que tú elijas",
+                  "body": "Un original 4K enviado como archivo conserva cada píxel y cada megabyte. Fija antes un objetivo personalizado en MB en ShrinkKit —por ejemplo unos 100–200 MB para unos minutos de 1080p—, exporta H.264 en SDR y revisa caras y texto en la vista previa dividida de 3 segundos."
+            },
+            {
+                  "title": "Adjúntalo como archivo, no como multimedia",
+                  "body": "En el chat toca el botón de adjuntar y elige Archivo (algunas versiones dicen Enviar como archivo), luego el clip comprimido. Comprueba que el tamaño mostrado coincide con tu exportación; si se redujo, elegiste la ruta multimedia."
+            },
+            {
+                  "title": "Quita la ubicación antes de grupos o canales",
+                  "body": "Un archivo intacto también conserva sus metadatos. Activa Quitar ubicación al compartir en ShrinkKit antes de publicar en un grupo o canal público, y guarda el original hasta que confirmen que se reproduce."
+            }
+      ],
+      "checklist": [
+            "Multimedia = reproducción en el chat, Telegram recodifica. Archivo = intacto, descarga primero.",
+            "Límite gratis: 2 GB por archivo; Premium: 4 GB. Limita el tamaño, no la duración.",
+            "Comprime antes a tu objetivo en MB para que «intacto» no signifique «enorme»."
+      ],
+      "faqs": [
+            {
+                  "q": "¿Por qué mi vídeo de Telegram se ve borroso?",
+                  "a": "Porque se envió como multimedia y Telegram lo recodificó. Envíalo como archivo y el destinatario recibe exactamente lo que enviaste, hasta 2 GB gratis o 4 GB con Premium. Página comprobada el 2026-12-29."
+            },
+            {
+                  "q": "¿Enviar como archivo conserva HDR y 4K?",
+                  "a": "Sí, el archivo se transmite intacto, así que resolución y HDR se conservan. Para compartir ampliamente, H.264 SDR sigue siendo más seguro: se reproduce en todas partes tras descargarlo y el HDR puede verse lavado en pantallas antiguas."
+            },
+            {
+                  "q": "Mi vídeo supera 2 GB. ¿Qué hago?",
+                  "a": "Comprímelo bajo el límite con un objetivo personalizado en MB en ShrinkKit, divídelo en partes o usa el límite de 4 GB de Premium. Bajar el bitrate suele conservar mejor el texto que bajar la resolución."
+            }
+      ]
+},
   },
   de: {
     'compress-4k-iphone-video': {
@@ -4493,35 +4839,44 @@ const OVERRIDES: Partial<Record<LocaleCode, Partial<Record<GuideSlug, LocalizedG
       ],
     },
     'whatsapp-imessage-video-compression': {
-      badge: 'Messenger • WhatsApp',
-      shortTitle: 'WhatsApp & iMessage',
-      title: 'Videos für WhatsApp & iMessage komprimieren',
-      excerpt: 'Messenger verkleinern große Videos gnadenlos. Wer vorher sauber in ShrinkKit komprimiert, behält schärfere Bewegungen und sendet über Mobilfunk schneller.',
-      steps: [
-        {
-          title: 'Wähle dein Video aus, bevor du WhatsApp öffnest',
-          body: 'Vorheriges Komprimieren umgeht die harte automatische Verkleinerung von WhatsApp.',
-        },
-        {
-          title: 'Smart Compress oder 15–30 MB als Ziel wählen',
-          body: 'Behalte 1080p-Auflösung mit sauberen VideoToolbox-Bitraten.',
-        },
-        {
-          title: 'HDR in SDR umwandeln, wenn du plattformübergreifend teilst',
-          body: 'Verhindert ausgewaschene Farben auf älteren Android-Handys.',
-        },
+      "badge": "Messaging • WhatsApp",
+      "shortTitle": "Für WhatsApp komprimieren",
+      "title": "iPhone-Video für WhatsApp und iMessage komprimieren",
+      "excerpt": "WhatsApp: Chat-Video max. 64 MB (schnell 100 MB), neu kodiert auf 720p/480p. In ShrinkKit vorkomprimieren oder als Dokument bis 2 GB senden.",
+      "steps": [
+            {
+                  "title": "Zuerst WhatsApps echte Limits kennen",
+                  "body": "WhatsApps Hilfe nennt 64 MB für Chat-Video auf allen Plattformen, oder 100 MB bis 720p bei schneller und 64 MB bei 480p bei langsamer Verbindung (geprüft am 2026-12-29). Die alte 16-MB-Zahl ist überholt. Status-Video dauert höchstens 90 Sekunden."
+            },
+            {
+                  "title": "Auf etwa 60 MB, 720p H.264 SDR vorkomprimieren",
+                  "body": "Setze in ShrinkKit ein eigenes Ziel knapp unter 64 MB, damit es auch bei langsamer Verbindung durchgeht, exportiere 720p H.264 und wandle HDR in SDR, damit es auf Android nicht ausbleicht. Prüfe Gesichter und Text in der 3-Sekunden-Split-Vorschau."
+            },
+            {
+                  "title": "Oder als Dokument für volle Qualität senden",
+                  "body": "Anhängen, dann Dokument, dann das Video wählen: WhatsApp sendet die Datei unverändert, bis 2 GB. Der Empfänger lädt sie vor dem Ansehen herunter – also Dokument für wichtige Originale, etwa 60 MB für den Alltag. Dieselbe Datei geht auch per iMessage im Mobilnetz schneller."
+            }
       ],
-      checklist: [
-        'SDR-Tonemapping nutzen, wenn du Dolby-Vision-Clips vom iPhone in Android-Chats sendest.',
-        'Clips unter 16–30 MB halten für schnelle Uploads über 4G/5G.',
+      "checklist": [
+            "Chat-Video: 64 MB Limit, 100 MB bei schneller Verbindung; HD heißt 720p.",
+            "Dokumentweg: bis 2 GB, keine Neukodierung, erst herunterladen.",
+            "SDR-Tonmapping verhindert ausgeblichenes Dolby Vision auf Android."
       ],
-      faqs: [
-        {
-          q: 'Warum sehen iPhone-Videos in WhatsApp ausgewaschen aus?',
-          a: 'Manche Messenger verwerfen 10-Bit-HDR-Metadaten ohne Tonemapping. Die HDR-zu-SDR-Umwandlung von ShrinkKit hält Hauttöne und Highlights natürlich.',
-        },
-      ],
-    },
+      "faqs": [
+            {
+                  "q": "Ist das WhatsApp-Limit 16 MB, 64 MB oder 100 MB?",
+                  "a": "64 MB für Chat-Video auf allen Plattformen, bei schneller Verbindung 100 MB bei 720p, laut WhatsApp-Hilfe geprüft am 2026-12-29. 16 MB war das alte Limit."
+            },
+            {
+                  "q": "Wie sende ich HD-Video in WhatsApp?",
+                  "a": "Tippe vor dem Senden aufs Qualitätssymbol und wähle HD, oder stelle es unter Einstellungen, Speicher und Daten, Medien-Uploadqualität als Standard ein. HD heißt bei WhatsApp 720p, Standard 480p, und die Verbindung wirkt weiter mit."
+            },
+            {
+                  "q": "Warum wirkt iPhone-Video in WhatsApp ausgeblichen?",
+                  "a": "Manche Apps entfernen 10-Bit-HDR-Metadaten ohne Tonmapping. ShrinkKits HDR-zu-SDR-Wandlung hält Hauttöne und Lichter natürlich, und der Dokumentweg vermeidet Neukodierung ganz."
+            }
+      ]
+},
     'preserve-hdr-dolby-vision-video': {
       badge: 'Farbe & HDR • 10-Bit',
       shortTitle: '10-Bit-HDR erhalten',
@@ -5052,6 +5407,49 @@ const OVERRIDES: Partial<Record<LocaleCode, Partial<Record<GuideSlug, LocalizedG
         }
       ]
     },
+    'compress-video-for-telegram-iphone': {
+      "badge": "Messaging • Telegram",
+      "shortTitle": "Telegram-Video ohne Blur",
+      "title": "iPhone-Video per Telegram ohne Kompression senden",
+      "excerpt": "Telegram kodiert Medien-Videos neu. In ShrinkKit komprimieren, als Datei senden: kommt unverändert an, bis 2 GB gratis, 4 GB mit Premium.",
+      "steps": [
+            {
+                  "title": "Die zwei Sendewege bei Telegram kennen",
+                  "body": "Als Medium aus der Galerie spielt das Video im Chat, aber Telegram kodiert es mit eigener Auflösung und Bitrate neu. Als Datei kommen die Bytes unverändert an, bis 2 GB pro Datei gratis oder 4 GB mit Premium (geprüft am 2026-12-29) – dafür lädt der Empfänger es vor dem Ansehen herunter."
+            },
+            {
+                  "title": "Einmal komprimieren, auf deine Zielgröße",
+                  "body": "Ein 4K-Original als Datei behält jedes Pixel und jedes Megabyte. Setze vorher in ShrinkKit ein eigenes MB-Ziel – etwa 100–200 MB für ein paar Minuten 1080p –, exportiere H.264 in SDR und prüfe Gesichter und Text in der 3-Sekunden-Split-Vorschau."
+            },
+            {
+                  "title": "Als Datei anhängen, nicht als Medium",
+                  "body": "Tippe im Chat auf Anhängen und wähle Datei (manche Versionen: Als Datei senden), dann den komprimierten Clip. Prüfe, ob die angezeigte Größe deinem Export entspricht; ist sie kleiner, war es der Medienweg."
+            },
+            {
+                  "title": "Standort vor Gruppen- oder Kanalposts entfernen",
+                  "body": "Eine unveränderte Datei behält auch ihre Metadaten. Aktiviere in ShrinkKit „Standort beim Teilen entfernen“, bevor du in eine öffentliche Gruppe oder einen Kanal postest, und behalte das Original, bis die Wiedergabe bestätigt ist."
+            }
+      ],
+      "checklist": [
+            "Medium = Wiedergabe im Chat, Telegram kodiert neu. Datei = unverändert, erst herunterladen.",
+            "Gratis-Limit 2 GB pro Datei, Premium 4 GB. Begrenzt ist die Größe, nicht die Dauer.",
+            "Erst auf dein MB-Ziel komprimieren, damit „unverändert“ nicht „riesig“ heißt."
+      ],
+      "faqs": [
+            {
+                  "q": "Warum wirkt mein Telegram-Video unscharf?",
+                  "a": "Weil es als Medium gesendet und von Telegram neu kodiert wurde. Als Datei erhält der Empfänger genau das Gesendete, bis 2 GB gratis oder 4 GB mit Premium. Seite geprüft am 2026-12-29."
+            },
+            {
+                  "q": "Bleiben HDR und 4K beim Dateiversand erhalten?",
+                  "a": "Ja, die Datei wird unverändert übertragen, Auflösung und HDR bleiben. Zum breiten Teilen ist H.264 SDR trotzdem sicherer: läuft nach dem Download überall, während HDR auf älteren Bildschirmen ausgewaschen wirken kann."
+            },
+            {
+                  "q": "Mein Video ist über 2 GB groß. Was tun?",
+                  "a": "Mit eigenem MB-Ziel in ShrinkKit unter das Limit komprimieren, in Teile splitten oder das 4-GB-Limit von Premium nutzen. Bitrate senken erhält Text meist besser als Auflösung senken."
+            }
+      ]
+},
   },
   fr: {
     'compress-4k-iphone-video': {
@@ -5110,11 +5508,44 @@ const OVERRIDES: Partial<Record<LocaleCode, Partial<Record<GuideSlug, LocalizedG
       excerpt: 'La plupart des messageries limitent les pièces jointes à 25 Mo. Réduisez vos vidéos iPhone à une taille exacte en Mo, avec un H.264 qui passe partout.',
     },
     'whatsapp-imessage-video-compression': {
-      badge: 'Messagerie • WhatsApp',
-      shortTitle: 'WhatsApp et iMessage',
-      title: 'Compresser des vidéos pour WhatsApp et iMessage',
-      excerpt: 'Les messageries écrasent les grosses vidéos sans ménagement. Compressez avant dans ShrinkKit : mouvements plus nets, envois plus rapides en 4G/5G.',
-    },
+      "badge": "Messagerie • WhatsApp",
+      "shortTitle": "Compresser pour WhatsApp",
+      "title": "Compresser une vidéo iPhone pour WhatsApp et iMessage",
+      "excerpt": "WhatsApp limite la discussion à 64 Mo (100 Mo rapide), réencode en 720p/480p. Précompressez dans ShrinkKit ou envoyez en document jusqu'à 2 Go.",
+      "steps": [
+            {
+                  "title": "Connaître d'abord les vraies limites WhatsApp",
+                  "body": "L'aide WhatsApp fixe la vidéo de discussion à 64 Mo sur toutes les plateformes, ou 100 Mo jusqu'à 720p en connexion rapide et 64 Mo en 480p en connexion lente (vérifié le 2026-12-29). L'ancien chiffre de 16 Mo est dépassé. La vidéo de statut dure au plus 90 secondes."
+            },
+            {
+                  "title": "Précompresser à environ 60 Mo, 720p H.264 SDR",
+                  "body": "Fixez dans ShrinkKit un objectif personnalisé juste sous 64 Mo pour passer même en connexion lente, exportez en 720p H.264 et convertissez le HDR en SDR pour éviter l'aspect délavé sur Android. Vérifiez visages et texte dans l'aperçu partagé de 3 secondes."
+            },
+            {
+                  "title": "Ou envoyer en document pour la pleine qualité",
+                  "body": "Joindre, puis Document, puis choisissez la vidéo : WhatsApp l'envoie intacte, jusqu'à 2 Go. Le destinataire la télécharge avant de la regarder : document pour les originaux importants, environ 60 Mo pour le quotidien. Le même fichier part aussi plus vite par iMessage en données mobiles."
+            }
+      ],
+      "checklist": [
+            "Vidéo de discussion : limite 64 Mo, 100 Mo en connexion rapide ; HD veut dire 720p.",
+            "Voie document : jusqu'à 2 Go, aucun réencodage, téléchargement d'abord.",
+            "Le mappage tonal SDR évite le Dolby Vision délavé sur Android."
+      ],
+      "faqs": [
+            {
+                  "q": "La limite WhatsApp est-elle 16 Mo, 64 Mo ou 100 Mo ?",
+                  "a": "64 Mo pour la vidéo de discussion sur toutes les plateformes, jusqu'à 100 Mo en 720p en connexion rapide, selon l'aide WhatsApp vérifiée le 2026-12-29. 16 Mo était l'ancienne limite."
+            },
+            {
+                  "q": "Comment envoyer une vidéo HD sur WhatsApp ?",
+                  "a": "Touchez l'icône qualité avant l'envoi et choisissez HD, ou définissez-la par défaut dans Réglages, Stockage et données, Qualité d'envoi des médias. HD chez WhatsApp veut dire 720p, standard 480p, et la connexion joue encore."
+            },
+            {
+                  "q": "Pourquoi la vidéo iPhone paraît-elle délavée sur WhatsApp ?",
+                  "a": "Certaines apps retirent les métadonnées HDR 10 bits sans mappage tonal. La conversion HDR vers SDR de ShrinkKit garde peau et hautes lumières naturelles, et l'envoi en document évite tout réencodage."
+            }
+      ]
+},
     'preserve-hdr-dolby-vision-video': {
       badge: 'Couleur et HDR • 10 bits',
       shortTitle: 'Préserver le HDR 10 bits',
@@ -5396,6 +5827,49 @@ const OVERRIDES: Partial<Record<LocaleCode, Partial<Record<GuideSlug, LocalizedG
         }
       ]
     },
+    'compress-video-for-telegram-iphone': {
+      "badge": "Messagerie • Telegram",
+      "shortTitle": "Vidéo Telegram sans flou",
+      "title": "Envoyer une vidéo iPhone sur Telegram sans compression",
+      "excerpt": "Telegram réencode les vidéos en média. Compressez dans ShrinkKit, envoyez en fichier : intacte à l'arrivée, jusqu'à 2 Go gratuit, 4 Go Premium.",
+      "steps": [
+            {
+                  "title": "Connaître les deux envois Telegram",
+                  "body": "En média depuis la galerie, la vidéo se lit dans la discussion mais Telegram la réencode à la résolution et au débit de son choix. En fichier, les octets arrivent intacts, jusqu'à 2 Go par fichier en gratuit ou 4 Go avec Premium (vérifié le 2026-12-29) ; en échange, le destinataire la télécharge avant de la regarder."
+            },
+            {
+                  "title": "Compresser une fois, à la taille choisie",
+                  "body": "Un original 4K envoyé en fichier garde chaque pixel et chaque mégaoctet. Fixez d'abord un objectif Mo personnalisé dans ShrinkKit — par exemple environ 100–200 Mo pour quelques minutes de 1080p —, exportez en H.264 SDR et vérifiez visages et texte dans l'aperçu partagé de 3 secondes."
+            },
+            {
+                  "title": "Joindre en fichier, pas en média",
+                  "body": "Dans la discussion, touchez Joindre et choisissez Fichier (certaines versions : Envoyer en fichier), puis le clip compressé. Vérifiez que la taille affichée correspond à votre export ; si elle a diminué, vous avez pris la voie média."
+            },
+            {
+                  "title": "Retirer la localisation avant groupe ou canal",
+                  "body": "Un fichier intact garde aussi ses métadonnées. Activez Retirer la localisation au partage dans ShrinkKit avant de publier dans un groupe ou canal public, et gardez l'original jusqu'à confirmation de lecture."
+            }
+      ],
+      "checklist": [
+            "Média = lecture dans la discussion, Telegram réencode. Fichier = intact, téléchargement d'abord.",
+            "Limite gratuite : 2 Go par fichier ; Premium : 4 Go. C'est la taille qui est limitée, pas la durée.",
+            "Compressez d'abord à votre objectif Mo pour qu'« intact » ne veuille pas dire « énorme »."
+      ],
+      "faqs": [
+            {
+                  "q": "Pourquoi ma vidéo Telegram est-elle floue ?",
+                  "a": "Parce qu'elle a été envoyée en média et Telegram l'a réencodée. En fichier, le destinataire reçoit exactement ce que vous avez envoyé, jusqu'à 2 Go en gratuit ou 4 Go avec Premium. Page vérifiée le 2026-12-29."
+            },
+            {
+                  "q": "L'envoi en fichier garde-t-il HDR et 4K ?",
+                  "a": "Oui, le fichier est transmis intact, résolution et HDR sont conservés. Pour un large partage, le H.264 SDR reste plus sûr : il se lit partout après téléchargement, alors que le HDR peut paraître délavé sur les anciens écrans."
+            },
+            {
+                  "q": "Ma vidéo dépasse 2 Go. Que faire ?",
+                  "a": "Compressez-la sous la limite avec un objectif Mo personnalisé dans ShrinkKit, divisez-la en parties ou utilisez la limite de 4 Go de Premium. Baisser le débit préserve mieux le texte que baisser la résolution."
+            }
+      ]
+},
   },
   'pt-br': {
     'compress-4k-iphone-video': {
@@ -5515,35 +5989,44 @@ const OVERRIDES: Partial<Record<LocaleCode, Partial<Record<GuideSlug, LocalizedG
       ],
     },
     'whatsapp-imessage-video-compression': {
-      badge: 'Mensagens • WhatsApp',
-      shortTitle: 'WhatsApp e iMessage',
-      title: 'Comprimir vídeos para WhatsApp e iMessage',
-      excerpt: 'Apps de mensagem detonam vídeos grandes ao comprimir. Comprimir antes no ShrinkKit mantém o movimento nítido e o envio rápido no 4G/5G.',
-      steps: [
-        {
-          title: 'Escolha o vídeo antes de abrir o WhatsApp',
-          body: 'Comprimir antes evita a redução automática agressiva do WhatsApp.',
-        },
-        {
-          title: 'Escolha Compressão inteligente ou uma meta de 15–30 MB',
-          body: 'Mantenha a resolução 1080p com bitrates limpos do VideoToolbox.',
-        },
-        {
-          title: 'Converta HDR para SDR ao compartilhar entre plataformas',
-          body: 'Evita cores lavadas em celulares Android mais antigos.',
-        },
+      "badge": "Mensagens • WhatsApp",
+      "shortTitle": "Comprimir para WhatsApp",
+      "title": "Comprimir vídeo do iPhone para WhatsApp e iMessage",
+      "excerpt": "WhatsApp limita a conversa a 64 MB (100 MB rápido) e recodifica para 720p/480p. Pré-comprima no ShrinkKit ou envie como documento até 2 GB.",
+      "steps": [
+            {
+                  "title": "Conheça primeiro os limites reais do WhatsApp",
+                  "body": "A ajuda do WhatsApp coloca o vídeo de conversa em 64 MB em todas as plataformas, ou 100 MB até 720p em conexão rápida e 64 MB em 480p em conexão lenta (verificado em 2026-12-29). O número antigo de 16 MB ficou para trás. Vídeo de status dura no máximo 90 segundos."
+            },
+            {
+                  "title": "Pré-comprima para cerca de 60 MB, 720p H.264 SDR",
+                  "body": "Defina no ShrinkKit uma meta personalizada logo abaixo de 64 MB para passar mesmo em conexão lenta, exporte 720p H.264 e converta HDR para SDR para não lavar no Android. Confira rostos e texto na prévia dividida de 3 segundos."
+            },
+            {
+                  "title": "Ou envie como documento para qualidade total",
+                  "body": "Anexar, depois Documento, e escolha o vídeo: o WhatsApp envia intacto, até 2 GB. Quem recebe baixa antes de assistir, então use documento para originais importantes e cerca de 60 MB para o dia a dia. O mesmo arquivo também vai mais rápido pelo iMessage nos dados móveis."
+            }
       ],
-      checklist: [
-        'Use a conversão de HDR para SDR ao enviar clipes Dolby Vision do iPhone para conversas no Android.',
-        'Mantenha os clipes abaixo de 16–30 MB para envios rápidos no 4G/5G.',
+      "checklist": [
+            "Vídeo de conversa: limite 64 MB, 100 MB em conexão rápida; HD significa 720p.",
+            "Rota documento: até 2 GB, sem recodificar, baixa primeiro.",
+            "O mapeamento de tons SDR evita Dolby Vision lavado no Android."
       ],
-      faqs: [
-        {
-          q: 'Por que os vídeos do iPhone ficam lavados no WhatsApp?',
-          a: 'Alguns apps removem os metadados HDR de 10 bits sem mapeamento de tons. A composição HDR para SDR do ShrinkKit mantém tons de pele e brilhos naturais.',
-        },
-      ],
-    },
+      "faqs": [
+            {
+                  "q": "O limite do WhatsApp é 16 MB, 64 MB ou 100 MB?",
+                  "a": "64 MB para vídeo de conversa em todas as plataformas, subindo a 100 MB em 720p em conexões rápidas, segundo a ajuda do WhatsApp verificada em 2026-12-29. 16 MB era o limite antigo."
+            },
+            {
+                  "q": "Como envio vídeo HD no WhatsApp?",
+                  "a": "Toque no ícone de qualidade antes de enviar e escolha HD, ou deixe como padrão em Configurações, Armazenamento e dados, Qualidade de envio de mídia. HD no WhatsApp é 720p; padrão, 480p, e a conexão ainda influencia."
+            },
+            {
+                  "q": "Por que o vídeo do iPhone fica lavado no WhatsApp?",
+                  "a": "Alguns apps removem metadados HDR de 10 bits sem mapeamento de tons. A conversão HDR para SDR do ShrinkKit mantém pele e luzes naturais, e enviar como documento evita recodificar."
+            }
+      ]
+},
     'preserve-hdr-dolby-vision-video': {
       badge: 'Cor e HDR • 10 bits',
       shortTitle: 'Preservar HDR de 10 bits',
@@ -6074,6 +6557,49 @@ const OVERRIDES: Partial<Record<LocaleCode, Partial<Record<GuideSlug, LocalizedG
         }
       ]
     },
+    'compress-video-for-telegram-iphone': {
+      "badge": "Mensagens • Telegram",
+      "shortTitle": "Vídeo no Telegram sem blur",
+      "title": "Enviar vídeo do iPhone no Telegram sem compressão",
+      "excerpt": "O Telegram recodifica vídeos enviados como mídia. Comprima uma vez no ShrinkKit e envie como arquivo: chega intacto, até 2 GB grátis e 4 GB com Premium.",
+      "steps": [
+            {
+                  "title": "Conheça os dois envios do Telegram",
+                  "body": "Como mídia da galeria, o vídeo toca no chat, mas o Telegram recodifica na resolução e taxa que ele escolhe. Como arquivo, os bytes chegam intactos, até 2 GB por arquivo no grátis ou 4 GB com Premium (verificado em 2026-12-29); em troca, quem recebe baixa antes de assistir."
+            },
+            {
+                  "title": "Comprima uma vez, no tamanho que você escolher",
+                  "body": "Um original 4K enviado como arquivo mantém cada pixel e cada megabyte. Defina antes uma meta personalizada em MB no ShrinkKit — por exemplo cerca de 100–200 MB para alguns minutos de 1080p —, exporte H.264 em SDR e confira rostos e texto na prévia dividida de 3 segundos."
+            },
+            {
+                  "title": "Anexe como arquivo, não como mídia",
+                  "body": "No chat, toque em Anexar e escolha Arquivo (algumas versões: Enviar como arquivo), depois o clipe comprimido. Confira se o tamanho exibido bate com sua exportação; se diminuiu, você pegou a rota de mídia."
+            },
+            {
+                  "title": "Remova a localização antes de grupo ou canal",
+                  "body": "Um arquivo intacto também mantém os metadados. Ative Remover localização ao compartilhar no ShrinkKit antes de postar em grupo ou canal público e guarde o original até confirmarem que toca."
+            }
+      ],
+      "checklist": [
+            "Mídia = toca no chat, Telegram recodifica. Arquivo = intacto, baixa primeiro.",
+            "Limite grátis: 2 GB por arquivo; Premium: 4 GB. O limite é tamanho, não duração.",
+            "Comprima antes para sua meta em MB para «intacto» não significar «enorme»."
+      ],
+      "faqs": [
+            {
+                  "q": "Por que meu vídeo do Telegram fica borrado?",
+                  "a": "Porque foi enviado como mídia e o Telegram recodificou. Como arquivo, quem recebe tem exatamente o que você enviou, até 2 GB grátis ou 4 GB com Premium. Página verificada em 2026-12-29."
+            },
+            {
+                  "q": "Enviar como arquivo mantém HDR e 4K?",
+                  "a": "Sim, o arquivo é transmitido intacto, então resolução e HDR ficam. Para compartilhar amplamente, H.264 SDR ainda é mais seguro: toca em tudo após baixar, enquanto HDR pode parecer lavado em telas antigas."
+            },
+            {
+                  "q": "Meu vídeo passa de 2 GB. E agora?",
+                  "a": "Comprima abaixo do limite com meta personalizada em MB no ShrinkKit, divida em partes ou use o limite de 4 GB do Premium. Baixar a taxa costuma preservar o texto melhor que baixar a resolução."
+            }
+      ]
+},
   },
 };
 
