@@ -47,4 +47,5 @@ The site is available in 9 languages: English (https://shrinkkit.ldtiger.com/), 
 - Compress iPhone Screen Recording Without Blurry Text: https://shrinkkit.ldtiger.com/guides/compress-iphone-screen-recording/
 - Compress iPhone Video for X (Twitter) Under 512 MB: https://shrinkkit.ldtiger.com/guides/compress-video-for-x-twitter/
 - Compress iPhone Video for TikTok Without Blur: https://shrinkkit.ldtiger.com/guides/compress-video-for-tiktok-iphone/
+- Send iPhone Video on Telegram Without Compression: https://shrinkkit.ldtiger.com/guides/compress-video-for-telegram-iphone/
 
